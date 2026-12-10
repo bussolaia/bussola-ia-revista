@@ -1,6 +1,37 @@
 // Bússola IA — busca/filtro progressivos. A lista já vem no HTML (pré-renderizada);
 // sem JavaScript, todas as matérias continuam visíveis e clicáveis.
 (function(){
+  // Modo claro/escuro: o tema inicial já foi aplicado no <head> (sem flash);
+  // aqui só sincronizamos o botão e guardamos a escolha do leitor.
+  var themeBtn=document.getElementById('theme-toggle');
+  function syncTheme(){
+    var dark=document.documentElement.getAttribute('data-theme')==='dark';
+    if(!themeBtn)return;
+    themeBtn.setAttribute('aria-pressed',dark?'true':'false');
+    themeBtn.setAttribute('aria-label',dark?'Ativar modo claro':'Ativar modo escuro');
+    var icon=themeBtn.querySelector('.theme-icon');
+    var label=themeBtn.querySelector('.theme-label');
+    if(icon)icon.textContent=dark?'☀️':'🌙';
+    if(label)label.textContent=dark?'Modo claro':'Modo escuro';
+  }
+  function setTheme(t,save){
+    document.documentElement.setAttribute('data-theme',t);
+    document.documentElement.style.colorScheme=t;
+    if(save){try{localStorage.setItem('bussola-theme',t);}catch(e){}}
+    syncTheme();
+  }
+  if(themeBtn)themeBtn.addEventListener('click',function(){
+    setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark',true);
+  });
+  // Sem escolha salva, acompanha a preferência do sistema ao vivo.
+  try{
+    var mq=window.matchMedia('(prefers-color-scheme: dark)');
+    var onSystem=function(e){var saved=null;try{saved=localStorage.getItem('bussola-theme');}catch(err){}
+      if(saved!=='dark'&&saved!=='light')setTheme(e.matches?'dark':'light',false);};
+    if(mq.addEventListener)mq.addEventListener('change',onSystem);
+    else if(mq.addListener)mq.addListener(onSystem);
+  }catch(e){}
+  syncTheme();
   var input=document.getElementById('busca');
   var cards=[].slice.call(document.querySelectorAll('[data-busca]'));
   var emptySearch=document.getElementById('empty-search');

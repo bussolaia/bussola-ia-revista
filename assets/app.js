@@ -1,4 +1,4 @@
-// Farol IA — busca/filtro progressivos. A lista já vem no HTML (pré-renderizada);
+// Bússola IA — busca/filtro progressivos. A lista já vem no HTML (pré-renderizada);
 // sem JavaScript, todas as matérias continuam visíveis e clicáveis.
 (function(){
   var input=document.getElementById('busca');
@@ -37,7 +37,7 @@
     var mail=document.getElementById('nl-email').value.trim();
     if(!mail)return;
     var a=document.createElement('a');
-    a.href='mailto:ney-2019@hotmail.com?subject='+encodeURIComponent('Inscrição na newsletter do Farol IA')+'&body='+encodeURIComponent('Olá! Quero receber a newsletter gratuita do Farol IA neste e-mail: '+mail);
+    a.href='mailto:ney-2019@hotmail.com?subject='+encodeURIComponent('Inscrição na newsletter da Bússola IA')+'&body='+encodeURIComponent('Olá! Quero receber a newsletter gratuita do Bússola IA neste e-mail: '+mail);
     document.body.appendChild(a);a.click();a.remove();
   });
   function copyText(id,btn,label){
@@ -56,9 +56,9 @@
       var longo=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);
       var hora=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',hour12:false}).format(now);
       var ano=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',year:'numeric'}).format(now);
-      var e1=document.getElementById('farol-hoje');if(e1)e1.textContent=longo.charAt(0).toUpperCase()+longo.slice(1);
-      var e2=document.getElementById('farol-hora');if(e2)e2.textContent=hora;
-      var e3=document.getElementById('farol-ano');if(e3)e3.textContent=ano;
+      var e1=document.getElementById('bussola-hoje');if(e1)e1.textContent=longo.charAt(0).toUpperCase()+longo.slice(1);
+      var e2=document.getElementById('bussola-hora');if(e2)e2.textContent=hora;
+      var e3=document.getElementById('bussola-ano');if(e3)e3.textContent=ano;
     }catch(e){}
   }
   tick();setInterval(tick,30000);

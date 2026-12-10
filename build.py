@@ -196,7 +196,7 @@ def support_html():
       <div class="sup-card"><h3>🌎 Apoio por PayPal</h3><p>Prefere PayPal (vale também para quem está fora do Brasil e quer apoiar em dólar)? Use o e-mail oficial da conta da Bússola IA:</p><p><code class="k" id="paypal-mail">ney-2019@hotmail.com</code></p><button class="btn btn-warm" id="copy-paypal" type="button">Copiar e-mail do PayPal</button></div>
       <div class="sup-card"><h3>📣 Apoio sem gastar nada</h3><p>Compartilhar uma matéria, se inscrever no canal e entrar na newsletter gratuita aumentam o alcance — e é o alcance que, depois, vira receita de anúncios.</p><a class="btn btn-warm" href="/#newsletter">Entrar na newsletter grátis</a></div>
     </div>
-    <div class="ad-slot" style="background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.25);color:#aebccf"><b>Publicidade</b>Espaço reservado — 1 bloco por matéria, bem marcado, ativado com o Google AdSense quando houver tráfego. Nada de redes de recomendação invasivas.</div>
+    <div class="ad-slot"><b>Publicidade</b>Espaço reservado — 1 bloco por matéria, bem marcado, ativado com o Google AdSense quando houver tráfego. Nada de redes de recomendação invasivas.</div>
   </div></div>'''
 
 
@@ -219,7 +219,7 @@ def build_home(arts):
           <img src="{esc(a["img"])}" alt="{esc(a.get("alt", ""))}" loading="lazy">
           <div><span class="{cat_class(a)}">{esc(a["catLabel"])}</span>
           <h3>{esc(a["title"])}</h3><p>{esc(a["dek"])}</p>
-          <div class="meta">Bússola IA · {esc(a["date"])}</div></div></a>''' for a in side)
+          <div class="meta">Bússola IA · {esc(a["date"])} · {esc(a["read"])} de leitura</div></div></a>''' for a in side)
     veja = ""
     for img, cls, alt, kind, name, desc, fonte in VEJA_CARA:
         src = img or muse["img"]
@@ -227,6 +227,19 @@ def build_home(arts):
                  f'<span class="quem-kind">{esc(kind)}</span><strong>{esc(name)}</strong>'
                  f'<span class="desc">{esc(desc)}</span><small>{esc(fonte)}</small></figure>')
     cards = "\n".join(card(a) for a in arts)
+    # Faixas por editoria: cabeçalho próprio + lista densa de manchetes.
+    strips = ""
+    for cat, label in EDITORIAS:
+        items = [a for a in arts if a["cat"] == cat]
+        if not items:
+            continue
+        lis = "".join(
+            f'<li><a href="{url_of(a)}"><span class="ed-t">{esc(a["title"])}</span>'
+            f'<span class="ed-m">{esc(a["date"])} · {esc(a["read"])} de leitura</span></a></li>'
+            for a in items[:4])
+        strips += f'''<section class="ed-strip" aria-label="Editoria {esc(label)}">
+      <div class="ed-strip-head"><h3>{esc(label)}</h3><a href="/editoria/{cat}/">Ver a editoria →</a></div>
+      <ul class="ed-list">{lis}</ul></section>'''
     body = f'''{header("todas", " — manchete: " + esc(lead["title"]))}
 <main id="home">
   <div class="wrap hero">
@@ -263,6 +276,7 @@ def build_home(arts):
     </div>
     <div class="empty" id="empty-search">Nenhuma matéria encontrada para essa busca. Tente outra palavra, como “IA”, “golpe” ou “banco”.</div>
     <div class="empty" id="empty-cat">Ainda não há matérias nesta editoria. Volte em breve.</div>
+    {strips}
   </div></section>
 
   <div class="video-band" id="videos"><div class="wrap">
@@ -275,8 +289,8 @@ def build_home(arts):
         </div>
         <div>
           <h3 style="font-size:1.5rem;margin:0 0 10px">Documentários curtos sobre IA, tecnologia e cibersegurança</h3>
-          <p style="color:var(--ink2)">O canal Bússola IA publica análises aprofundadas, com fontes verificadas, no mesmo espírito desta revista: nada de pânico, nada de promessa milagrosa — só o que aconteceu, explicado. O canal também aprofunda temas desta edição, como o debate sobre os limites da inteligência artificial — da fala do presidente da Microsoft à corrida para votar a lei brasileira de IA.</p>
-          <p style="color:var(--ink2)"><strong>Novo vídeo no canal:</strong> <a href="https://youtu.be/lD0l_zo4_sU" target="_blank" rel="noopener"><strong>“Muse: o que é a IA que trabalha para você 24 horas?”</strong></a> — vídeo público de 8:15, publicado em 5 dez 2026, sobre o <strong>Muse, o agente pessoal de IA da Meta</strong>: o que ele é, o que ele faz e o que ele não faz sem autorização. A matéria completa está nesta edição.</p>
+          <p>O canal Bússola IA publica análises aprofundadas, com fontes verificadas, no mesmo espírito desta revista: nada de pânico, nada de promessa milagrosa — só o que aconteceu, explicado. O canal também aprofunda temas desta edição, como o debate sobre os limites da inteligência artificial — da fala do presidente da Microsoft à corrida para votar a lei brasileira de IA.</p>
+          <p><strong>Novo vídeo no canal:</strong> <a href="https://youtu.be/lD0l_zo4_sU" target="_blank" rel="noopener"><strong>“Muse: o que é a IA que trabalha para você 24 horas?”</strong></a> — vídeo público de 8:15, publicado em 5 dez 2026, sobre o <strong>Muse, o agente pessoal de IA da Meta</strong>: o que ele é, o que ele faz e o que ele não faz sem autorização. A matéria completa está nesta edição.</p>
           <p style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-blue" href="https://youtu.be/lD0l_zo4_sU" target="_blank" rel="noopener">▶ Assistir ao vídeo do Muse (8:15)</a>
           <a class="btn btn-outline" href="{url_of(muse)}">Ler a matéria sobre o Muse</a>
           <a class="btn btn-dark" href="https://www.youtube.com/channel/UCGFe_Mwlb1aQyDZCAlw6big" target="_blank" rel="noopener">Ir para o canal →</a></p>
@@ -329,11 +343,11 @@ def build_article(a, arts):
     body = f'''{header(a["cat"])}
 <main class="reader wrap">
   <a class="backlink" href="/">← Voltar para a capa</a>
-  <div class="reader-hero"><img src="{esc(a["img"])}" alt="{esc(a.get("alt", ""))}"></div>
   <span class="{cat_class(a)}">{esc(a["catLabel"])}</span>
   <h1>{esc(a["title"])}</h1>
   <p class="dek">{esc(a["dek"])}</p>
   <div class="meta">Por <strong>{esc(a["author"])}</strong> · {esc(a["date"])} · {esc(a["read"])} de leitura · bussola-ia / {esc(a["cat"])} / 2026-12 / {esc(a["id"])}</div>
+  <div class="reader-hero"><img src="{esc(a["img"])}" alt="{esc(a.get("alt", ""))}"></div>
   {quem_html(a)}
   <div class="article-body">{a["body"]}
     <div class="didatico"><h3>✅ O que fazer agora</h3><ul>{fazer}</ul></div>

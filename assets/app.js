@@ -37,7 +37,7 @@
     var mail=document.getElementById('nl-email').value.trim();
     if(!mail)return;
     var a=document.createElement('a');
-    a.href='mailto:ney-2019@hotmail.com?subject='+encodeURIComponent('Inscrição na newsletter da Bússola IA')+'&body='+encodeURIComponent('Olá! Quero receber a newsletter gratuita do Bússola IA neste e-mail: '+mail);
+    a.href='mailto:ney-2019@hotmail.com?subject='+encodeURIComponent('Inscrição na newsletter da Bússola IA')+'&body='+encodeURIComponent('Olá! Quero receber a newsletter gratuita da Bússola IA neste e-mail: '+mail);
     document.body.appendChild(a);a.click();a.remove();
   });
   function copyText(id,btn,label){

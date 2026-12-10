@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build do Farol IA (Cloudflare Pages, plano gratuito).
+"""Build do Bússola IA (Cloudflare Pages, plano gratuito).
 
 Lê data/articles.json e gera, sem dependências externas:
   - index.html                 (capa pré-renderizada, visível sem JavaScript)
@@ -19,7 +19,7 @@ import re
 import shutil
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-BASE = "https://farol-3l5.pages.dev"
+BASE = "https://bussolaia.pages.dev"
 LOGO = "/assets/img/logo.webp"
 FAVICON = "/assets/img/favicon.webp"
 
@@ -57,7 +57,7 @@ VEJA_CARA = [
     (None, "cover", "Ilustração do Muse, o agente de IA da Meta, ajudando um estudante",  # imagem da matéria Muse
      "Inteligência artificial citada", "Muse — agente de IA da Meta",
      "O agente pessoal de IA tema de uma das matérias que seguem nesta edição.",
-     "Fonte: ilustração da equipe Farol IA"),
+     "Fonte: ilustração da equipe Bússola IA"),
 ]
 
 
@@ -112,21 +112,21 @@ def header(active_cat=None, manchete=""):
     nav += ['<a href="/#videos">Vídeos</a>', '<a href="/#especiais">Especiais</a>',
             '<a href="/#apoie">Apoie</a>']
     return f'''<div class="datebar"><div class="wrap">
-  <span id="farol-hoje">Quinta-feira, 10 de dezembro de 2026</span>
-  <span><span id="farol-hora">--:--</span> · Brasília &nbsp;|&nbsp; Edição nº 1{manchete}</span>
+  <span id="bussola-hoje">Quinta-feira, 10 de dezembro de 2026</span>
+  <span><span id="bussola-hora">--:--</span> · Brasília &nbsp;|&nbsp; Edição nº 1{manchete}</span>
 </div></div>
 <header class="masthead"><div class="wrap">
-  <a class="brand" href="/" aria-label="Farol IA — página inicial">
-    <img class="brand-logo" src="{LOGO}" width="52" height="52" alt="Logo Farol IA — farol azul 3D com feixe em forma de botão play amarelo">
-    <span><span class="brand-name">FAROL <em>IA</em></span>
+  <a class="brand" href="/" aria-label="Bússola IA — página inicial">
+    <img class="brand-logo" src="{LOGO}" width="52" height="52" alt="Logo Bússola IA — bússola azul e dourada com botão play amarelo">
+    <span><span class="brand-name">BÚSSOLA <em>IA</em></span>
     <div class="brand-tag">Tecnologia explicada de forma simples — o futuro, traduzido para você</div></span>
   </a>
   <div class="mast-search" role="search">
-    <input id="busca" type="search" placeholder="Busque por tema: criptografia, golpe, IA, bancos…" aria-label="Buscar no Farol IA">
+    <input id="busca" type="search" placeholder="Busque por tema: criptografia, golpe, IA, bancos…" aria-label="Buscar na Bússola IA">
     <button class="btn btn-blue" id="busca-btn" type="button" aria-label="Buscar">🔍 Buscar</button>
   </div>
   <div class="mast-actions">
-    <a class="btn btn-warm" href="/#apoie">Apoie o Farol</a>
+    <a class="btn btn-warm" href="/#apoie">Apoie a Bússola</a>
     <a class="btn btn-warm" href="/#newsletter">Receber novidades</a>
   </div>
 </div></header>
@@ -137,16 +137,16 @@ def footer():
     links = "".join(f'<a href="/editoria/{c}/">{label}</a>' for c, label in EDITORIAS)
     return f'''<footer><div class="wrap">
   <div class="foot-grid">
-    <div><h4>Farol IA</h4>
+    <div><h4>Bússola IA</h4>
       <p style="font-size:.93rem;margin:0;max-width:36ch">Revista online de tecnologia da informação em linguagem didática. IA, cibersegurança, internet e ciência — com fontes verificadas e links para a matéria original em toda notícia.</p></div>
     <div><h4>Editorias</h4>{links}</div>
     <div><h4>Institucional</h4>
       <a href="/#apoie">Anuncie / Apoie</a>
-      <a href="mailto:ney-2019@hotmail.com?subject=Fale%20conosco%20—%20Farol%20IA">Fale conosco</a>
+      <a href="mailto:ney-2019@hotmail.com?subject=Fale%20conosco%20—%20B%C3%BAssola%20IA">Fale conosco</a>
       <a href="/#newsletter">Newsletter</a>
       <a href="/termos/">Termos de Uso e Privacidade</a></div>
   </div>
-  <div class="foot-base"><span>© <span id="farol-ano">2026</span> Farol IA</span>
+  <div class="foot-base"><span>© <span id="bussola-ano">2026</span> Bússola IA</span>
   <span>Mobile primeiro · Fonte grande · Sem paywall</span></div>
 </div></footer>
 <script src="/assets/app.js" defer></script>'''
@@ -167,7 +167,7 @@ def page(title, description, body, og_image=None, og_type="website", canonical="
 <link rel="icon" type="image/webp" href="{FAVICON}">
 <link rel="apple-touch-icon" href="{LOGO}">
 <meta property="og:type" content="{og_type}">
-<meta property="og:site_name" content="Farol IA">
+<meta property="og:site_name" content="Bússola IA">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{BASE}{canonical}">
@@ -178,7 +178,7 @@ def page(title, description, body, og_image=None, og_type="website", canonical="
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"Farol IA","description":"Revista online de tecnologia da informação em linguagem didática.","brand":"Farol IA","url":"{BASE}/"}}</script>
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"Bússola IA","description":"Revista online de tecnologia da informação em linguagem didática.","brand":"Bússola IA","url":"{BASE}/"}}</script>
 </head>
 <body>
 {body}
@@ -189,11 +189,11 @@ def page(title, description, body, og_image=None, og_type="website", canonical="
 
 def support_html():
     return '''<div class="wrap"><div class="support" id="apoie">
-    <h2>O Farol é grátis para ler. <span>Quem apoia, mantém a luz acesa.</span></h2>
+    <h2>A Bússola é grátis para ler. <span>Quem apoia, ajuda a manter o rumo.</span></h2>
     <p>Todas as notícias são abertas, sem paywall. A receita do lançamento vem de três fontes, nesta ordem: apoio direto de leitores, um bloco de anúncio por matéria quando o tráfego justificar (Google AdSense) e a audiência do canal no YouTube, que leva leitores para cá — e daqui para lá.</p>
     <div class="sup-grid">
-      <div class="sup-card"><h3>💙 Apoio por Pix</h3><p>Doe qualquer valor usando a chave Pix oficial do Farol IA (e-mail):</p><p><code class="k" id="pix-key">neyrj34@gmail.com</code></p><p style="font-size:.85rem">Abra o app do seu banco, escolha Pix &gt; Pagar com chave e cole a chave acima. Confira o nome do recebedor antes de confirmar.</p><button class="btn btn-warm" id="copy-pix" type="button">Copiar chave Pix</button></div>
-      <div class="sup-card"><h3>🌎 Apoio por PayPal</h3><p>Prefere PayPal (vale também para quem está fora do Brasil e quer apoiar em dólar)? Use o e-mail oficial da conta do Farol IA:</p><p><code class="k" id="paypal-mail">ney-2019@hotmail.com</code></p><button class="btn btn-warm" id="copy-paypal" type="button">Copiar e-mail do PayPal</button></div>
+      <div class="sup-card"><h3>💙 Apoio por Pix</h3><p>Doe qualquer valor usando a chave Pix oficial da Bússola IA (e-mail):</p><p><code class="k" id="pix-key">neyrj34@gmail.com</code></p><p style="font-size:.85rem">Abra o app do seu banco, escolha Pix &gt; Pagar com chave e cole a chave acima. Confira o nome do recebedor antes de confirmar.</p><button class="btn btn-warm" id="copy-pix" type="button">Copiar chave Pix</button></div>
+      <div class="sup-card"><h3>🌎 Apoio por PayPal</h3><p>Prefere PayPal (vale também para quem está fora do Brasil e quer apoiar em dólar)? Use o e-mail oficial da conta da Bússola IA:</p><p><code class="k" id="paypal-mail">ney-2019@hotmail.com</code></p><button class="btn btn-warm" id="copy-paypal" type="button">Copiar e-mail do PayPal</button></div>
       <div class="sup-card"><h3>📣 Apoio sem gastar nada</h3><p>Compartilhar uma matéria, se inscrever no canal e entrar na newsletter gratuita aumentam o alcance — e é o alcance que, depois, vira receita de anúncios.</p><a class="btn btn-warm" href="/#newsletter">Entrar na newsletter grátis</a></div>
     </div>
     <div class="ad-slot" style="background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.25);color:#aebccf"><b>Publicidade</b>Espaço reservado — 1 bloco por matéria, bem marcado, ativado com o Google AdSense quando houver tráfego. Nada de redes de recomendação invasivas.</div>
@@ -202,7 +202,7 @@ def support_html():
 
 def newsletter_html():
     return '''<div class="newsletter" id="newsletter">
-      <div><h2>O Farol no seu e-mail, toda semana</h2>
+      <div><h2>A Bússola no seu e-mail, toda semana</h2>
       <p>Um resumo curto e didático das notícias de tecnologia que realmente importam. Grátis, sem spam — é o único cadastro do site.</p></div>
       <div><form class="nl-form" id="nl-form">
           <input id="nl-email" type="email" required placeholder="Insira seu e-mail" aria-label="Seu e-mail">
@@ -219,7 +219,7 @@ def build_home(arts):
           <img src="{esc(a["img"])}" alt="{esc(a.get("alt", ""))}" loading="lazy">
           <div><span class="{cat_class(a)}">{esc(a["catLabel"])}</span>
           <h3>{esc(a["title"])}</h3><p>{esc(a["dek"])}</p>
-          <div class="meta">Farol IA · {esc(a["date"])}</div></div></a>''' for a in side)
+          <div class="meta">Bússola IA · {esc(a["date"])}</div></div></a>''' for a in side)
     veja = ""
     for img, cls, alt, kind, name, desc, fonte in VEJA_CARA:
         src = img or muse["img"]
@@ -237,7 +237,7 @@ def build_home(arts):
           <span class="cat">{esc(lead["catLabel"])} · Manchete</span>
           <h1>{esc(lead["title"])}</h1>
           <p>{esc(lead["dek"])}</p>
-          <div class="meta">Por Farol IA · {esc(lead["date"])} · {esc(lead["read"])} de leitura</div>
+          <div class="meta">Por Bússola IA · {esc(lead["date"])} · {esc(lead["read"])} de leitura</div>
         </div>
       </a>
       <div class="side-stack">
@@ -267,15 +267,15 @@ def build_home(arts):
 
   <div class="video-band" id="videos"><div class="wrap">
     <section class="bloco">
-      <div class="sec-head"><h2>Farol IA no <span>YouTube</span></h2><p>O site e o canal se completam: aqui você lê, lá você assiste</p></div>
+      <div class="sec-head"><h2>Bússola IA no <span>YouTube</span></h2><p>O site e o canal se completam: aqui você lê, lá você assiste</p></div>
       <div class="video-grid">
         <div class="video-frame">
           <img src="{esc(lead["img"])}" alt="Capa ilustrada do tema do vídeo sobre criptografia pós-quântica" loading="lazy">
-          <a class="play" href="https://www.youtube.com/channel/UCGFe_Mwlb1aQyDZCAlw6big" target="_blank" rel="noopener"><i>▶</i> Assistir no canal Farol IA</a>
+          <a class="play" href="https://www.youtube.com/channel/UCGFe_Mwlb1aQyDZCAlw6big" target="_blank" rel="noopener"><i>▶</i> Assistir no canal Bússola IA</a>
         </div>
         <div>
           <h3 style="font-size:1.5rem;margin:0 0 10px">Documentários curtos sobre IA, tecnologia e cibersegurança</h3>
-          <p style="color:var(--ink2)">O canal Farol IA publica análises aprofundadas, com fontes verificadas, no mesmo espírito desta revista: nada de pânico, nada de promessa milagrosa — só o que aconteceu, explicado. O canal também aprofunda temas desta edição, como o debate sobre os limites da inteligência artificial — da fala do presidente da Microsoft à corrida para votar a lei brasileira de IA.</p>
+          <p style="color:var(--ink2)">O canal Bússola IA publica análises aprofundadas, com fontes verificadas, no mesmo espírito desta revista: nada de pânico, nada de promessa milagrosa — só o que aconteceu, explicado. O canal também aprofunda temas desta edição, como o debate sobre os limites da inteligência artificial — da fala do presidente da Microsoft à corrida para votar a lei brasileira de IA.</p>
           <p style="color:var(--ink2)"><strong>Novo vídeo no canal:</strong> <a href="https://youtu.be/lD0l_zo4_sU" target="_blank" rel="noopener"><strong>“Muse: o que é a IA que trabalha para você 24 horas?”</strong></a> — vídeo público de 8:15, publicado em 5 dez 2026, sobre o <strong>Muse, o agente pessoal de IA da Meta</strong>: o que ele é, o que ele faz e o que ele não faz sem autorização. A matéria completa está nesta edição.</p>
           <p style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-blue" href="https://youtu.be/lD0l_zo4_sU" target="_blank" rel="noopener">▶ Assistir ao vídeo do Muse (8:15)</a>
           <a class="btn btn-outline" href="{url_of(muse)}">Ler a matéria sobre o Muse</a>
@@ -297,8 +297,8 @@ def build_home(arts):
   {support_html()}
 </main>
 {footer()}'''
-    return page("Farol IA — Revista de Tecnologia explicada de forma simples",
-                "Farol IA — revista online de tecnologia da informação em linguagem simples e didática: inteligência artificial, cibersegurança, internet e ciência, com fontes verificadas.",
+    return page("Bússola IA — Revista de Tecnologia explicada de forma simples",
+                "Bússola IA — revista online de tecnologia da informação em linguagem simples e didática: inteligência artificial, cibersegurança, internet e ciência, com fontes verificadas.",
                 body, og_image=lead["img"], canonical="/")
 
 
@@ -333,12 +333,12 @@ def build_article(a, arts):
   <span class="{cat_class(a)}">{esc(a["catLabel"])}</span>
   <h1>{esc(a["title"])}</h1>
   <p class="dek">{esc(a["dek"])}</p>
-  <div class="meta">Por <strong>{esc(a["author"])}</strong> · {esc(a["date"])} · {esc(a["read"])} de leitura · farol-ia / {esc(a["cat"])} / 2026-12 / {esc(a["id"])}</div>
+  <div class="meta">Por <strong>{esc(a["author"])}</strong> · {esc(a["date"])} · {esc(a["read"])} de leitura · bussola-ia / {esc(a["cat"])} / 2026-12 / {esc(a["id"])}</div>
   {quem_html(a)}
   <div class="article-body">{a["body"]}
     <div class="didatico"><h3>✅ O que fazer agora</h3><ul>{fazer}</ul></div>
     <p><em>{esc(a["gloss"])}</em></p>
-    <p style="font-size:.95rem">Fonte: <a href="{esc(a["sourceUrl"])}" target="_blank" rel="noopener">{esc(a["sourceName"])}</a> · Ilustração: equipe Farol IA</p>
+    <p style="font-size:.95rem">Fonte: <a href="{esc(a["sourceUrl"])}" target="_blank" rel="noopener">{esc(a["sourceName"])}</a> · Ilustração: equipe Bússola IA</p>
   </div>
   <div class="tags">{tags}</div>
   <div class="ad-slot"><b>Publicidade</b>Espaço reservado para o Google AdSense — 1 bloco por matéria, ativado quando houver tráfego.</div>
@@ -347,7 +347,7 @@ def build_article(a, arts):
   {newsletter_html()}
 </main>
 {footer()}'''
-    return page(f'{a["title"]} | Farol IA', desc, body, og_image=a["img"],
+    return page(f'{a["title"]} | Bússola IA', desc, body, og_image=a["img"],
                 og_type="article", canonical=url_of(a))
 
 
@@ -368,8 +368,8 @@ def build_editoria(cat, label, arts):
   <div class="wrap">{newsletter_html()}</div>
 </main>
 {footer()}'''
-    return page(f"{label} | Farol IA",
-                f"Matérias de {label} do Farol IA, revista de tecnologia em linguagem simples, com fontes verificadas.",
+    return page(f"{label} | Bússola IA",
+                f"Matérias de {label} da Bússola IA, revista de tecnologia em linguagem simples, com fontes verificadas.",
                 body, canonical=f"/editoria/{cat}/")
 
 
@@ -379,14 +379,14 @@ def build_terms():
   <a class="backlink" href="/">← Voltar para a capa</a>
   <h1>Termos de Uso e Privacidade</h1>
   <div class="article-body">
-    <p><strong>Uso:</strong> o conteúdo do Farol IA é informativo e educacional, publicado com links para as fontes originais em cada matéria. Você pode compartilhar os links livremente; a republicação de textos completos pede autorização da redação.</p>
-    <p><strong>Privacidade:</strong> esta edição de lançamento não usa cookies de rastreamento nem coleta dados de leitura. O único cadastro é a newsletter gratuita: ao se inscrever, seu e-mail é usado apenas para enviar o resumo semanal, e você pode cancelar quando quiser respondendo a qualquer edição. Doações por Pix ou PayPal são processadas pelas instituições de pagamento — o Farol IA não recebe nem guarda dados do seu cartão ou da sua conta.</p>
+    <p><strong>Uso:</strong> o conteúdo da Bússola IA é informativo e educacional, publicado com links para as fontes originais em cada matéria. Você pode compartilhar os links livremente; a republicação de textos completos pede autorização da redação.</p>
+    <p><strong>Privacidade:</strong> esta edição de lançamento não usa cookies de rastreamento nem coleta dados de leitura. O único cadastro é a newsletter gratuita: ao se inscrever, seu e-mail é usado apenas para enviar o resumo semanal, e você pode cancelar quando quiser respondendo a qualquer edição. Doações por Pix ou PayPal são processadas pelas instituições de pagamento — a Bússola IA não recebe nem guarda dados do seu cartão ou da sua conta.</p>
     <p><strong>Publicidade:</strong> quando ativada, será limitada a um bloco por matéria, sempre identificado com o selo “Publicidade”.</p>
   </div>
 </main>
 {footer()}'''
-    return page("Termos de Uso e Privacidade | Farol IA",
-                "Termos de uso e privacidade do Farol IA: conteúdo informativo, sem cookies de rastreamento, newsletter gratuita e publicidade identificada.",
+    return page("Termos de Uso e Privacidade | Bússola IA",
+                "Termos de uso e privacidade da Bússola IA: conteúdo informativo, sem cookies de rastreamento, newsletter gratuita e publicidade identificada.",
                 body, canonical="/termos/")
 
 

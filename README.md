@@ -1,7 +1,7 @@
 # Bússola IA
 
 Revista online de tecnologia em linguagem simples, hospedada no
-**Cloudflare Pages (plano gratuito)**: https://farol-3l5.pages.dev/
+**Cloudflare Pages (plano gratuito)**: https://bussolaia.pages.dev/
 
 ## Como funciona
 

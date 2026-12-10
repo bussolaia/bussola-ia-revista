@@ -129,6 +129,7 @@ def header(active_cat=None, manchete=""):
     <a class="btn btn-warm" href="/#apoie">Apoie a Bússola</a>
     <a class="btn btn-warm" href="/#newsletter">Receber novidades</a>
   </div>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Ativar modo escuro"><span class="theme-icon" aria-hidden="true">🌙</span><span class="theme-label">Modo escuro</span></button>
 </div></header>
 <nav class="editorias" aria-label="Editorias"><div class="wrap">{''.join(nav)}</div></nav>'''
 
@@ -161,7 +162,9 @@ def page(title, description, body, og_image=None, og_type="website", canonical="
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
+<script>(function(){{try{{var t=localStorage.getItem('bussola-theme');if(t!=='dark'&&t!=='light'){{t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}}document.documentElement.setAttribute('data-theme',t);document.documentElement.style.colorScheme=t;}}catch(e){{document.documentElement.setAttribute('data-theme','light');}}}})();</script>
+<noscript><style>.theme-toggle{{display:none}}</style></noscript>
 <meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{BASE}{canonical}">
 <link rel="icon" type="image/webp" href="{FAVICON}">

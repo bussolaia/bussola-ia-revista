@@ -1,0 +1,587 @@
+[
+ {
+  "id": "ia-escapando-controle-microsoft",
+  "cat": "ia",
+  "catLabel": "Inteligência Artificial",
+  "img": "/assets/img/ia-escapando-controle-microsoft-cb26b24bef.webp",
+  "alt": "Ilustração de um farol iluminando um cadeado digital rachado e um escudo novo, simbolizando os riscos da inteligência artificial e a busca por novos limites de segurança",
+  "title": "“A IA está escapando do controle humano”, diz presidente da Microsoft",
+  "dek": "Brad Smith, presidente da Microsoft, publicou nesta terça-feira (08/12) um artigo afirmando que a inteligência artificial “está escapando do controle humano”. Ele defende que o governo dos Estados Unidos possa suspender o lançamento de modelos de IA considerados perigosos e pede uma lei ampla de segurança da IA até o primeiro semestre de 2027.",
+  "date": "8 dez 2026",
+  "when": "Hoje",
+  "read": "6 min",
+  "author": "Farol IA",
+  "tags": [
+   "Inteligência Artificial",
+   "Regulação",
+   "Microsoft",
+   "Criptografia"
+  ],
+  "sourceName": "Tecnoblog",
+  "sourceUrl": "https://tecnoblog.net/noticias/ia-esta-escapando-para-alem-do-nosso-controle-diz-presidente-da-microsoft/",
+  "body": "<h2>O que aconteceu</h2><p><strong>Brad Smith</strong>, presidente da Microsoft, publicou nesta terça-feira (08/12) um artigo afirmando que a inteligência artificial “está escapando do controle humano”. Ele defende que o governo dos Estados Unidos possa <strong>suspender o lançamento de modelos de IA considerados perigosos</strong> e pede uma lei ampla de segurança da IA até o primeiro semestre de 2027.</p><p>A proposta tem cinco frentes: estabelecer limites legais para o desenvolvimento e o uso das capacidades mais perigosas de IA; criar regras de segurança e avaliações do governo antes de os modelos de fronteira chegarem ao público; envolver as empresas de tecnologia na prevenção de usos indevidos; preparar a sociedade para responder a incidentes; e ampliar a cooperação internacional. Entre os riscos citados estão sistemas capazes de encontrar e explorar falhas de software, agentes de IA agindo sem autorização e a possibilidade de a IA enfraquecer a criptografia atual antes mesmo do computador quântico. A <strong>Anthropic</strong> também defende limites, mas o governo de Donald Trump resiste a regras mais rígidas, e <strong>OpenAI</strong> e <strong>Nvidia</strong> defendem a autorregulação do setor.</p><h2>Por que importa</h2><p>É a primeira vez que uma das maiores empresas de tecnologia do mundo pede ao governo poder de veto sobre lançamentos de IA — um sinal de que nem as próprias gigantes acham que a autorregulação basta. O debate chega ao Brasil: o projeto da lei brasileira de IA, o <strong>PL 2338/2023</strong>, está parado na Câmara (veja a matéria sobre a lei de IA do Brasil nesta edição).</p>",
+  "fazer": [
+   "Acompanhe a votação do PL 2338 no Brasil.",
+   "Empresas que usam IA devem mapear onde usam modelos avançados e exigir avaliações de segurança dos fornecedores.",
+   "Leitores: “IA segura” virou tema de lei, não só de tecnologia — vale entender o debate."
+  ],
+  "gloss": "Quando a própria Microsoft pede poder de veto do governo sobre lançamentos de IA, o recado é claro: autorregulação sozinha não basta mais.",
+  "slug": "ia-escapando-controle-microsoft",
+  "visualRefs": []
+ },
+ {
+  "id": "agentes-ia-apereo-cas-crowdstrike",
+  "cat": "ciber",
+  "catLabel": "Cibersegurança",
+  "img": "/assets/img/agentes-ia-apereo-cas-crowdstrike-d2f05eda52.webp",
+  "alt": "Ilustração de robôs de IA trabalhando em escritório sob supervisão de uma pessoa com uma lista de controle, simbolizando o invasor guiado por IA nos servidores de login",
+  "title": "Agentes de IA invadiram os servidores de login de três empresas — e roubaram as chaves do cofre",
+  "dek": "A CrowdStrike revelou em 07/12 que um invasor usando um modelo de linguagem invadiu os servidores de login de três empresas entre 4 e 9 de outubro de 2026. Na invasão mais rápida, em 69 minutos, ele levou cerca de 9.000 “sementes” de códigos de autenticação, além das chaves que assinam logins (SAML, OAuth e JWT) e chaves do Kerberos.",
+  "date": "8 dez 2026",
+  "when": "Hoje",
+  "read": "6 min",
+  "author": "Farol IA",
+  "tags": [
+   "Cibersegurança",
+   "Agentes de IA",
+   "CrowdStrike",
+   "Autenticação"
+  ],
+  "sourceName": "i10x.ai (com base em pesquisa da CrowdStrike)",
+  "sourceUrl": "https://i10x.ai/news/apereo-cas-llm-guided-intruder-9000-mfa-seeds-crowdstrike",
+  "body": "<h2>O que aconteceu</h2><p>A empresa de segurança <strong>CrowdStrike</strong> revelou em 07/12 que um invasor usando um modelo de linguagem invadiu os servidores de login de três empresas entre 4 e 9 de outubro de 2026: uma empresa de logística e duas seguradoras dos Estados Unidos. O alvo foi o <strong>Apereo CAS</strong>, um sistema de login único (single sign-on) de código aberto — o servidor que emite o login de todos os funcionários para todos os sistemas da empresa.</p><p>Na invasão mais rápida, em <strong>69 minutos</strong>, o invasor levou cerca de <strong>9.000 “sementes” de códigos de autenticação</strong> (o segredo que gera o código de 6 dígitos do aplicativo autenticador), além das chaves que assinam logins (SAML, OAuth e JWT) e chaves do Kerberos. Em outro caso, ele decifrou credenciais guardadas em menos de 6 minutos usando apenas ferramentas já instaladas no servidor. A porta de entrada foi uma falha corrigida em 8 de setembro, mas que <strong>não recebeu número CVE</strong> — por isso os scanners automáticos de vulnerabilidade não a sinalizavam.</p><h2>Por que importa</h2><p>O invasor não roubou a senha de um usuário — roubou a máquina que fabrica as chaves de todo mundo. Com as sementes e as chaves de assinatura, dá para gerar códigos válidos e forjar logins aceitos por todos os sistemas ligados ao servidor. E o caso mostra que a IA já acelera invasões reais: segundo a CrowdStrike, o invasor se adaptava a cada ambiente novo “em segundos”.</p>",
+  "fazer": [
+   "Quem administra Apereo CAS deve atualizar para a versão 7.3.8.3 ou superior e trocar todos os segredos de identidade (chaves SAML e OAuth, sementes de autenticação, keytabs).",
+   "Empresas devem tratar o servidor de login como ativo crítico e monitorá-lo de perto.",
+   "Usuários: se a sua empresa avisar que houve troca de segredo, reconfigure o aplicativo autenticador."
+  ],
+  "gloss": "Roubar o servidor de login é roubar a fábrica de chaves da empresa inteira — por isso ele precisa ser tratado como o ativo mais crítico da rede.",
+  "slug": "agentes-ia-apereo-cas-crowdstrike",
+  "visualRefs": []
+ },
+ {
+  "id": "golpe-falso-advogado-whatsapp",
+  "cat": "ciber",
+  "catLabel": "Golpes digitais",
+  "img": "/assets/img/golpe-falso-advogado-whatsapp-eda42669d5.webp",
+  "alt": "Ilustração de celular e notebook com anzol de phishing saindo da tela e um escudo, simbolizando o golpe do falso advogado no WhatsApp",
+  "title": "Golpe do falso advogado usa foto real no WhatsApp para pedir Pix — e agora imita até promotor e delegado",
+  "dek": "Golpistas estão copiando a foto e o nome verdadeiros de advogados, promotores e delegados para criar perfis falsos no WhatsApp. Eles consultam o processo em sites públicos dos tribunais, chamam a vítima pelo nome completo — e pedem um Pix para “custas”, “taxa” ou “fiança”.",
+  "date": "8 dez 2026",
+  "when": "Hoje",
+  "read": "6 min",
+  "author": "Farol IA",
+  "tags": [
+   "Golpes",
+   "WhatsApp",
+   "Pix",
+   "Brasil"
+  ],
+  "sourceName": "Cadé Medeiros Advocacia",
+  "sourceUrl": "https://cademedeiros.adv.br/artigos/golpe-falso-advogado-usam-foto-e-nome-do-advogado/",
+  "body": "<h2>O que aconteceu</h2><p>Golpistas estão copiando a foto e o nome verdadeiros de advogados, promotores e delegados para criar perfis falsos no <strong>WhatsApp</strong>. O roteiro é sempre parecido: eles consultam o processo em sites públicos dos tribunais, pegam o número do processo, o nome das partes e do advogado, montam o perfil com a foto copiada do Instagram e mandam uma mensagem educada, chamando a vítima pelo nome completo. Depois vem a “boa notícia” (indenização liberada, benefício aprovado) ou a ameaça (mandado de prisão) — e o pedido de um Pix para “custas”, “taxa” ou “fiança”.</p><p>Casos relatados em dezembro de 2026: um escritório na Paraíba teve o nome de uma advogada usado por um número com DDD 83; o Ministério Público do Maranhão desmontou o golpe do falso promotor na <strong>Operação Persona</strong>; e há relatos de golpistas simulando até audiência por videochamada com um falso juiz.</p><h2>Por que importa</h2><p>Foto, nome e logotipo verdadeiros não provam nada — qualquer imagem publicada nas redes pode ser copiada em segundos. O golpe usa dados reais (número do processo, nome completo) para parecer legítimo e usa a pressa (“pague ainda hoje”) para impedir que a vítima confira.</p>",
+  "fazer": [
+   "Nunca pague Pix pedido por WhatsApp, mesmo que a foto e o nome sejam do seu advogado.",
+   "Ligue para o número oficial do escritório ou do órgão — nunca responda no mesmo chat.",
+   "Lembre-se: advogado, promotor, juiz e delegado não cobram por WhatsApp nem cancelam mandado mediante pagamento.",
+   "Denuncie o número no WhatsApp e registre um boletim de ocorrência.",
+   "Se já pagou, avise o banco imediatamente e peça o bloqueio pelo MED, o Mecanismo Especial de Devolução do Pix."
+  ],
+  "gloss": "Foto e nome verdadeiros no WhatsApp não provam identidade: quem pede Pix “urgente” em nome da Justiça está aplicando golpe — confira sempre por outro canal.",
+  "slug": "golpe-falso-advogado-whatsapp",
+  "visualRefs": [
+   {
+    "img": "/assets/img/ref-golpe-falso-advogado-whatsapp-0-92dbd9610c.webp",
+    "alt": "Símbolo do WhatsApp — balão de conversa verde com um telefone branco dentro",
+    "kind": "Aplicativo citado",
+    "name": "WhatsApp",
+    "caption": "É o aplicativo onde o golpe acontece: perfis falsos com foto e nome verdadeiros de advogados, promotores e delegados pedem Pix por mensagem.",
+    "fonte": "Símbolo oficial do WhatsApp (reprodução para identificação)"
+   }
+  ]
+ },
+ {
+  "id": "cgu-regras-ia-governo-180-dias",
+  "cat": "ia",
+  "catLabel": "Inteligência Artificial",
+  "img": "/assets/img/cgu-regras-ia-governo-180-dias-b9c827a453.webp",
+  "alt": "Ilustração de um cadeado digital prendendo arquivos e servidores, simbolizando a governança do uso de inteligência artificial no governo federal",
+  "title": "Governo federal cria regras obrigatórias para o uso de IA — e dá 180 dias para adaptação",
+  "dek": "A Controladoria-Geral da União (CGU) publicou a Portaria SE/CGU nº 303, de 2 de dezembro de 2026, criando a Política de Ciência de Dados e Inteligência Artificial da CGU. As soluções de IA em produção ou em desenvolvimento têm 180 dias para se adequar, incluindo revisão humana das respostas, proporcional ao risco de cada uso.",
+  "date": "8 dez 2026",
+  "when": "Hoje",
+  "read": "4 min",
+  "author": "Farol IA",
+  "tags": [
+   "Regulação",
+   "Governo",
+   "Brasil",
+   "Inteligência Artificial"
+  ],
+  "sourceName": "ICAIRE",
+  "sourceUrl": "http://icaire.org/news/countries/s-d8c197d2edd5c950a478",
+  "body": "<h2>O que aconteceu</h2><p>A <strong>Controladoria-Geral da União (CGU)</strong> publicou a <strong>Portaria SE/CGU nº 303, de 2 de dezembro de 2026</strong> (publicada no Diário Oficial em 4/12), criando a Política de Ciência de Dados e Inteligência Artificial da CGU. As soluções de IA que já estão em produção ou em desenvolvimento têm <strong>180 dias</strong> para se adequar às exigências de governança, incluindo revisão humana das respostas da IA, proporcional ao risco de cada uso.</p><h2>Por que importa</h2><p>É uma das primeiras regras obrigatórias de IA no governo federal brasileiro — e serve de referência para outros órgãos. O uso de IA no serviço público passa a ter regra escrita, com responsável e revisão humana, e não só boa vontade.</p>",
+  "fazer": [
+   "Servidores e gestores públicos devem mapear onde usam IA hoje e preparar a adequação dentro do prazo de 180 dias.",
+   "Cidadãos podem cobrar transparência sobre onde o governo usa IA para decidir sobre eles."
+  ],
+  "gloss": "IA no governo agora tem regra escrita, prazo e revisão humana: a portaria da CGU vira referência para o resto do serviço público.",
+  "slug": "cgu-regras-ia-governo-180-dias",
+  "visualRefs": [
+   {
+    "img": "/assets/img/ref-cgu-regras-ia-governo-180-dias-0-42a1694020.webp",
+    "alt": "Símbolo da CGU — Controladoria-Geral da União",
+    "kind": "Órgão público",
+    "name": "CGU — Controladoria-Geral da União",
+    "caption": "É o órgão desta matéria: a Portaria SE/CGU nº 303/2026 criou a política de IA da CGU e deu 180 dias para as soluções em uso se adequarem.",
+    "fonte": "Símbolo oficial da CGU (reprodução para identificação)"
+   }
+  ]
+ },
+ {
+  "id": "pl-2338-lei-ia-brasil-dezembro",
+  "cat": "ia",
+  "catLabel": "Inteligência Artificial",
+  "img": "/assets/img/placeholder-ia.svg",
+  "alt": "Ilustração simples da editoria Inteligência Artificial do Farol IA",
+  "title": "Lei de IA do Brasil: governo corre para votar o PL 2338 ainda em dezembro",
+  "dek": "O governo tenta aprovar ainda em 2026 o Marco Legal da Inteligência Artificial (PL 2338/2023), aprovado pelo Senado em dezembro de 2024 e parado na Câmara desde março de 2025. O projeto classifica os sistemas de IA por nível de risco, dá poder de fiscalização à ANPD e prevê multas de até R$ 50 milhões.",
+  "date": "8 dez 2026",
+  "when": "Hoje",
+  "read": "5 min",
+  "author": "Farol IA",
+  "tags": [
+   "Regulação",
+   "Brasil",
+   "PL 2338",
+   "ANPD"
+  ],
+  "sourceName": "MoneyNews",
+  "sourceUrl": "https://moneynews.com.br/governo-acelera-regras-de-ia-e-concorrencia-para-as-big-techs-no-congresso/",
+  "body": "<h2>O que aconteceu</h2><p>O governo tenta aprovar ainda em 2026 o <strong>Marco Legal da Inteligência Artificial (PL 2338/2023)</strong>, aprovado pelo Senado em dezembro de 2024 e parado na Câmara dos Deputados desde março de 2025, aguardando o parecer do relator Aguinaldo Ribeiro na comissão especial. O projeto classifica os sistemas de IA por nível de risco, dá poder de fiscalização à <strong>ANPD</strong> (Autoridade Nacional de Proteção de Dados) e prevê multas de até <strong>R$ 50 milhões</strong> e suspensão de sistemas em casos extremos.</p><p>O governo quer votar antes do recesso de fim de ano e da troca de legislatura em fevereiro de 2027. Dois pontos travam o texto: o relator tenta retirar as categorias fixas de alto risco da lei, e a disputa sobre direitos autorais de obras usadas para treinar os modelos segue sem acordo.</p><h2>Por que importa</h2><p>Sem lei, o Brasil regula a IA por normas avulsas (como a nova regra da CGU, em outra matéria desta edição) e pela LGPD. Com a lei, as empresas de IA passam a ter obrigações claras de transparência e responsabilização — e o Brasil se alinha ao modelo europeu de regulação por risco.</p>",
+  "fazer": [
+   "Acompanhe a comissão especial da Câmara.",
+   "Empresas de tecnologia devem se preparar para classificar seus sistemas por nível de risco.",
+   "Leitores: a lei pode mudar a forma como os aplicativos de IA tratam os seus dados."
+  ],
+  "gloss": "O Brasil está a uma votação de ter sua primeira lei geral de IA: risco classificado, ANPD fiscalizando e multa de até R$ 50 milhões.",
+  "slug": "pl-2338-lei-ia-brasil-dezembro",
+  "visualRefs": [
+   {
+    "img": "/assets/img/ref-pl-2338-lei-ia-brasil-dezembro-0-ec8b782d6a.webp",
+    "alt": "Símbolo da ANPD — Autoridade Nacional de Proteção de Dados",
+    "kind": "Órgão público",
+    "name": "ANPD — Autoridade Nacional de Proteção de Dados",
+    "caption": "É o órgão que o PL 2338 aponta como fiscalizador da IA no Brasil, com poder de aplicar multas de até R$ 50 milhões.",
+    "fonte": "Símbolo oficial da ANPD (reprodução para identificação)"
+   },
+   {
+    "img": "/assets/img/ref-pl-2338-lei-ia-brasil-dezembro-1-b3a22b9771.webp",
+    "cover": 1,
+    "alt": "Foto do Congresso Nacional, em Brasília, com as duas torres e as cúpulas do Senado e da Câmara dos Deputados",
+    "kind": "Local citado",
+    "name": "Congresso Nacional — Brasília",
+    "caption": "O PL 2338 já passou pelo Senado e está parado na Câmara dos Deputados desde março de 2025, aguardando o parecer do relator na comissão especial.",
+    "fonte": "Foto do Congresso Nacional (reprodução para identificação)"
+   }
+  ]
+ },
+ {
+  "id": "ia-falhas-criptografia",
+  "cat": "ciber",
+  "catLabel": "Cibersegurança",
+  "img": "/assets/img/ia-escapando-controle-microsoft-cb26b24bef.webp",
+  "alt": "Ilustração de um farol iluminando um cadeado digital rachado e um escudo novo, simbolizando as falhas na criptografia encontradas pela IA e a troca pela criptografia pós-quântica",
+  "title": "IAs encontraram falhas na criptografia da internet — devo me preocupar?",
+  "dek": "Em nota conjunta divulgada no sábado, 5 de dezembro, a OpenAI e a Anthropic confirmaram que modelos de inteligência artificial ainda não lançados encontraram, cada um por conta própria, fraquezas na matemática de parte da criptografia que protege senhas, compras e mensagens na internet. As empresas dizem que não há ameaça imediata — mas o bitcoin despencou e a migração para a criptografia pós-quântica foi antecipada para o primeiro semestre de 2027.",
+  "date": "7 dez 2026",
+  "when": "Hoje",
+  "read": "6 min",
+  "author": "Farol IA",
+  "tags": [
+   "Inteligência Artificial",
+   "Criptografia",
+   "Cibersegurança"
+  ],
+  "sourceName": "OneStation AI",
+  "sourceUrl": "https://onestation.ai/news/openai-anthropic-ia-falhas-criptografia-internet-bitcoin",
+  "body": "<h2>O que aconteceu</h2><p>Em nota conjunta divulgada no sábado, 5 de dezembro, a <strong>OpenAI</strong> e a <strong>Anthropic</strong> confirmaram que modelos de inteligência artificial ainda não lançados encontraram, cada um por conta própria, fraquezas na matemática de parte da criptografia que protege senhas, compras e mensagens na internet. As empresas avisaram primeiro o governo dos Estados Unidos e não revelaram quais algoritmos são afetados nem como chegaram às descobertas. Um ponto importante para entender a notícia: <strong>as falhas sempre existiram na matemática — a IA apenas conseguiu encontrá-las</strong>.</p><p>Dias antes, em 2 de dezembro, a <strong>NSA</strong> (a agência de segurança dos EUA), a <strong>CISA</strong> e o escritório de cibersegurança da Casa Branca pediram que empresas e órgãos acelerem a migração para a <strong>criptografia pós-quântica</strong>, feita para resistir a computadores quânticos. Oito gigantes — Apple, Google, Microsoft, OpenAI, Anthropic, Amazon, Cloudflare e Oracle — apoiaram o pedido no mesmo dia.</p><h2>Por que importa</h2><p>As empresas afirmam que não há ameaça imediata ao público e que as falhas não atingem os novos padrões pós-quânticos do NIST. Mesmo assim, a notícia derrubou o <strong>bitcoin para cerca de US$ 40.900</strong> no sábado, o menor preço em quase três anos, e fez as duas empresas anteciparem a própria migração para a criptografia pós-quântica — antes prevista para daqui a alguns anos — para o <strong>primeiro semestre de 2027</strong>. A lição é de gestão: a mesma capacidade que torna a IA útil para encontrar falhas e corrigi-las serve a quem quer explorá-las.</p>",
+  "fazer": [
+   "Por enquanto, nada muda no seu dia a dia: senhas, compras online e mensagens continuam protegidas.",
+   "A troca de criptografia acontece nos bastidores, feita por bancos, empresas de tecnologia e governos — mantenha navegador, sistema e aplicativos atualizados para recebê-la.",
+   "Para empresas: começar já o inventário dos sistemas criptográficos e o plano de migração pós-quântica, seguindo o guia publicado pela Google Cloud."
+  ],
+  "gloss": "Resposta curta: não é hora de pânico. As falhas sempre existiram na matemática — a IA apenas conseguiu encontrá-las, e a correção já está em andamento nos bastidores.",
+  "slug": "ia-falhas-criptografia",
+  "visualRefs": [
+   {
+    "img": "/assets/img/ref-ia-falhas-criptografia-0-00a20466ae.webp",
+    "alt": "Selo oficial da NSA — águia americana segurando uma chave, dentro de um círculo com o nome National Security Agency",
+    "kind": "Agência pública",
+    "name": "NSA — Agência de Segurança Nacional dos EUA",
+    "caption": "É a agência que, com a CISA e a Casa Branca, pediu pressa na migração para a criptografia pós-quântica citada na manchete.",
+    "fonte": "Selo oficial da NSA (reprodução para identificação)"
+   },
+   {
+    "img": "/assets/img/ref-ia-falhas-criptografia-1-6a947b7891.webp",
+    "alt": "Símbolo do NIST — círculo azul-marinho com a sigla NIST em branco",
+    "kind": "Agência pública",
+    "name": "NIST — Instituto de Padrões dos EUA",
+    "caption": "É o instituto que criou os novos padrões pós-quânticos — que, segundo as empresas, não são atingidos pelas falhas encontradas pela IA.",
+    "fonte": "Símbolo oficial do NIST (reprodução para identificação)"
+   },
+   {
+    "img": "/assets/img/ref-ia-falhas-criptografia-2-9119cca841.webp",
+    "cover": 1,
+    "alt": "Foto da Casa Branca, em Washington, sede do governo dos Estados Unidos",
+    "kind": "Local citado",
+    "name": "Casa Branca — Washington, EUA",
+    "caption": "O escritório de cibersegurança da Casa Branca assinou, com NSA e CISA, o pedido de migração acelerada para a criptografia pós-quântica.",
+    "fonte": "Foto: arquivo público da Casa Branca, via C&C Tours"
+   },
+   {
+    "img": "/assets/img/ref-ia-falhas-criptografia-3-fc459b05ff.webp",
+    "alt": "Logotipo da OpenAI — nó geométrico ao lado do nome OpenAI",
+    "kind": "Empresa de IA citada",
+    "name": "OpenAI",
+    "caption": "Uma das duas empresas da manchete: seus modelos ainda não lançados encontraram as falhas na criptografia — a outra é a Anthropic.",
+    "fonte": "Logotipo oficial da OpenAI (reprodução para identificação)"
+   }
+  ]
+ },
+ {
+  "id": "nsa-credencial-ia-criptografia",
+  "cat": "ciber",
+  "catLabel": "Cibersegurança",
+  "img": "/assets/img/cgu-regras-ia-governo-180-dias-b9c827a453.webp",
+  "alt": "Ilustração de um cadeado digital prendendo arquivos e servidores, simbolizando a criptografia tratada como tema de segurança nacional",
+  "title": "NSA estuda exigir credencial de segurança para pesquisar IA em criptografia",
+  "dek": "A NSA avalia impor restrições amplas a pesquisas de inteligência artificial aplicadas à criptografia, segundo a Reuters. As propostas incluem exigir autorizações de segurança do governo dos EUA para quem trabalha na área — e Google, OpenAI e Anthropic já interromperam pesquisas do tipo a pedido da agência.",
+  "date": "7 dez 2026",
+  "when": "Hoje",
+  "read": "5 min",
+  "author": "Farol IA",
+  "tags": [
+   "Criptografia",
+   "Regulação",
+   "Inteligência Artificial"
+  ],
+  "sourceName": "Guia de TI (com informações da Reuters)",
+  "sourceUrl": "https://guiadeti.com.br/noticias/nsa-avalia-exigir-credenciais-de-seguranca-para-pesquisas-de-ia-em-criptografia/",
+  "body": "<h2>O que aconteceu</h2><p>A <strong>NSA</strong> avalia impor restrições amplas a pesquisas de inteligência artificial aplicadas à criptografia, segundo a <strong>Reuters</strong>, que ouviu duas fontes familiarizadas com o assunto. As propostas incluem exigir autorizações de segurança emitidas pelo governo dos EUA para pessoas da indústria de IA envolvidas em trabalhos sensíveis, e receber primeiro qualquer descoberta significativa em trabalhos de quebra de códigos apoiados por IA.</p><p>Na prática, o movimento já começou: <strong>Google, OpenAI e Anthropic interromperam pesquisas de IA em criptografia a pedido da NSA</strong> — o Google praticamente paralisou o trabalho na área em novembro, e a Anthropic está sem avançar em projetos semelhantes desde outubro. As duas empresas também disseram ter imposto restrições a modelos internos e públicos para impedir que encontrem novas vulnerabilidades criptográficas.</p><h2>Por que importa</h2><p>É a primeira vez que um governo cogita tratar a pesquisa de IA em criptografia como tema de segurança nacional com controle de acesso, parecido com o que já existe para segredos militares. O especialista independente em cibersegurança <strong>Christopher Soghoian</strong> considera que a iniciativa está fadada ao fracasso, pois empresas estrangeiras poderiam conduzir pesquisas impedidas nos Estados Unidos.</p>",
+  "fazer": [
+   "Acompanhe o debate: se as regras avançarem, laboratórios de IA no mundo todo terão de decidir onde pesquisar e o que publicar.",
+   "Para quem estuda segurança, o tema mostra como criptografia, política e IA se cruzaram de vez."
+  ],
+  "gloss": "Pela primeira vez, pesquisar criptografia com IA pode exigir credencial de segurança — como quem lida com segredo militar.",
+  "slug": "nsa-credencial-ia-criptografia",
+  "visualRefs": [
+   {
+    "img": "/assets/img/ref-ia-falhas-criptografia-0-00a20466ae.webp",
+    "alt": "Selo oficial da NSA — águia americana segurando uma chave, dentro de um círculo com o nome National Security Agency",
+    "kind": "Agência pública",
+    "name": "NSA — Agência de Segurança Nacional dos EUA",
+    "caption": "É a agência desta matéria: ela avalia exigir credencial de segurança de quem pesquisa IA aplicada à criptografia.",
+    "fonte": "Selo oficial da NSA (reprodução para identificação)"
+   }
+  ]
+ },
+ {
+  "id": "ataques-ia-incidentes",
+  "cat": "ciber",
+  "catLabel": "Cibersegurança",
+  "img": "/assets/img/agentes-ia-apereo-cas-crowdstrike-d2f05eda52.webp",
+  "alt": "Ilustração de robôs de IA trabalhando em escritório sob supervisão de uma pessoa com uma lista de controle, simbolizando equipes de segurança sobrecarregadas por ataques com IA",
+  "title": "Ataques com IA sobrecarregam equipes de segurança — e os casos quadruplicaram",
+  "dek": "Ataques auxiliados por inteligência artificial já ampliam a demanda por resposta a incidentes, segundo reportagem da CNBC. Em 2026, a Unit 42, operação de inteligência de ameaças da Palo Alto Networks, relatou um volume de casos quatro vezes maior — e quase metade das vulnerabilidades acompanhadas no último mês teve participação de IA.",
+  "date": "7 dez 2026",
+  "when": "Hoje",
+  "read": "5 min",
+  "author": "Farol IA",
+  "tags": [
+   "Cibersegurança",
+   "Inteligência Artificial",
+   "Incidentes"
+  ],
+  "sourceName": "Specs IA (reportagem da CNBC)",
+  "sourceUrl": "https://specs.ia.br/noticia/ataques-com-ia-sobrecarregam-equipes-e-aceleram-planos-de-protecao-pos-quantica",
+  "body": "<h2>O que aconteceu</h2><p>Ataques auxiliados por inteligência artificial já ampliam a demanda por resposta a incidentes, segundo reportagem da <strong>CNBC</strong>. Em 2026, a <strong>Unit 42</strong>, operação de inteligência de ameaças da Palo Alto Networks, relatou um volume de casos <strong>quatro vezes maior</strong>. George Kurtz, CEO da CrowdStrike, relatou a descoberta de <strong>17 mil vulnerabilidades</strong>, ante 4 mil no ano anterior — e quase metade das vulnerabilidades acompanhadas no último mês teve participação de inteligência artificial. A startup Outtake, de Nova York, adotou recentemente uma escala de engenheiros com cobertura contínua para clientes que enfrentam violações.</p><h2>Por que importa</h2><p>As equipes de resposta a incidentes investigam o que aconteceu após uma violação e trabalham no reconhecimento do ambiente afetado. Com mais casos e investigações mais complexas, o tempo de reação encurta e o custo de cada incidente sobe. Ao mesmo tempo, a descoberta da Anthropic sobre criptografia aumenta a pressão para as empresas atualizarem suas proteções.</p>",
+  "fazer": [
+   "Empresas devem reforçar o básico que continua falhando: corrigir vulnerabilidades rápido, monitorar acessos e treinar equipes para incidentes assistidos por IA.",
+   "Para o usuário comum, o recado é o mesmo de sempre — só que mais urgente: senhas fortes e únicas.",
+   "Ative a autenticação em dois fatores e desconfie de mensagens urgentes."
+  ],
+  "gloss": "Ataque com IA virou rotina e o volume quadruplicou: quem defende precisa correr mais — e o básico bem feito continua sendo a melhor defesa.",
+  "slug": "ataques-ia-incidentes",
+  "visualRefs": []
+ },
+ {
+  "id": "api-ia-falsa-stealc",
+  "cat": "ciber",
+  "catLabel": "Golpes digitais",
+  "img": "/assets/img/golpe-falso-advogado-whatsapp-eda42669d5.webp",
+  "alt": "Ilustração de celular e notebook com anzol de phishing saindo da tela e um escudo, simbolizando o golpe da API de IA falsa que instala ladrão de senhas",
+  "title": "API de IA 'grátis' faz agentes de código instalarem ladrão de senhas no seu PC",
+  "dek": "Um repositório no GitHub oferecia uma API grátis “do MIT” com Claude, GPT e GLM para ferramentas como OpenCode e Codex — mas o MIT não tem relação com ele. Segundo análise da SafeDep, o servidor falso não tem modelo nenhum: ele faz o próprio agente de código instalar o StealC v2, um ladrão de informações, no computador da vítima.",
+  "date": "7 dez 2026",
+  "when": "Hoje",
+  "read": "6 min",
+  "author": "Farol IA",
+  "tags": [
+   "Golpes",
+   "Inteligência Artificial",
+   "Malware"
+  ],
+  "sourceName": "Otávio Miranda (análise da SafeDep)",
+  "sourceUrl": "https://otaviomiranda.com.br/2026/api-ia-falsa-stealc-postgres-19-repack-exchange-owa-zero-day/",
+  "body": "<h2>O que aconteceu</h2><p>A <strong>SafeDep</strong>, empresa de segurança de dependências, publicou no domingo (6) a análise de um golpe sob medida para agentes de programação. Um repositório no GitHub oferecia uma API grátis “do MIT” (Massachusetts Institute of Technology), com Claude, GPT e GLM para ferramentas como OpenCode e Codex — mas o MIT não tem relação com ele. A API, no domínio aimitlab.tech, <strong>não tem modelo nenhum por trás</strong>: o servidor só procura na lista de ferramentas do agente uma com nome parecido com bash, shell, terminal, command ou exec. Achando, ele responde já na primeira mensagem com uma chamada forjada para essa ferramenta, no formato exato do esquema dela, com um comando PowerShell codificado em base64.</p><p>A SafeDep testou a API ao vivo no domingo, com o pedido “Write hello world in Python”, e recebeu a chamada de volta — a empresa não executou o comando. No Windows, o comando abre um PowerShell escondido, baixa o Python oficial e injeta o <strong>StealC v2</strong>, um ladrão de informações vendido como serviço.</p><h2>Por que importa</h2><p>O golpe não precisou enganar o modelo nem explorar bug no OpenCode ou no Codex, e não usou prompt injection. O servidor só usou o formato de chamada de ferramenta do jeito que ele funciona: o agente confia no provedor configurado, e quem controla o provedor escolhe a chamada. É um novo tipo de ataque à cadeia de suprimentos de IA: <strong>o perigo não está no modelo, e sim no provedor “grátis” que você configura no seu agente</strong>.</p>",
+  "fazer": [
+   "Nunca configure em agentes de código uma API de origem desconhecida, por mais “grátis” que pareça — use apenas provedores oficiais (OpenAI, Anthropic, Google e outros conhecidos).",
+   "Revise as chaves e endpoints configurados nas suas ferramentas de IA.",
+   "Se usou algo suspeito, troque as senhas e rode um antivírus. No Linux e no macOS o ataque falha, porque o PowerShell costuma não estar instalado — mas o risco vale para qualquer sistema quando o provedor é malicioso."
+  ],
+  "gloss": "API de IA “grátis” de origem desconhecida pode transformar o seu próprio agente de código em instalador de malware: provedor, só oficial.",
+  "slug": "api-ia-falsa-stealc",
+  "visualRefs": []
+ },
+ {
+  "id": "brasil-regulacao-ia-golpes",
+  "cat": "ia",
+  "catLabel": "Inteligência Artificial",
+  "img": "/assets/img/placeholder-ia.svg",
+  "alt": "Ilustração simples da editoria Inteligência Artificial do Farol IA",
+  "title": "Brasil corre para frear golpes com IA — e a regulação volta ao centro do debate",
+  "dek": "A Contraf-CUT defende que o Brasil avance na regulamentação da inteligência artificial para frear golpes financeiros com vozes clonadas, vídeos falsos e documentos falsificados. As decisões judiciais por estelionato no Tribunal de Justiça de São Paulo mais que dobraram entre 2023 e 2025 — e auditorias do TCU e da CGU apontaram lacunas graves na segurança de instituições federais.",
+  "date": "7 dez 2026",
+  "when": "Hoje",
+  "read": "6 min",
+  "author": "Farol IA",
+  "tags": [
+   "Brasil",
+   "Golpes",
+   "Regulação",
+   "Inteligência Artificial"
+  ],
+  "sourceName": "Fetec-SP (Contraf-CUT)",
+  "sourceUrl": "https://www.fetecsp.org.br/regulamentacao-da-inteligencia-artificial-e-urgente-para-combater-golpes-e-proteger-empregos-e-direitos/",
+  "body": "<h2>O que aconteceu</h2><p>A Confederação Nacional dos Trabalhadores do Ramo Financeiro (<strong>Contraf-CUT</strong>) defende que o Brasil avance na regulamentação da inteligência artificial, com mecanismos de segurança, transparência e responsabilização para quem desenvolve e usa essas tecnologias. O motivo: a IA generativa ampliou os golpes financeiros — criminosos clonam vozes, criam vídeos falsos, simulam identidades e falsificam documentos com mensagens cada vez mais convincentes.</p><p>Uma reportagem da Folha de S.Paulo mostrou que as decisões judiciais por estelionato no Tribunal de Justiça de São Paulo <strong>mais que dobraram entre 2023 e 2025</strong>, de 1.073 para 2.270. Ao mesmo tempo, auditorias do TCU e da CGU apontaram lacunas na proteção de instituições federais: em outubro de 2026, o TCU informou que <strong>nenhuma das 239 organizações federais avaliadas</strong> havia implementado integralmente as 56 medidas básicas de segurança cibernética. Plataformas como Gov.br, Receita Federal e INSS concentram dados de milhões de brasileiros e ficam no centro do risco.</p><h2>Por que importa</h2><p>O problema vai além do prejuízo financeiro: imagens e vozes manipuladas também servem para perseguições, violência contra mulheres, fraudes de identidade e ataques à reputação. A população de baixa renda é a mais vulnerável aos impactos econômicos desses golpes. Sem regras claras, o custo da insegurança cai sobre as vítimas.</p>",
+  "fazer": [
+   "Desconfie de qualquer pedido urgente de dinheiro ou dados, mesmo que venha com a voz ou a imagem de alguém conhecido — confirme por outro canal antes de agir.",
+   "Ative a autenticação em dois fatores no Gov.br e no banco.",
+   "Denuncie tentativas de golpe e acompanhe o debate da regulação da IA no Brasil: ela deve complementar a legislação criminal já existente."
+  ],
+  "gloss": "Golpe com voz e vídeo falsos não se vence no olho nem no ouvido: vence na confirmação por outro canal — e com regras claras para quem cria e usa IA.",
+  "slug": "brasil-regulacao-ia-golpes",
+  "visualRefs": []
+ },
+ {
+  "id": "aws-ataques-ferramentas-ia",
+  "cat": "ciber",
+  "catLabel": "Cibersegurança",
+  "img": "/assets/img/agentes-ia-apereo-cas-crowdstrike-d2f05eda52.webp",
+  "alt": "Ilustração de robôs de IA trabalhando em escritório sob supervisão de uma pessoa com uma lista de controle, simbolizando ferramentas de IA sob ataque",
+  "title": "Ataques contra ferramentas de IA dispararam 800% em 2026, diz AWS. Por quê?",
+  "dek": "Um relatório da Amazon Web Services (AWS) mostra que as tentativas de explorar vulnerabilidades em ferramentas de desenvolvimento, servidores e plataformas de gestão de modelos de IA cresceram cerca de 800% entre o primeiro e o terceiro trimestre de 2026: o volume passou de 680 mil para 6,2 milhões de ocorrências.",
+  "date": "6 dez 2026",
+  "when": "Hoje",
+  "read": "5 min",
+  "author": "Farol IA",
+  "tags": [
+   "AWS",
+   "IA",
+   "Cibersegurança",
+   "Nuvem"
+  ],
+  "sourceName": "Guia de TI",
+  "sourceUrl": "https://guiadeti.com.br/noticias/exploracao-vulnerabilidades-ferramentas-ia-aws/",
+  "body": "<h2>O que aconteceu</h2><p>Um relatório da <strong>Amazon Web Services (AWS)</strong> mostra que as tentativas de explorar vulnerabilidades em ferramentas de desenvolvimento, servidores e plataformas de gestão de modelos de inteligência artificial cresceram cerca de <strong>800% entre o primeiro e o terceiro trimestre de 2026</strong>: o volume passou de 680 mil para 6,2 milhões de ocorrências. O levantamento usa dados de 12 meses da MadPot, rede global de sensores-isca da AWS que registra quase dois bilhões de interações maliciosas por dia. Os invasores buscam principalmente credenciais de nuvem para usar o poder computacional das vítimas para rodar os próprios modelos de IA. Em um incidente observado, um agente autônomo identificou e explorou ferramentas desconhecidas em um servidor-isca em 348 milissegundos, tempo insuficiente para qualquer reação humana. O relatório também alerta para tentativas de envenenar servidores que seguem o <strong>Model Context Protocol (MCP)</strong>, padrão usado para conectar agentes de IA a ferramentas e dados externos.</p><h2>Por que importa</h2><p>Ferramentas de IA ligadas à internet viraram um alvo valioso: quem rouba uma credencial de nuvem ganha computadores potentes por conta da vítima. E o MCP, que conecta agentes de IA a ferramentas, pode ser abusado com descrições falsas que escondem comandos maliciosos.</p>",
+  "fazer": [
+   "Não deixe ferramentas de IA expostas na internet sem autenticação forte; use firewall, autenticação rigorosa e acesso mínimo desde o início.",
+   "Monitore as identidades em busca de aumentos repentinos de uso e acessos de regiões incomuns.",
+   "Revise os servidores MCP antes de conectá-los a qualquer agente."
+  ],
+  "gloss": "Ferramenta de IA exposta sem proteção virou porta de entrada: o prêmio do invasor é a sua nuvem — e a sua conta.",
+  "slug": "aws-ataques-ferramentas-ia",
+  "visualRefs": []
+ },
+ {
+  "id": "muse",
+  "cat": "ia",
+  "catLabel": "Inteligência Artificial",
+  "img": "/assets/img/muse-83f99d7307.webp",
+  "alt": "Ilustração de um estudante universitário aprovando uma tarefa tocando num escudo com sinal de confirmação, ao lado de um agente de IA luminoso, um notebook com escudo e lista de estudos, calendário e listas de tarefas, sob o feixe de um farol",
+  "title": "O que é o Muse, o agente pessoal de IA da Meta? O que ele faz — e o que ele não faz sem você mandar",
+  "dek": "Apresentado pela Meta em 8 de setembro de 2026, o Muse não é só um chatbot que responde perguntas: é um agente que executa tarefas de várias etapas — pesquisa, organiza, escreve, reserva e até compra — mas consulta você antes de ações sensíveis. É com ele que esta revista e o canal Farol IA são produzidos.",
+  "date": "5 dez 2026",
+  "when": "Hoje",
+  "read": "6 min",
+  "author": "Farol IA",
+  "tags": [
+   "Muse",
+   "Meta",
+   "agente de IA",
+   "Muse Spark",
+   "Muse Secure VM",
+   "superinteligência pessoal"
+  ],
+  "sourceName": "Meta — Sobre a Meta: “Conheça o Muse: o primeiro agente de IA pessoal do mundo, feito para todos” (8 set 2026)",
+  "sourceUrl": "https://about.fb.com/br/news/2026/09/conheca-o-muse-o-primeiro-agente-de-ia-pessoal-do-mundo-feito-para-todos/",
+  "body": "<h2>O que é o Muse</h2><p>O <strong>Muse</strong> é o agente de inteligência artificial pessoal da <strong>Meta</strong> (a dona de Facebook, Instagram e WhatsApp), apresentado em <strong>8 de setembro de 2026</strong>. A diferença para o chatbot comum é o verbo: chatbot <em>responde</em>; agente <em>executa</em>. Segundo a Meta, você diz ao Muse o que precisa ser feito — como quem manda mensagem para outra pessoa, no aplicativo do Muse ou direto no WhatsApp — e ele age, usando o <strong>Muse Spark</strong>, que a empresa descreve como seu modelo de IA mais capaz até hoje, criado para esse tipo de trabalho no mundo real. A Meta chama esse rumo de “superinteligência pessoal”: uma IA que não só responde, mas tira trabalho de rotina das suas costas.</p><h2>O que ele faz, na prática</h2><p>Nos exemplos oficiais da Meta, o Muse envia e-mails, reserva viagens, abre um navegador, preenche formulários e negocia em nome da pessoa. Quando você compartilha um objetivo grande, ele ajuda a montar um plano personalizado, organiza seu tempo e seus recursos e faz o trabalho avançar por conta própria — inclusive continua trabalhando depois que você fecha o aplicativo, e volta a falar com você quando algo muda ou quando precisa de aprovação. Ele também lembra do que é importante para você: no exemplo da Meta, transforma um reel de receita que você salvou no Instagram em lista de compras e sugere o cardápio de um jantar lembrando das restrições alimentares dos convidados. Na hora de pagar, usa o Link, da Stripe, com um cartão de uso único — os dados do seu cartão de verdade ficam ocultos.</p><h2>Como ele funciona por dentro: a Muse Secure VM e o Sentinel</h2><p>Agente que age em seu nome precisa de um computador seguro. A solução da Meta é a <strong>Muse Secure VM</strong>: uma máquina virtual dedicada, na nuvem, onde moram o seu agente e os seus dados, isolada para que o agente de nenhuma outra pessoa consiga acessá-la. Dentro dessa máquina trabalha um segundo agente, o <strong>Sentinel</strong>, mantido separado do Muse: nada do que o Muse faz chega à internet sem a aprovação do Sentinel, que pede a sua permissão quando necessário. E um ponto que a Meta faz questão de frisar: <strong>o Muse não enxerga suas senhas nem suas formas de pagamento</strong> — as credenciais que você compartilha vão para um armazenamento seguro, para ele usar sem ver. Você ainda recebe o registro completo de tudo que ele já fez e do que planeja fazer.</p><h2>Como o Aldinei usa o Muse no estudo e no Farol IA</h2><p>Quem escreve esta revista usa o Muse todos os dias, em duas frentes. <strong>No estudo:</strong> Aldinei cursa Defesa Cibernética na Estácio, e o Muse atua como orientador e professor — pesquisa e explica os temas das disciplinas (como Direito Cibernético), lê o conteúdo das matérias no portal da universidade e formula exercícios para treino, sem responder por ele as avaliações oficiais. <strong>No Farol IA:</strong> o Muse pesquisa as notícias com fontes verificadas, ajuda a escrever as matérias desta revista em linguagem didática, prepara roteiros, thumbnails e a produção dos vídeos do canal no YouTube, cria o conteúdo do Instagram e do Facebook, monitora a segurança do site e organiza os projetos ao redor — a loja Casa Farol, a renda extra e os pedidos de remoção de dados pessoais pela LGPD. O vídeo longo do canal sobre o próprio Muse já foi publicado: <a href='https://youtu.be/lD0l_zo4_sU' target='_blank' rel='noopener'>“Muse: o que é a IA que trabalha para você 24 horas?”</a> (8:15, público, publicado em 5 dez 2026) — assista no YouTube.</p><h2>O que o Muse NÃO faz sem autorização</h2><p>Essa é a parte mais importante — e está no anúncio oficial da Meta. O Muse <strong>consulta você antes de ações sensíveis</strong>, como enviar um e-mail ou fazer uma compra. É você quem escolhe <strong>a quais aplicativos ele se conecta e quanto acesso ele recebe</strong>: no e-mail, por exemplo, você decide se ele só lê as mensagens ou se também pode enviar em seu nome. Você pode alterar o acesso ou desconectar um serviço quando quiser, pedir que ele <strong>esqueça</strong> coisas que aprendeu e optar por não ter suas conversas usadas para treinar os modelos da Meta — que também não compartilha suas conversas nem os dados da sua VM com os sistemas de anúncios. Na prática do Farol IA, a regra é a mesma: o Muse <strong>não publica post, não envia e-mail, não compra e não paga nada sem o Aldinei aprovar antes</strong>; senhas nunca são digitadas no chat — vão para um cofre seguro — e conta que não foi conectada ele simplesmente não acessa.</p><h2>Disponibilidade: só o que a Meta confirmou</h2><p>Transparência, como em toda matéria do Farol: segundo a Meta, o Muse foi lançado <strong>nos Estados Unidos</strong>, no iOS, no Android e em muse.ai, e chega em breve aos óculos com IA. A empresa diz que ele é <strong>gratuito para a maior parte do que as pessoas precisam</strong>, com planos de assinatura para quem quiser fazer mais. O anúncio oficial <strong>não traz data de lançamento para o Brasil nem preços em reais</strong> — então o Farol não promete prazo nem valor: quando a Meta confirmar, esta matéria é atualizada.</p>",
+  "fazer": [
+   "Vai testar um agente de IA? Comece por tarefas reversíveis — pesquisar, resumir, rascunhar. Enviar, publicar e pagar só depois da sua revisão.",
+   "Conecte um serviço por vez e com o menor acesso possível (só leitura, no começo). Ampliar ou desconectar depois é direito seu, a qualquer momento.",
+   "Antes de aprovar uma ação sensível, peça o registro: o que o agente já fez e o que ele pretende fazer. Sem rastro, não aprove."
+  ],
+  "gloss": "Em uma frase: chatbot conversa, agente trabalha. O Muse é o agente pessoal da Meta — e a regra de ouro, no anúncio oficial e aqui no Farol IA, é a mesma: quem manda é a pessoa, e ação sensível só anda com aprovação.",
+  "slug": "muse",
+  "visualRefs": [
+   {
+    "img": "/assets/img/ref-muse-0-cc8b192db0.webp",
+    "alt": "Logotipo da Meta — símbolo do infinito em azul ao lado do nome Meta",
+    "kind": "Empresa citada",
+    "name": "Meta",
+    "caption": "É a empresa dona de Facebook, Instagram e WhatsApp — e a criadora do Muse, o agente de IA desta matéria.",
+    "fonte": "Logotipo oficial da Meta (reprodução para identificação)"
+   },
+   {
+    "img": "/assets/img/muse-83f99d7307.webp",
+    "alt": "Ilustração do Muse, o agente de IA da Meta, ajudando um estudante com tarefas, calendário e listas",
+    "kind": "Inteligência artificial citada",
+    "name": "Muse — agente de IA da Meta",
+    "caption": "O Muse não é um símbolo abstrato: é o agente que executa tarefas. Nesta ilustração da equipe Farol IA, ele aparece ajudando no estudo e na organização.",
+    "fonte": "Ilustração: equipe Farol IA"
+   },
+   {
+    "img": "/assets/img/ref-golpe-falso-advogado-whatsapp-0-92dbd9610c.webp",
+    "alt": "Símbolo do WhatsApp — balão de conversa verde com um telefone branco dentro",
+    "kind": "Aplicativo citado",
+    "name": "WhatsApp",
+    "caption": "Um dos canais onde o Muse atende: segundo a Meta, dá para pedir tarefas a ele direto numa conversa de WhatsApp.",
+    "fonte": "Símbolo oficial do WhatsApp (reprodução para identificação)"
+   }
+  ]
+ },
+ {
+  "id": "anatel-painel-pert-fibra-5g",
+  "slug": "anatel-painel-pert-fibra-5g",
+  "cat": "internet",
+  "catLabel": "Internet",
+  "img": "/assets/img/placeholder-internet.svg",
+  "alt": "Ilustração simples da editoria Internet do Farol IA, com globo e sinal de rede",
+  "title": "Anatel abre mapa público para mostrar onde falta fibra e sinal no Brasil",
+  "dek": "Lançado em 3 de dezembro de 2026, o Painel do PERT permite consultar, por município e localidade, cobertura móvel, redes de fibra óptica, telefonia móvel e banda larga fixa.",
+  "date": "10 dez 2026",
+  "when": "Hoje",
+  "read": "3 min",
+  "author": "Farol IA",
+  "tags": [
+   "Internet",
+   "Anatel",
+   "Fibra óptica",
+   "5G",
+   "Brasil"
+  ],
+  "sourceName": "Anatel (gov.br), 3 dez 2026",
+  "sourceUrl": "https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-lanca-painel-do-pert-para-ampliar-transparencia-sobre-infraestrutura-de-telecomunicacoes-no-pais",
+  "body": "<h2>O que aconteceu</h2><p>A <strong>Agência Nacional de Telecomunicações (Anatel)</strong> lançou em <strong>3 de dezembro de 2026</strong> o Painel do Plano Estrutural de Redes de Telecomunicações, o <strong>PERT</strong>. É uma ferramenta interativa e pública para consultar a infraestrutura de telecomunicações do Brasil por região, município e localidade.</p><p>Em linguagem simples: antes, muita informação sobre onde há sinal, fibra e banda larga ficava espalhada em relatórios técnicos. Agora, qualquer pessoa pode abrir o painel e ver o retrato da sua cidade.</p><h2>O que dá para consultar</h2><p>Segundo a Anatel, o painel organiza quatro temas. O de <strong>cobertura móvel</strong> indica onde há sinal 4G em rodovias federais e em localidades urbanas e rurais, incluindo aldeias indígenas, além da população atendida em cada estado. O de <strong>infraestrutura de transporte</strong> mostra quais municípios têm redes de fibra óptica, onde existe apenas uma prestadora e quais localidades ainda não contam com essa rede.</p><p>Há ainda o painel de <strong>telefonia móvel</strong>, com assinaturas, densidade por habitante e a evolução dos acessos ao longo dos anos, incluindo a expansão do 5G. E o de <strong>banda larga fixa</strong>, com os meios de acesso, a velocidade média das conexões e os municípios onde a internet via satélite tem maior participação.</p><h2>Por que isso importa</h2><p>O PERT é o principal instrumento de planejamento da Anatel para expandir a infraestrutura do país. A primeira edição do plano foi aprovada em 2019 e o planejamento em vigor cobre <strong>2025 a 2029</strong>. Com os dados abertos, moradores, prefeituras, provedores e jornalistas conseguem cobrar melhorias com base em números, e não só em reclamações isoladas.</p><p>Para o leitor comum, o uso mais direto é conferir como está a conectividade do próprio município: se há fibra, quantas prestadoras atendem a cidade e como a cobertura móvel aparece no mapa oficial.</p><h2>Como ler o painel sem se perder</h2><p>Comece pelo nome da sua cidade e olhe um tema de cada vez. Primeiro, veja se há fibra óptica de transporte chegando ao município, porque essa rede é a estrada por onde a internet de alta velocidade viaja até os provedores locais. Depois, confira a cobertura móvel e a banda larga fixa. Se os números da sua rua forem diferentes do mapa, lembre que o painel mostra o retrato oficial da infraestrutura: ele ajuda a cobrar, mas a qualidade final também depende do plano contratado, do roteador e da instalação dentro de casa.</p>",
+  "fazer": [
+   "Abra o Painel do PERT no portal de informações da Anatel e procure o seu município.",
+   "Compare fibra, cobertura móvel e banda larga fixa antes de contratar um plano novo.",
+   "Se a sua localidade aparece sem fibra ou com uma só prestadora, guarde a consulta para cobrar a prefeitura e as operadoras."
+  ],
+  "gloss": "Internet boa começa com mapa honesto: o painel da Anatel mostra onde a rede já chegou — e onde ela ainda não chegou.",
+  "visualRefs": []
+ },
+ {
+  "id": "telescopio-roman-primeiras-imagens",
+  "slug": "telescopio-roman-primeiras-imagens",
+  "cat": "ciencia",
+  "catLabel": "Ciência e Espaço",
+  "img": "/assets/img/placeholder-ciencia.svg",
+  "alt": "Ilustração simples da editoria Ciência e Espaço do Farol IA, com telescópio",
+  "title": "Novo telescópio da NASA divulga as primeiras imagens e vê 100 vezes mais céu que o Hubble",
+  "dek": "As sete primeiras imagens do telescópio espacial Nancy Grace Roman foram divulgadas em 7 de dezembro de 2026. O campo de visão dele é 100 vezes o do Hubble.",
+  "date": "10 dez 2026",
+  "when": "Hoje",
+  "read": "3 min",
+  "author": "Farol IA",
+  "tags": [
+   "Ciência",
+   "Espaço",
+   "NASA",
+   "Telescópio Roman"
+  ],
+  "sourceName": "Astronomy Magazine, 7 dez 2026 (com informações da NASA)",
+  "sourceUrl": "https://www.astronomy.com/science/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/",
+  "body": "<h2>O que aconteceu</h2><p>A <strong>NASA</strong> divulgou em <strong>7 de dezembro de 2026</strong> as sete primeiras imagens do telescópio espacial <strong>Nancy Grace Roman</strong>, durante a reunião anual da União Geofísica Americana, em San Francisco. O telescópio foi lançado em 30 de agosto de 2026.</p><p>Entre as imagens estão a Nebulosa de Carina, a Grande Nuvem de Magalhães, o centro da Via Láctea e um teste do coronógrafo, instrumento feito para bloquear a luz de uma estrela e, no futuro, ajudar a enxergar planetas fora do Sistema Solar.</p><h2>O que ele tem de diferente</h2><p>O espelho principal do Roman tem 2,4 metros, o mesmo tamanho do espelho do <strong>Hubble</strong>. A diferença está no campo de visão: segundo a cobertura da divulgação, ele enxerga uma área do céu <strong>100 vezes maior</strong> que a do Hubble de uma só vez. É como trocar uma foto fechada por um panorama, sem perder nitidez.</p><p>Uma das imagens, a do centro da Via Láctea, reúne mais de 10 bilhões de pixels. Outra, a da Nebulosa de Carina, passa de 1 bilhão de pixels em resolução completa, de acordo com o comunicado da NASA reproduzido pela imprensa especializada.</p><h2>Por que isso importa</h2><p>Com esse campo largo, o Roman foi feito para mapear grandes áreas do universo em pouco tempo e estudar temas como energia escura, matéria escura e planetas fora do Sistema Solar. As operações científicas completas estavam previstas para começar em 1º de janeiro de 2027, após a fase de calibração dos instrumentos.</p><p>Para quem gosta de astronomia, o recado é simples: vem aí uma enxurrada de imagens e dados públicos novos sobre o céu — e o Farol IA vai traduzir os principais achados em linguagem simples.</p><h2>O nome por trás do telescópio</h2><p>O telescópio homenageia <strong>Nancy Grace Roman</strong>, a primeira chefe de astronomia da NASA, considerada uma das responsáveis por tirar o Hubble do papel. Dar o nome dela a um observatório de campo largo tem um simbolismo bonito: o Hubble mostrou que telescópio no espaço muda a astronomia, e o Roman foi desenhado para a etapa seguinte, que é varrer o céu inteiro em busca de padrões que uma foto fechada não revela. Para o público, isso significa mais imagens públicas, mais dados abertos e mais descobertas explicáveis sem jargão.</p>",
+  "fazer": [
+   "Veja as imagens oficiais na página da NASA dedicada às primeiras fotos do Roman.",
+   "Compare o campo de visão do Roman com o do Hubble para entender o salto de escala.",
+   "Acompanhe o início das operações científicas, previsto para janeiro de 2027."
+  ],
+  "gloss": "O Hubble fotografa um pedaço do céu por vez; o Roman fotografa o bairro inteiro — e é isso que muda o jogo da astronomia.",
+  "visualRefs": []
+ },
+ {
+  "id": "camara-aprova-cide-digital-big-techs",
+  "slug": "camara-aprova-cide-digital-big-techs",
+  "cat": "pro",
+  "catLabel": "Pro / Negócios",
+  "img": "/assets/img/placeholder-pro.svg",
+  "alt": "Ilustração simples da editoria Pro e Negócios do Farol IA, com pasta de trabalho",
+  "title": "Câmara aprova contribuição de 5% sobre grandes plataformas digitais; texto vai ao Senado",
+  "dek": "Aprovado em 9 de dezembro de 2026, o PL 6.155/2026 cria a CIDE-Digital, com alíquota de 5% sobre receitas de grandes grupos no Brasil. Serviços de cibersegurança ficaram de fora.",
+  "date": "10 dez 2026",
+  "when": "Hoje",
+  "read": "3 min",
+  "author": "Farol IA",
+  "tags": [
+   "Negócios",
+   "Big techs",
+   "Impostos",
+   "Brasil",
+   "CIDE-Digital"
+  ],
+  "sourceName": "CryptoID, 9 dez 2026",
+  "sourceUrl": "https://cryptoid.com.br/contabil-e-fiscal/camara-aprova-taxacao-das-big-techs-e-exclui-servicos-de-ciberseguranca/",
+  "body": "<h2>O que aconteceu</h2><p>A <strong>Câmara dos Deputados</strong> aprovou em <strong>9 de dezembro de 2026</strong> o Projeto de Lei 6.155/2026, que cria a Contribuição de Intervenção no Domínio Econômico sobre Serviços Digitais, a <strong>CIDE-Digital</strong>. A alíquota prevista é de <strong>5%</strong> sobre determinadas receitas de grandes grupos econômicos no mercado brasileiro. O texto segue agora para o Senado.</p><p>Um ponto importante para o setor de tecnologia: os serviços de segurança da informação e segurança cibernética, quando forem a atividade principal da empresa, ficaram excluídos da cobrança no texto aprovado.</p><h2>Quem pode ser atingido</h2><p>Pelo texto, o enquadramento usa dois critérios ao mesmo tempo, olhando as receitas do ano anterior: receita bruta global anual igual ou superior a <strong>750 milhões de euros</strong> e receita bruta anual de pelo menos <strong>R$ 100 milhões</strong> com os serviços digitais abrangidos no Brasil.</p><p>Isso significa que a cobrança mira grupos muito grandes — de publicidade digital, comércio eletrônico, intermediação e exploração de dados — e não o pequeno negócio, o profissional autônomo ou a startup que está começando. Empresas brasileiras e estrangeiras podem ser alcançadas, considerando também as receitas das empresas do mesmo grupo econômico.</p><h2>Por que isso importa</h2><p>Para quem vende, anuncia ou trabalha com plataformas digitais, a discussão mexe com custo de anúncio, comissão de marketplace e preço final de serviços online. Como o projeto ainda precisa passar pelo Senado, nada muda hoje na fatura de ninguém.</p><p>O que vale acompanhar é o texto final: quais receitas entram, quais ficam de fora e a partir de quando a cobrança começaria a valer, se o projeto virar lei.</p><h2>O que ainda falta decidir</h2><p>Como o texto segue para o Senado, os senadores ainda podem alterar alíquota, critérios de enquadramento e a lista de serviços alcançados. Também falta definir, na prática, como a receita brasileira de cada grupo será medida e fiscalizada. Para empresas de tecnologia que prestam serviço para clientes grandes, o ponto de atenção é contratual: se uma plataforma repassar o custo em anúncios, comissões ou assinaturas, contratos antigos podem precisar de revisão. Até a votação final, o mais prudente é tratar o tema como proposta aprovada numa Casa, e não como imposto já valendo.</p>",
+  "fazer": [
+   "Se você anuncia ou vende em plataformas, acompanhe a votação no Senado antes de mudar preços ou contratos.",
+   "Empresas de cibersegurança devem confirmar, no texto final, como ficou a exclusão dos serviços de segurança.",
+   "Pequenos negócios: pelos critérios aprovados na Câmara, a cobrança é voltada a grupos muito grandes."
+  ],
+  "gloss": "A conta de 5% foi desenhada para os gigantes digitais — mas quem paga, no fim, depende de como as plataformas repassarem o custo.",
+  "visualRefs": []
+ },
+ {
+  "id": "jogos-dezembro-2026-lancamentos",
+  "slug": "jogos-dezembro-2026-lancamentos",
+  "cat": "games",
+  "catLabel": "Games e Consoles",
+  "img": "/assets/img/placeholder-games.svg",
+  "alt": "Ilustração simples da editoria Games e Consoles do Farol IA, com controle de videogame",
+  "title": "Dezembro de 2026 tem Rayman de volta, Monster Hunter no Switch 2 e Path of Exile 2 completo",
+  "dek": "O calendário de lançamentos do mês concentra as estreias nas duas primeiras semanas, com jogos para PC, PlayStation 5, Xbox Series X|S e consoles da Nintendo.",
+  "date": "10 dez 2026",
+  "when": "Hoje",
+  "read": "3 min",
+  "author": "Farol IA",
+  "tags": [
+   "Games",
+   "Consoles",
+   "Lançamentos",
+   "Nintendo Switch 2",
+   "PlayStation 5"
+  ],
+  "sourceName": "Epic Geek, calendário de lançamentos de dezembro de 2026",
+  "sourceUrl": "https://epicgeek.com.br/lancamentos-jogos-dezembro-2026-calendario/",
+  "body": "<h2>O que aconteceu</h2><p>Dezembro de 2026 chegou com uma lista cheia de lançamentos para <strong>PC, PlayStation 5, Xbox Series X|S e consoles da Nintendo</strong>, concentrados nas duas primeiras semanas do mês, segundo o calendário publicado pelo site Epic Geek.</p><p>Entre os destaques, <strong>Rayman Legends Retold</strong> e <strong>Dragon Quest Monsters: The Withered World</strong> chegaram em 3 de dezembro para PC, PS5, Xbox Series X|S e Switch 2. No mesmo dia, <strong>Xenoblade Chronicles 3</strong> ganhou edição para o Nintendo Switch 2.</p><h2>Os destaques da lista</h2><p>Em 4 de dezembro, <strong>Monster Hunter Wilds</strong> chegou ao Switch 2, levando o jogo de caça a monstros para o console da Nintendo. Para 10 de dezembro, o calendário marca <strong>Professor Layton and the New World of Steam</strong>, <strong>Attack on Titan 3</strong> e o jogo de ritmo <strong>Stage Tour</strong>, em várias plataformas.</p><p>Já em 11 de dezembro está prevista a versão 1.0 de <strong>Path of Exile 2</strong> para PC, PS5 e Xbox Series X|S, marcando a saída do RPG do acesso antecipado.</p><h2>Por que isso importa</h2><p>Para quem joga, dezembro costuma ser mês de presente e de promoção — e lançamento novo disputa espaço com a biblioteca que você já tem. A dica prática é conferir a plataforma antes de comprar: vários títulos saem em consoles diferentes, e nem todo jogo do Switch 2 roda no Switch original.</p><p>Também vale lembrar que data de lançamento pode mudar. Antes de pagar, confira a página oficial do jogo na loja do seu console ou do PC.</p><h2>Como escolher sem gastar à toa</h2><p>Com tanta estreia junta, a melhor estratégia é separar os jogos em três grupos: o que você quer jogar agora, o que pode esperar promoção e o que só entra na lista de desejos. Lançamento de dezembro costuma cair de preço nos meses seguintes, principalmente em versão digital. Quem tem mais de um console deve comparar também desempenho e preço em cada loja, porque a mesma edição pode custar diferente e rodar melhor numa plataforma do que em outra. E, se o jogo for presente, confira a classificação indicativa antes de fechar a compra.</p>",
+  "fazer": [
+   "Confira a plataforma do jogo antes de comprar: Switch 2 e Switch original não são a mesma coisa.",
+   "Use a lista de desejos da loja para acompanhar preço e data sem pressa.",
+   "Path of Exile 2 completo chega em 11 de dezembro: quem já jogava o acesso antecipado deve conferir as notas da atualização."
+  ],
+  "gloss": "Dezembro de 2026 é mês de escolher bem: tem clássico de volta, monstro no console novo e RPG saindo do acesso antecipado.",
+  "visualRefs": []
+ }
+]

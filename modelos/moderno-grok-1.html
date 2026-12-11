@@ -1,0 +1,360 @@
+    <!DOCTYPE html>
+    <html lang="pt-BR">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Bússola IA — Direção em IA e Cibersegurança</title>
+      <meta name="description" content="Bússola IA: clareza e direção no cruzamento entre inteligência artificial e cibersegurança.">
+      <style>
+        :root {
+          --bg: #09090b;
+          --bg-elevated: #121214;
+          --bg-card: #18181b;
+          --border: rgba(255,255,255,0.08);
+          --text: #fafafa;
+          --text-muted: #a1a1aa;
+          --accent: #2dd4bf;
+          --accent-dim: #14b8a6;
+          --font: "Inter", system-ui, -apple-system, sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+          font-family: var(--font);
+          background: var(--bg);
+          color: var(--text);
+          line-height: 1.55;
+          -webkit-font-smoothing: antialiased;
+        }
+        .container { width: min(1120px, 90%); margin: 0 auto; }
+    
+        /* Nav */
+        header {
+          position: sticky; top: 0; z-index: 50;
+          background: rgba(9,9,11,0.8);
+          backdrop-filter: blur(16px);
+          border-bottom: 1px solid var(--border);
+        }
+        nav {
+          display: flex; align-items: center; justify-content: space-between;
+          height: 64px;
+        }
+        .logo {
+          display: flex; align-items: center; gap: 10px;
+          text-decoration: none; color: var(--text); font-weight: 600; font-size: 1.05rem;
+        }
+        .logo-mark {
+          width: 28px; height: 28px; border-radius: 8px;
+          background: var(--accent); display: grid; place-items: center;
+        }
+        .logo-mark svg { width: 16px; height: 16px; }
+        .nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
+        .nav-links a {
+          color: var(--text-muted); text-decoration: none; font-size: 0.9rem; font-weight: 500;
+          transition: color 0.15s;
+        }
+        .nav-links a:hover { color: var(--text); }
+        .btn {
+          display: inline-flex; align-items: center; justify-content: center;
+          padding: 0.6rem 1.15rem; border-radius: 8px; font-weight: 560; font-size: 0.9rem;
+          text-decoration: none; border: none; cursor: pointer; transition: all 0.15s;
+        }
+        .btn-primary { background: var(--accent); color: #042f2e; }
+        .btn-primary:hover { background: #5eead4; }
+        .btn-ghost {
+          background: transparent; color: var(--text); border: 1px solid var(--border);
+        }
+        .btn-ghost:hover { border-color: rgba(255,255,255,0.2); }
+        .menu-btn { display: none; background: none; border: none; color: var(--text); font-size: 1.4rem; cursor: pointer; }
+    
+        /* Hero */
+        .hero {
+          padding: 7rem 0 5rem;
+          display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center;
+        }
+        .hero-badge {
+          display: inline-block; font-size: 0.75rem; font-weight: 600;
+          color: var(--accent); letter-spacing: 0.04em; text-transform: uppercase;
+          margin-bottom: 1.25rem;
+        }
+        .hero h1 {
+          font-size: clamp(2.4rem, 4.5vw, 3.35rem);
+          font-weight: 650; letter-spacing: -0.035em; line-height: 1.12;
+          margin-bottom: 1.25rem;
+        }
+        .hero p {
+          color: var(--text-muted); font-size: 1.1rem; max-width: 440px; margin-bottom: 2rem;
+        }
+        .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+        .hero-visual {
+          background: var(--bg-elevated);
+          border: 1px solid var(--border);
+          border-radius: 16px;
+          padding: 1.25rem;
+          position: relative;
+          overflow: hidden;
+        }
+        .hero-visual::before {
+          content: "";
+          position: absolute; inset: 0;
+          background: radial-gradient(ellipse at 70% 20%, rgba(45,212,191,0.12), transparent 55%);
+          pointer-events: none;
+        }
+        .mock-bar {
+          display: flex; gap: 6px; margin-bottom: 1rem;
+        }
+        .mock-dot { width: 8px; height: 8px; border-radius: 50%; background: #3f3f46; }
+        .mock-row {
+          height: 10px; border-radius: 4px; background: #27272a; margin-bottom: 10px;
+        }
+        .mock-row.w60 { width: 60%; }
+        .mock-row.w80 { width: 80%; }
+        .mock-row.w40 { width: 40%; }
+        .mock-card {
+          background: var(--bg-card); border: 1px solid var(--border);
+          border-radius: 10px; padding: 12px; margin-top: 14px;
+        }
+        .mock-label { font-size: 0.7rem; color: var(--text-muted); margin-bottom: 6px; }
+        .mock-value { font-size: 1.35rem; font-weight: 600; color: var(--accent); }
+    
+        /* Sections */
+        section { padding: 5rem 0; }
+        .section-label {
+          font-size: 0.75rem; font-weight: 600; color: var(--accent);
+          text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.75rem;
+        }
+        .section-title {
+          font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 650;
+          letter-spacing: -0.03em; margin-bottom: 0.75rem;
+        }
+        .section-desc { color: var(--text-muted); max-width: 480px; margin-bottom: 2.5rem; }
+    
+        /* Bento */
+        .bento {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 12px;
+        }
+        .bento-item {
+          background: var(--bg-card);
+          border: 1px solid var(--border);
+          border-radius: 14px;
+          padding: 1.5rem;
+          transition: border-color 0.2s;
+        }
+        .bento-item:hover { border-color: rgba(45,212,191,0.35); }
+        .bento-item.span-2 { grid-column: span 2; }
+        .bento-item h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
+        .bento-item p { color: var(--text-muted); font-size: 0.9rem; }
+        .bento-icon {
+          width: 36px; height: 36px; border-radius: 9px;
+          background: rgba(45,212,191,0.12); color: var(--accent);
+          display: grid; place-items: center; font-size: 1rem; margin-bottom: 1rem;
+        }
+    
+        /* Steps */
+        .steps {
+          display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+        }
+        .step {
+          border-top: 2px solid var(--border);
+          padding-top: 1.25rem;
+        }
+        .step-num {
+          font-size: 0.8rem; font-weight: 600; color: var(--accent); margin-bottom: 0.5rem;
+        }
+        .step h3 { font-size: 1rem; margin-bottom: 0.35rem; }
+        .step p { font-size: 0.875rem; color: var(--text-muted); }
+    
+        /* CTA */
+        .cta-box {
+          background: var(--bg-elevated);
+          border: 1px solid var(--border);
+          border-radius: 20px;
+          padding: 3.5rem 2rem;
+          text-align: center;
+        }
+        .cta-box h2 { font-size: 1.75rem; letter-spacing: -0.02em; margin-bottom: 0.75rem; }
+        .cta-box p { color: var(--text-muted); max-width: 400px; margin: 0 auto 1.75rem; }
+    
+        /* Footer */
+        footer {
+          border-top: 1px solid var(--border);
+          padding: 2.5rem 0 1.5rem;
+        }
+        .footer-row {
+          display: flex; justify-content: space-between; align-items: center;
+          flex-wrap: wrap; gap: 1rem;
+        }
+        .footer-row p, .footer-row a {
+          font-size: 0.85rem; color: var(--text-muted); text-decoration: none;
+        }
+        .footer-row a:hover { color: var(--text); }
+    
+        @media (max-width: 900px) {
+          .hero { grid-template-columns: 1fr; padding-top: 4rem; }
+          .bento { grid-template-columns: 1fr; }
+          .bento-item.span-2 { grid-column: span 1; }
+          .steps { grid-template-columns: 1fr 1fr; }
+          .nav-links { display: none; }
+          .nav-links.open {
+            display: flex; flex-direction: column; position: absolute;
+            top: 64px; left: 0; right: 0; background: var(--bg);
+            padding: 1rem 5%; border-bottom: 1px solid var(--border); gap: 12px;
+          }
+          .menu-btn { display: block; }
+        }
+        @media (max-width: 560px) {
+          .steps { grid-template-columns: 1fr; }
+        }
+      </style>
+    </head>
+    <body>
+      <header>
+        <div class="container">
+          <nav>
+            <a href="#" class="logo">
+              <span class="logo-mark">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#042f2e" stroke-width="2.4" stroke-linecap="round">
+                  <circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>
+                </svg>
+              </span>
+              Bússola IA
+            </a>
+            <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+            <ul class="nav-links" id="navLinks">
+              <li><a href="#produto">Produto</a></li>
+              <li><a href="#abordagem">Abordagem</a></li>
+              <li><a href="#metodo">Método</a></li>
+              <li><a href="#contato" class="btn btn-primary">Falar com a equipe</a></li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+    
+      <main>
+        <section class="hero container">
+          <div>
+            <span class="hero-badge">IA × Cibersegurança</span>
+            <h1>Direção precisa quando o cenário muda rápido</h1>
+            <p>A Bússola IA transforma sinais complexos de inteligência artificial e ameaças em decisões claras e priorizadas para o seu negócio.</p>
+            <div class="hero-actions">
+              <a href="#contato" class="btn btn-primary">Agendar conversa</a>
+              <a href="#produto" class="btn btn-ghost">Ver como funciona</a>
+            </div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="mock-bar">
+              <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
+            </div>
+            <div class="mock-row w80"></div>
+            <div class="mock-row w60"></div>
+            <div class="mock-row w40"></div>
+            <div class="mock-card">
+              <div class="mock-label">Prioridade atual</div>
+              <div class="mock-value">Reduzir superfície de modelos</div>
+            </div>
+            <div class="mock-card">
+              <div class="mock-label">Risco residual</div>
+              <div class="mock-value" style="color:#fafafa;font-size:1.1rem;">Baixo · monitorado</div>
+            </div>
+          </div>
+        </section>
+    
+        <section id="produto">
+          <div class="container">
+            <p class="section-label">O que entregamos</p>
+            <h2 class="section-title">Três capacidades, uma direção</h2>
+            <p class="section-desc">Tudo orientado a reduzir ruído e aumentar a qualidade das decisões de segurança e de IA.</p>
+            <div class="bento">
+              <div class="bento-item span-2">
+                <div class="bento-icon">◎</div>
+                <h3>Leitura de risco com contexto</h3>
+                <p>Combinamos sinais de ambiente, modelos em uso e exposição real para priorizar o que realmente move o risco do negócio — não listas genéricas.</p>
+              </div>
+              <div class="bento-item">
+                <div class="bento-icon">⬡</div>
+                <h3>Governança de IA</h3>
+                <p>Inventário, controles e critérios claros para sistemas de IA em produção.</p>
+              </div>
+              <div class="bento-item">
+                <div class="bento-icon">▣</div>
+                <h3>Detecção refinada</h3>
+                <p>Pipelines que reduzem alertas irrelevantes e elevam o que exige ação humana.</p>
+              </div>
+              <div class="bento-item span-2">
+                <div class="bento-icon">↗</div>
+                <h3>Orientação contínua</h3>
+                <p>Revisões periódicas de cenário e ajuste de prioridades conforme o ambiente e a maturidade da operação evoluem.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+    
+        <section id="abordagem" style="background:var(--bg-elevated);">
+          <div class="container">
+            <p class="section-label">Por que existe</p>
+            <h2 class="section-title">Menos mapa genérico.<br>Mais bússola.</h2>
+            <p class="section-desc" style="margin-bottom:0;">Ferramentas e frameworks sobram. O que falta é critério para decidir o que fazer primeiro, o que pode esperar e o que não vale o esforço no seu contexto específico.</p>
+          </div>
+        </section>
+    
+        <section id="metodo">
+          <div class="container">
+            <p class="section-label">Como trabalhamos</p>
+            <h2 class="section-title">Método enxuto</h2>
+            <p class="section-desc">Quatro etapas repetíveis, sem teatro.</p>
+            <div class="steps">
+              <div class="step">
+                <div class="step-num">01</div>
+                <h3>Mapear</h3>
+                <p>Ativos, modelos, fluxos e lacunas de visibilidade.</p>
+              </div>
+              <div class="step">
+                <div class="step-num">02</div>
+                <h3>Priorizar</h3>
+                <p>Impacto no negócio × viabilidade de ação.</p>
+              </div>
+              <div class="step">
+                <div class="step-num">03</div>
+                <h3>Orientar</h3>
+                <p>Controles, experimentos e critérios de sucesso.</p>
+              </div>
+              <div class="step">
+                <div class="step-num">04</div>
+                <h3>Ajustar</h3>
+                <p>Revisão de resultados e nova direção.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+    
+        <section id="contato">
+          <div class="container">
+            <div class="cta-box">
+              <h2>Precisa de direção agora?</h2>
+              <p>Conte o seu cenário em poucas linhas. Respondemos com uma leitura inicial objetiva.</p>
+              <a href="mailto:contato@bussolaia.example" class="btn btn-primary">Enviar mensagem</a>
+            </div>
+          </div>
+        </section>
+      </main>
+    
+      <footer>
+        <div class="container">
+          <div class="footer-row">
+            <p>© 2026 Bússola IA</p>
+            <a href="mailto:contato@bussolaia.example">contato@bussolaia.example</a>
+          </div>
+        </div>
+      </footer>
+    
+      <script>
+        const btn = document.getElementById("menuBtn");
+        const links = document.getElementById("navLinks");
+        btn.addEventListener("click", () => links.classList.toggle("open"));
+        links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => links.classList.remove("open")));
+      </script>
+    </body>
+    </html>
+    

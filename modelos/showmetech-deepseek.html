@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>Bússola IA — IA, cibersegurança e tecnologia explicadas de forma simples</title>
+  <meta name="description" content="Revista Bússola IA: notícias, tutoriais e vídeos sobre inteligência artificial, cibersegurança, tecnologia e golpes digitais, explicados de forma simples e didática." />
+  <meta name="keywords" content="inteligência artificial, cibersegurança, tecnologia, golpes digitais, tutoriais, segurança, Bússola IA" />
+  <meta name="author" content="Bússola IA" />
+  <link rel="canonical" href="https://bussolaia.github.io/bussola-ia-revista/" />
+
+  <!-- Compartilhamento (Open Graph / Twitter) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Bússola IA" />
+  <meta property="og:title" content="Bússola IA — IA, cibersegurança e tecnologia explicadas de forma simples" />
+  <meta property="og:description" content="Notícias, tutoriais e vídeos sobre IA, cibersegurança e tecnologia, sem pânico e sem promessa milagrosa." />
+  <meta property="og:url" content="https://bussolaia.github.io/bussola-ia-revista/" />
+  <meta property="og:image" content="https://bussolaia.github.io/bussola-ia-revista/assets/og-bussola-ia.png" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Bússola IA — IA, cibersegurança e tecnologia explicadas de forma simples" />
+  <meta name="twitter:description" content="Notícias, tutoriais e vídeos sobre IA, cibersegurança e tecnologia, explicados de forma simples." />
+  <meta name="twitter:image" content="https://bussolaia.github.io/bussola-ia-revista/assets/og-bussola-ia.png" />
+
+  <!-- Fonte Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============ RESET E VARIÁVEIS ============ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --azul-escuro: #0B1B33;      /* fundo da logo e do cabeçalho */
+      --azul: #1E4E8C;             /* cor principal (botões, links) */
+      --azul-claro: #2F6FB8;
+      --dourado: #C9A227;          /* destaque dourado fosco suave */
+      --dourado-escuro: #A8871F;
+      --texto: #1A1A1A;
+      --texto-suave: #555;
+      --fundo: #FFFFFF;
+      --fundo-claro: #F5F7FA;
+      --borda: #E2E6EC;
+      --sombra: 0 2px 12px rgba(11, 27, 51, 0.08);
+      --sombra-hover: 0 6px 22px rgba(11, 27, 51, 0.14);
+      --raio: 12px;
+      --max: 1200px;
+      --gap: 24px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--texto);
+      background: var(--fundo);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    ul { list-style: none; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ============ CABEÇALHO ============ */
+    .topbar {
+      background: var(--azul-escuro);
+      color: #fff;
+      font-size: 0.8rem;
+      padding: 8px 0;
+    }
+    .topbar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar .slogan { color: #C9D6E8; }
+    .topbar a { color: var(--dourado); font-weight: 600; }
+    .topbar a:hover { color: #fff; }
+
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--azul-escuro);
+      border-bottom: 3px solid var(--dourado);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 20px;
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    /* LOGO (feita em CSS: bússola redonda azul/dourada + botão de play) */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .logo-compass {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #2F6FB8, #0B1B33 75%);
+      border: 3px solid var(--dourado);
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 0 0 3px rgba(201,162,39,0.25);
+    }
+    .logo-compass::before {
+      /* agulha dourada (ponteiro) */
+      content: "";
+      position: absolute;
+      width: 6px;
+      height: 26px;
+      background: linear-gradient(to bottom, var(--dourado) 0 50%, #E8E8E8 50% 100%);
+      clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+      transform: rotate(25deg);
+    }
+    .logo-compass::after {
+      /* centro da agulha */
+      content: "";
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--dourado);
+      box-shadow: 0 0 0 2px #0B1B33;
+    }
+    .logo-play {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #F2C200; /* botão de play amarelo ao lado (pedido da marca) */
+      display: grid;
+      place-items: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    }
+    .logo-play::before {
+      content: "";
+      width: 0; height: 0;
+      border-left: 11px solid var(--azul-escuro);
+      border-top: 7px solid transparent;
+      border-bottom: 7px solid transparent;
+      margin-left: 3px;
+    }
+    .logo-text { color: #fff; line-height: 1.1; }
+    .logo-text strong {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .logo-text strong span { color: var(--dourado); }
+    .logo-text small {
+      font-size: 0.62rem;
+      color: #9FB3CC;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    /* MENU */
+    nav.main-nav ul {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    nav.main-nav a {
+      color: #DCE4EE;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 6px;
+      transition: background 0.2s, color 0.2s;
+      display: inline-block;
+    }
+    nav.main-nav a:hover,
+    nav.main-nav a.active {
+      background: rgba(201,162,39,0.15);
+      color: var(--dourado);
+    }
+
+    /* BOTÃO SANDUÍCHE */
+    .hamburger {
+      display: none;
+      background: none;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 8px;
+      padding: 8px 10px;
+      cursor: pointer;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: #fff;
+      margin: 4px 0;
+      transition: 0.25s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    /* ============ BARRA DE AÇÕES (Apoie / Novidades) ============ */
+    .action-bar {
+      background: var(--fundo-claro);
+      border-bottom: 1px solid var(--borda);
+      padding: 12px 0;
+    }
+    .action-bar .container {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--azul);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(30,78,140,0.25);
+    }
+    .btn-primary:hover { background: var(--azul-claro); box-shadow: var(--sombra-hover); }
+    .btn-outline {
+      background: #fff;
+      color: var(--azul);
+      border-color: var(--azul);
+    }
+    .btn-outline:hover { background: var(--azul); color: #fff; }
+    .btn-gold {
+      background: var(--dourado);
+      color: var(--azul-escuro);
+    }
+    .btn-gold:hover { background: var(--dourado-escuro); color: #fff; }
+
+    /* ============ DESTAQUE (MATÉRIA PRINCIPAL) ============ */
+    .hero { padding: 32px 0 8px; }
+    .hero-card {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 0;
+      background: var(--azul-escuro);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--sombra);
+    }
+    .hero-img {
+      position: relative;
+      min-height: 340px;
+      background:
+        linear-gradient(135deg, #123 0%, #1E4E8C 100%),
+        repeating-linear-gradient(45deg, rgba(201,162,39,0.08) 0 12px, transparent 12px 24px);
+      display: grid;
+      place-items: center;
+      color: #9FB3CC;
+      text-align: center;
+      padding: 24px;
+      font-size: 0.9rem;
+    }
+    .hero-img::after {
+      content: "Imagem de destaque (substituir)";
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.7rem;
+      color: #7C93B0;
+      background: rgba(11,27,51,0.6);
+      padding: 2px 10px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    .hero-content {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      color: #fff;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: rgba(201,162,39,0.2);
+      color: var(--dourado);
+      width: fit-content;
+    }
+    .hero-content h1 {
+      font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .hero-content p {
+      color: #C9D6E8;
+      font-size: 0.95rem;
+    }
+    .hero-meta {
+      display: flex;
+      gap: 16px;
+      font-size: 0.78rem;
+      color: #9FB3CC;
+      margin-top: auto;
+      flex-wrap: wrap;
+    }
+
+    /* ============ SEÇÕES GENÉRICAS ============ */
+    section { padding: 40px 0; }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid var(--borda);
+      padding-bottom: 12px;
+    }
+    .section-head h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--azul-escuro);
+      letter-spacing: -0.01em;
+    }
+    .section-head h2::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 22px;
+      background: var(--dourado);
+      margin-right: 10px;
+      vertical-align: -3px;
+      border-radius: 2px;
+    }
+    .section-head .sub {
+      font-size: 0.88rem;
+      color: var(--texto-suave);
+    }
+    .link-more {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--azul);
+    }
+    .link-more:hover { color: var(--dourado-escuro); text-decoration: underline; }
+
+    /* ============ GRADE DE NOTÍCIAS ============ */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--gap);
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--borda);
+      border-radius: var(--raio);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: var(--sombra);
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--sombra-hover); }
+    .card-img {
+      aspect-ratio: 16 / 9;
+      background:
+        linear-gradient(135deg, #E8EDF4, #D3DEEB);
+      display: grid;
+      place-items: center;
+      color: #7C93B0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-align: center;
+      padding: 10px;
+      position: relative;
+    }
+    .card-img::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-bottom: 3px solid var(--dourado);
+    }
+    .card-body {
+      padding: 16px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .card-body .tag {
+      font-size: 0.66rem;
+      padding: 3px 8px;
+      background: rgba(30,78,140,0.1);
+      color: var(--azul);
+    }
+    .card-body h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--texto);
+    }
+    .card-body h3:hover { color: var(--azul); }
+    .card-body p {
+      font-size: 0.85rem;
+      color: var(--texto-suave);
+      flex: 1;
+    }
+    .card-meta {
+      font-size: 0.74rem;
+      color: #8A97A8;
+      display: flex;
+      gap: 10px;
+    }
+
+    /* ============ SEÇÃO DE VÍDEOS ============ */
+    .videos-section { background: var(--fundo-claro); }
+    .video-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: var(--gap);
+    }
+    .video-main {
+      background: #000;
+      border-radius: var(--raio);
+      overflow: hidden;
+      box-shadow: var(--sombra);
+      display: flex;
+      flex-direction: column;
+    }
+    .video-frame {
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #0B1B33, #1E4E8C);
+      display: grid;
+      place-items: center;
+      color: #9FB3CC;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+    }
+    .video-frame .play-big {
+      width: 68px; height: 68px;
+      border-radius: 50%;
+      background: #F2C200;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .video-frame .play-big:hover { transform: scale(1.08); }
+    .video-frame .play-big::before {
+      content: "";
+      border-left: 22px solid var(--azul-escuro);
+      border-top: 14px solid transparent;
+      border-bottom: 14px solid transparent;
+      margin-left: 6px;
+    }
+    .video-info { padding: 18px 20px; background: #fff; }
+    .video-info h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }
+    .video-info p { font-size: 0.85rem; color: var(--texto-suave); }
+    .video-list { display: flex; flex-direction: column; gap: 16px; }
+    .video-item {
+      display: flex;
+      gap: 12px;
+      background: #fff;
+      border: 1px solid var(--borda);
+      border-radius: 10px;
+      padding: 10px;
+      transition: box-shadow 0.2s;
+    }
+    .video-item:hover { box-shadow: var(--sombra-hover); }
+    .video-thumb {
+      width: 96px;
+      flex-shrink: 0;
+      aspect-ratio: 16/9;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #0B1B33, #2F6FB8);
+      display: grid;
+      place-items: center;
+    }
+    .video-thumb::before {
+      content: "";
+      border-left: 10px solid #F2C200;
+      border-top: 6px solid transparent;
+      border-bottom: 6px solid transparent;
+      margin-left: 3px;
+    }
+    .video-item h4 { font-size: 0.82rem; font-weight: 600; line-height: 1.3; }
+    .video-item span { font-size: 0.72rem; color: #8A97A8; }
+
+    /* ============ MAIS LIDAS ============ */
+    .most-read { background: #fff; }
+    .most-list { counter-reset: rank; display: flex; flex-direction: column; gap: 0; }
+    .most-item {
+      counter-increment: rank;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--borda);
+      transition: background 0.2s;
+    }
+    .most-item:last-child { border-bottom: none; }
+    .most-item:hover { background: var(--fundo-claro); }
+    .most-item::before {
+      content: counter(rank);
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--dourado);
+      line-height: 1;
+      min-width: 32px;
+      text-align: center;
+    }
+    .most-item h4 { font-size: 0.95rem; font-weight: 600; line-height: 1.35; }
+    .most-item h4:hover { color: var(--azul); }
+    .most-item p { font-size: 0.8rem; color: var(--texto-suave); }
+
+    /* ============ SEÇÃO DE APOIO ============ */
+    .support {
+      background: var(--azul-escuro);
+      color: #fff;
+      border-radius: 16px;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 32px;
+      align-items: center;
+      margin: 40px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .support::before {
+      content: "";
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      border: 3px solid rgba(201,162,39,0.25);
+    }
+    .support h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .support h2 span { color: var(--dourado); }
+    .support p { color: #C9D6E8; font-size: 0.92rem; margin-bottom: 16px; }
+    .pix-box {
+      background: rgba(255,255,255,0.07);
+      border: 1px dashed rgba(201,162,39,0.6);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-family: 'Inter', monospace;
+      font-size: 0.9rem;
+      color: var(--dourado);
+      word-break: break-all;
+      margin-bottom: 12px;
+    }
+    .pix-box small { display: block; color: #9FB3CC; font-size: 0.72rem; margin-bottom: 4px; font-family: 'Inter', sans-serif; }
+    .support .btn { width: 100%; justify-content: center; }
+
+    /* ============ RODAPÉ ============ */
+    footer.site-footer {
+      background: var(--azul-escuro);
+      color: #C9D6E8;
+      padding: 48px 0 0;
+      margin-top: 40px;
+      border-top: 4px solid var(--dourado);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+      gap: 32px;
+      padding-bottom: 32px;
+    }
+    .footer-grid h3 {
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .footer-grid ul li { margin-bottom: 8px; }
+    .footer-grid a {
+      font-size: 0.85rem;
+      color: #A9BCD4;
+      transition: color 0.2s;
+    }
+    .footer-grid a:hover { color: var(--dourado); }
+    .footer-brand .logo { margin-bottom: 12px; }
+    .footer-brand p { font-size: 0.85rem; max-width: 300px; }
+    .social-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .social-list a {
+      width: 38px; height: 38px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.08);
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fff;
+      transition: background 0.2s, color 0.2s;
+    }
+    .social-list a:hover { background: var(--dourado); color: var(--azul-escuro); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding: 18px 0;
+      font-size: 0.78rem;
+      text-align: center;
+      color: #8A9DB5;
+    }
+    .footer-bottom strong { color: var(--dourado); }
+
+    /* ============ RESPONSIVO ============ */
+    @media (max-width: 1024px) {
+      .news-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .video-grid { grid-template-columns: 1fr; }
+      .support { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .topbar .container { justify-content: center; text-align: center; }
+      .topbar .slogan { display: none; }
+
+      .hamburger { display: block; }
+      nav.main-nav {
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        background: var(--azul-escuro);
+        border-bottom: 3px solid var(--dourado);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+      }
+      nav.main-nav.open { max-height: 480px; }
+      nav.main-nav ul { flex-direction: column; padding: 12px 20px 20px; }
+      nav.main-nav a { display: block; padding: 12px 8px; font-size: 1rem; border-bottom: 1px solid rgba(255,255,255,0.06); }
+
+      .hero-card { grid-template-columns: 1fr; }
+      .hero-img { min-height: 200px; }
+      .hero-content { padding: 24px; }
+      .hero-content h1 { font-size: 1.3rem; }
+
+      .news-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+      .action-bar .container { justify-content: center; }
+      .support { padding: 28px 22px; }
+      .section-head h2 { font-size: 1.25rem; }
+    }
+
+    @media (max-width: 480px) {
+      .logo-text small { display: none; }
+      .logo-text strong { font-size: 1.15rem; }
+      .btn { width: 100%; justify-content: center; }
+      .action-bar .container .btn { width: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ TOPBAR ============ -->
+  <div class="topbar">
+    <div class="container">
+      <span class="slogan">IA, cibersegurança e tecnologia explicadas de forma simples.</span>
+      <span>Revista independente · <a href="#apoie">Apoie a Bússola</a></span>
+    </div>
+  </div>
+
+  <!-- ============ CABEÇALHO ============ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="logo" aria-label="Bússola IA — página inicial">
+        <span class="logo-compass" aria-hidden="true"></span>
+        <span class="logo-play" aria-hidden="true"></span>
+        <span class="logo-text">
+          <strong>Bússola <span>IA</span></strong>
+          <small>IA, cibersegurança e tecnologia</small>
+        </span>
+      </a>
+
+      <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="menu" aria-label="Menu principal">
+        <ul>
+          <li><a href="#" class="active">Início</a></li>
+          <li><a href="#ia">Inteligência Artificial</a></li>
+          <li><a href="#ciber">Cibersegurança</a></li>
+          <li><a href="#tecnologia">Tecnologia</a></li>
+          <li><a href="#golpes">Golpes e Segurança</a></li>
+          <li><a href="#tutoriais">Tutoriais</a></li>
+          <li><a href="#videos">Vídeos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============ BARRA DE AÇÕES ============ -->
+  <div class="action-bar">
+    <div class="container">
+      <a href="#apoie" class="btn btn-gold">💙 Apoie a Bússola</a>
+      <a href="#novidades" class="btn btn-primary">📩 Receber novidades</a>
+    </div>
+  </div>
+
+  <!-- ============ DESTAQUE ============ -->
+  <section class="hero" aria-label="Matéria de destaque">
+    <div class="container">
+      <a href="#" class="hero-card">
+        <div class="hero-img" role="img" aria-label="Imagem ilustrativa da matéria de destaque sobre inteligência artificial e segurança digital (substituir por foto real)"></div>
+        <div class="hero-content">
+          <span class="tag">Destaque · Inteligência Artificial</span>
+          <h1>Como a IA já ajuda — e já preocupa — na segurança dos seus dados</h1>
+          <p>Um guia simples para entender o que muda com a inteligência artificial na proteção de contas, senhas e informações pessoais. Exemplo de matéria de capa.</p>
+          <div class="hero-meta">
+            <span>📅 Matéria de exemplo</span>
+            <span>⏱ 6 min de leitura</span>
+            <span>✍ Redação Bússola IA</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ ÚLTIMAS NOTÍCIAS ============ -->
+  <section id="ultimas">
+    <div class="container">
+      <div class="section-head">
+        <h2>Últimas notícias</h2>
+        <span class="sub">O que aconteceu, por que importa e o que fazer</span>
+      </div>
+
+      <div class="news-grid">
+        <!-- CARD 1 -->
+        <article class="card" id="ia">
+          <a href="#" aria-label="Ler matéria: O que é um agente de IA e por que ele exige cuidado">
+            <div class="card-img" role="img" aria-label="Ilustração sobre agentes de inteligência artificial (imagem de exemplo)">Imagem de exemplo</div>
+          </a>
+          <div class="card-body">
+            <span class="tag">Inteligência Artificial</span>
+            <a href="#"><h3>O que é um agente de IA e por que ele exige cuidado</h3></a>
+            <p>Diferente do chatbot, o agente executa tarefas e decide dentro de limites. Entenda o conceito com exemplos simples. (Matéria de exemplo.)</p>
+            <div class="card-meta"><span>📅 Exemplo</span><span>⏱ 4 min</span></div>
+          </div>
+        </article>
+
+        <!-- CARD 2 -->
+        <article class="card" id="ciber">
+          <a href="#" aria-label="Ler matéria: O que é phishing e como reconhecer uma isca falsa">
+            <div class="card-img" role="img" aria-label="Ilustração sobre phishing e mensagens falsas (imagem de exemplo)">Imagem de exemplo</div>
+          </a>
+          <div class="card-body">
+            <span class="tag">Cibersegurança</span>
+            <a href="#"><h3>O que é phishing e como reconhecer uma isca falsa</h3></a>
+            <p>A “pescaria” de dados continua sendo um dos golpes mais comuns. Veja sinais de alerta e boas práticas. (Matéria de exemplo.)</p>
+            <div class="card-meta"><span>📅 Exemplo</span><span>⏱ 5 min</span></div>
+          </div>
+        </article>
+
+        <!-- CARD 3 -->
+        <article class="card" id="tecnologia">
+          <a href="#" aria-label="Ler matéria: Criptografia pós-quântica explicada sem complicação">
+            <div class="card-img" role="img" aria-label="Ilustração sobre criptografia pós-quântica (imagem de exemplo)">Imagem de exemplo</div>
+          </a>
+          <div class="card-body">
+            <span class="tag">Tecnologia</span>
+            <a href="#"><h3>Criptografia pós-quântica explicada sem complicação</h3></a>
+            <p>É um novo tipo de “cadeado digital” feito para resistir a computadores quânticos. Entenda o que muda. (Matéria de exemplo.)</p>
+            <div class="card-meta"><span>📅 Exemplo</span><span>⏱ 4 min</span></div>
+          </div>
+        </article>
+
+        <!-- CARD 4 -->
+        <article class="card" id="golpes">
+          <a href="#" aria-label="Ler matéria: Golpe do falso advogado no WhatsApp: como se proteger">
+            <div class="card-img" role="img" aria-label="Ilustração sobre golpe do falso advogado no WhatsApp (imagem de exemplo)">Imagem de exemplo</div>
+          </a>
+          <div class="card-body">
+            <span class="tag">Golpes e Segurança</span>
+            <a href="#"><h3>Golpe do falso advogado no WhatsApp: como se proteger</h3></a>
+            <p>Golpistas copiam foto e nome de profissionais para pedir Pix. Saiba identificar e evitar. (Matéria de exemplo.)</p>
+            <div class="card-meta"><span>📅 Exemplo</span><span>⏱ 5 min</span></div>
+          </div>
+        </article>
+
+        <!-- CARD 5 -->
+        <article class="card" id="tutoriais">
+          <a href="#" aria-label="Ler tutorial: Como criar uma senha forte e ativar a verificação em duas etapas">
+            <div class="card-img" role="img" aria-label="Ilustração sobre senhas fortes e verificação em duas etapas (imagem de exemplo)">Imagem de exemplo</div>
+          </a>
+          <div class="card-body">
+            <span class="tag">Tutoriais</span>
+            <a href="#"><h3>Como criar uma senha forte e ativar a verificação em duas etapas</h3></a>
+            <p>Passo a passo simples para proteger suas contas com mais segurança. (Tutorial de exemplo.)</p>
+            <div class="card-meta"><span>📅 Exemplo</span><span>⏱ 3 min</span></div>
+          </div>
+        </article>
+
+        <!-- CARD 6 -->
+        <article class="card">
+          <a href="#" aria-label="Ler matéria: IA no trabalho: o que muda na sua rotina">
+            <div class="card-img" role="img" aria-label="Ilustração sobre inteligência artificial no trabalho (imagem de exemplo)">Imagem de exemplo</div>
+          </a>
+          <div class="card-body">
+            <span class="tag">Inteligência Artificial</span>
+            <a href="#"><h3>IA no trabalho: o que muda na sua rotina</h3></a>
+            <p>Ferramentas de IA já fazem parte do dia a dia de muitas profissões. Veja exemplos práticos. (Matéria de exemplo.)</p>
+            <div class="card-meta"><span>📅 Exemplo</span><span>⏱ 5 min</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VÍDEOS DO YOUTUBE ============ -->
+  <section id="videos" class="videos-section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Bússola IA no YouTube</h2>
+        <span class="sub">Aqui você lê, lá você assiste</span>
+      </div>
+
+      <div class="video-grid">
+        <div class="video-main">
+          <div class="video-frame" role="img" aria-label="Prévia do vídeo em destaque no canal Bússola IA (substituir pelo player do YouTube)">
+            <div class="play-big" aria-hidden="true"></div>
+          </div>
+          <div class="video-info">
+            <h3>Documentários curtos sobre IA, tecnologia e cibersegurança</h3>
+            <p>O canal Bússola IA publica análises aprofundadas, com fontes verificadas, no mesmo espírito desta revista: nada de pânico, nada de promessa milagrosa — só o que aconteceu, explicado. (Conteúdo de exemplo.)</p>
+          </div>
+        </div>
+
+        <div class="video-list">
+          <a href="#" class="video-item">
+            <div class="video-thumb" role="img" aria-label="Miniatura do vídeo sobre ataques com IA (imagem de exemplo)"></div>
+            <div>
+              <h4>Ataques com IA: o que são e como se proteger</h4>
+              <span>Vídeo de exemplo · 8 min</span>
+            </div>
+          </a>
+          <a href="#" class="video-item">
+            <div class="video-thumb" role="img" aria-label="Miniatura do vídeo sobre phishing com IA (imagem de exemplo)"></div>
+            <div>
+              <h4>Phishing com IA: o golpe da vaga falsa</h4>
+              <span>Vídeo de exemplo · 6 min</span>
+            </div>
+          </a>
+          <a href="#" class="video-item">
+            <div class="video-thumb" role="img" aria-label="Miniatura do vídeo sobre agentes de IA (imagem de exemplo)"></div>
+            <div>
+              <h4>O que é um agente de IA?</h4>
+              <span>Vídeo de exemplo · 8 min</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MAIS LIDAS ============ -->
+  <section class="most-read">
+    <div class="container">
+      <div class="section-head">
+        <h2>Mais lidas</h2>
+        <span class="sub">As 5 matérias que mais chamaram atenção</span>
+      </div>
+
+      <div class="most-list">
+        <a href="#" class="most-item">
+          <div>
+            <h4>Como a IA já ajuda — e já preocupa — na segurança dos seus dados</h4>
+            <p>Destaque · Inteligência Artificial</p>
+          </div>
+        </a>
+        <a href="#" class="most-item">
+          <div>
+            <h4>O que é phishing e como reconhecer uma isca falsa</h4>
+            <p>Cibersegurança</p>
+          </div>
+        </a>
+        <a href="#" class="most-item">
+          <div>
+            <h4>Golpe do falso advogado no WhatsApp: como se proteger</h4>
+            <p>Golpes e Segurança</p>
+          </div>
+        </a>
+        <a href="#" class="most-item">
+          <div>
+            <h4>Criptografia pós-quântica explicada sem complicação</h4>
+            <p>Tecnologia</p>
+          </div>
+        </a>
+        <a href="#" class="most-item">
+          <div>
+            <h4>Como criar uma senha forte e ativar a verificação em duas etapas</h4>
+            <p>Tutoriais</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ APOIO / PIX ============ -->
+  <section id="apoie">
+    <div class="container">
+      <div class="support">
+        <div>
+          <h2>A Bússola é grátis para ler.<br><span>Quem apoia, mantém a bússola no rumo certo.</span></h2>
+          <p>Todas as notícias são abertas, sem paywall. A receita do lançamento vem de três fontes: apoio direto de leitores, um bloco de anúncio por matéria quando o tráfego justificar e a audiência do canal no YouTube.</p>
+          <p><strong>💙 Apoio por Pix</strong></p>
+          <div class="pix-box">
+            <small>Chave Pix oficial da Bússola IA (e-mail):</small>
+            [COLOQUE AQUI A CHAVE PIX]
+          </div>
+          <a href="#novidades" class="btn btn-gold">📩 Receber novidades</a>
+        </div>
+        <div>
+          <h2>📣 Apoio sem gastar nada</h2>
+          <p>Compartilhar uma matéria, se inscrever no canal e entrar na newsletter gratuita aumentam o alcance — e é o alcance que, depois, vira receita de anúncios.</p>
+          <a href="#novidades" class="btn btn-primary" id="novidades">Entrar na newsletter grátis</a>
+          <p style="margin-top:16px; font-size:0.8rem; color:#9FB3CC;">Publicidade — espaço reservado, 1 bloco por matéria, bem marcado, ativado com o Google AdSense quando houver tráfego. Nada de redes de recomendação invasivas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RODAPÉ ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo" aria-label="Bússola IA — página inicial">
+            <span class="logo-compass" aria-hidden="true"></span>
+            <span class="logo-play" aria-hidden="true"></span>
+            <span class="logo-text">
+              <strong>Bússola <span>IA</span></strong>
+              <small>IA, cibersegurança e tecnologia</small>
+            </span>
+          </a>
+          <p>IA, cibersegurança e tecnologia explicadas de forma simples. Revista independente, aberta e sem paywall.</p>
+        </div>
+
+        <div>
+          <h3>Categorias</h3>
+          <ul>
+            <li><a href="#ia">Inteligência Artificial</a></li>
+            <li><a href="#ciber">Cibersegurança</a></li>
+            <li><a href="#tecnologia">Tecnologia</a></li>
+            <li><a href="#golpes">Golpes e Segurança</a></li>
+            <li><a href="#tutoriais">Tutoriais</a></li>
+            <li><a href="#videos">Vídeos</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Institucional</h3>
+          <ul>
+            <li><a href="#apoie">Apoie a Bússola</a></li>
+            <li><a href="#novidades">Receber novidades</a></li>
+            <li><a href="#ultimas">Últimas notícias</a></li>
+            <li><a href="#videos">Canal no YouTube</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Redes sociais</h3>
+          <div class="social-list">
+            <a href="#" aria-label="YouTube da Bússola IA">YT</a>
+            <a href="#" aria-label="Instagram da Bússola IA">IG</a>
+            <a href="#" aria-label="Facebook da Bússola IA">FB</a>
+            <a href="#" aria-label="X (Twitter) da Bússola IA">X</a>
+            <a href="#" aria-label="TikTok da Bússola IA">TT</a>
+            <a href="#" aria-label="Reddit da Bússola IA">RD</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © <span id="ano"></span> <strong>Bússola IA</strong> — Todos os direitos reservados. Conteúdo de exemplo para aprovação. Nada foi publicado.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ JAVASCRIPT ============ -->
+  <script>
+    // Menu sanduíche
+    const hamburger = document.getElementById('hamburger');
+    const menu = document.getElementById('menu');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = menu.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', isOpen);
+    });
+
+    // Fecha o menu ao clicar em um link (mobile)
+    menu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        menu.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Ano automático no rodapé
+    document.getElementById('ano').textContent = new Date().getFullYear();
+
+    // Fecha o menu ao clicar fora
+    document.addEventListener('click', (e) => {
+      if (!menu.contains(e.target) && !hamburger.contains(e.target)) {
+        menu.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      }
+    });
+  </script>
+</body>
+</html>

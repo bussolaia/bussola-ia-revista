@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bússola IA — IA, cibersegurança e tecnologia explicadas de forma simples</title>
+  <meta name="description" content="Revista online de notícias sobre inteligência artificial, tecnologia da informação e cibersegurança. Linguagem simples e didática.">
+  <meta name="keywords" content="inteligência artificial, IA, cibersegurança, tecnologia, notícias, Bússola IA">
+  <meta name="author" content="Bússola IA">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bússola IA — IA, cibersegurança e tecnologia explicadas de forma simples">
+  <meta property="og:description" content="Revista online de notícias sobre inteligência artificial, tecnologia da informação e cibersegurança. Linguagem simples e didática.">
+  <meta property="og:image" content="assets/og-image.jpg">
+  <meta property="og:locale" content="pt_BR">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bússola IA — IA, cibersegurança e tecnologia explicadas de forma simples">
+  <meta name="twitter:description" content="Revista online de notícias sobre inteligência artificial, tecnologia da informação e cibersegurança.">
+  <meta name="twitter:image" content="assets/og-image.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230a2540'/%3E%3Ccircle cx='50' cy='50' r='36' fill='none' stroke='%23C9A227' stroke-width='4'/%3E%3Ccircle cx='50' cy='50' r='6' fill='%23C9A227'/%3E%3Cpolygon points='50,20 54,50 50,46 46,50' fill='%23C9A227'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --azul: #1a56db;
+      --azul-escuro: #0a2540;
+      --azul-claro: #e8f0fe;
+      --dourado: #C9A227;
+      --dourado-suave: #e8d48b;
+      --texto: #1f2937;
+      --texto-suave: #6b7280;
+      --fundo: #f8fafc;
+      --branco: #ffffff;
+      --borda: #e5e7eb;
+      --sombra: 0 4px 20px rgba(10, 37, 64, 0.08);
+      --sombra-hover: 0 8px 30px rgba(10, 37, 64, 0.14);
+      --raio: 12px;
+      --max-w: 1140px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--fundo);
+      color: var(--texto);
+      line-height: 1.6;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      background: var(--branco);
+      border-bottom: 1px solid var(--borda);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-svg {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--azul-escuro);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .logo-text span {
+      color: var(--azul);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 8px;
+    }
+
+    .menu-toggle:hover {
+      background: var(--azul-claro);
+    }
+
+    .menu-toggle svg {
+      width: 28px;
+      height: 28px;
+      stroke: var(--azul-escuro);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--texto);
+      padding: 8px 12px;
+      border-radius: 8px;
+      transition: background 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav a:hover,
+    .nav a.active {
+      background: var(--azul-claro);
+      color: var(--azul);
+    }
+
+    /* ===== EDIÇÃO ===== */
+    .edicao {
+      text-align: center;
+      padding: 10px 0 4px;
+      font-size: 0.85rem;
+      color: var(--texto-suave);
+      font-weight: 500;
+    }
+
+    .edicao strong {
+      color: var(--azul-escuro);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      margin: 24px 0 32px;
+    }
+
+    .hero-card {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      background: var(--branco);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--sombra);
+      transition: box-shadow 0.3s;
+    }
+
+    .hero-card:hover {
+      box-shadow: var(--sombra-hover);
+    }
+
+    .hero-img {
+      position: relative;
+      min-height: 320px;
+      background: linear-gradient(135deg, var(--azul-escuro), var(--azul));
+      overflow: hidden;
+    }
+
+    .hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      inset: 0;
+    }
+
+    .hero-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.4);
+      font-size: 3rem;
+    }
+
+    .hero-content {
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--azul-claro);
+      color: var(--azul);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .badge.dourado {
+      background: #fdf6e3;
+      color: #8a7015;
+    }
+
+    .hero-content h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--azul-escuro);
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-content p {
+      color: var(--texto-suave);
+      font-size: 1rem;
+      margin-bottom: 16px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .meta {
+      font-size: 0.85rem;
+      color: var(--texto-suave);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 12px 24px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      text-align: center;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--azul);
+      color: var(--branco);
+    }
+
+    .btn-primary:hover {
+      background: #1445b8;
+      box-shadow: 0 4px 14px rgba(26, 86, 219, 0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--azul);
+      border: 2px solid var(--azul);
+    }
+
+    .btn-outline:hover {
+      background: var(--azul-claro);
+    }
+
+    .btn-dourado {
+      background: var(--dourado);
+      color: var(--azul-escuro);
+    }
+
+    .btn-dourado:hover {
+      background: #b8921f;
+      box-shadow: 0 4px 14px rgba(201, 162, 39, 0.35);
+    }
+
+    /* ===== CTA BOTÕES ===== */
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .cta-row .btn {
+      flex: 1;
+      min-width: 160px;
+      padding: 14px 24px;
+      font-size: 1rem;
+    }
+
+    /* ===== SEÇÕES ===== */
+    .section {
+      margin-bottom: 48px;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--azul-escuro);
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      background: var(--borda);
+      border-radius: 2px;
+    }
+
+    /* ===== GRADE DE NOTÍCIAS ===== */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--branco);
+      border-radius: var(--raio);
+      overflow: hidden;
+      box-shadow: var(--sombra);
+      transition: box-shadow 0.3s, transform 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      box-shadow: var(--sombra-hover);
+      transform: translateY(-3px);
+    }
+
+    .card-img {
+      position: relative;
+      height: 180px;
+      background: linear-gradient(135deg, #1e3a5f, #2a5a9e);
+      overflow: hidden;
+    }
+
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-img .placeholder-icon {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.35);
+      font-size: 2.5rem;
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-body .badge {
+      margin-bottom: 8px;
+    }
+
+    .card-body h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--azul-escuro);
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .card-body p {
+      font-size: 0.9rem;
+      color: var(--texto-suave);
+      margin-bottom: 12px;
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-meta {
+      font-size: 0.8rem;
+      color: var(--texto-suave);
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* ===== VÍDEOS ===== */
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .video-card {
+      background: var(--branco);
+      border-radius: var(--raio);
+      overflow: hidden;
+      box-shadow: var(--sombra);
+    }
+
+    .video-embed {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      background: var(--azul-escuro);
+    }
+
+    .video-embed iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-embed .video-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.5);
+      gap: 8px;
+    }
+
+    .video-embed .video-placeholder svg {
+      width: 48px;
+      height: 48px;
+      fill: var(--dourado);
+    }
+
+    .video-card h3 {
+      padding: 16px 18px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--azul-escuro);
+    }
+
+    /* ===== MAIS LIDAS ===== */
+    .mais-lidas {
+      background: var(--branco);
+      border-radius: var(--raio);
+      box-shadow: var(--sombra);
+      padding: 24px 28px;
+    }
+
+    .mais-lidas ol {
+      list-style: none;
+      counter-reset: rank;
+    }
+
+    .mais-lidas li {
+      counter-increment: rank;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--borda);
+    }
+
+    .mais-lidas li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .mais-lidas li:first-child {
+      padding-top: 0;
+    }
+
+    .mais-lidas li::before {
+      content: counter(rank);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--dourado);
+      min-width: 32px;
+      line-height: 1.2;
+    }
+
+    .mais-lidas li a {
+      font-weight: 600;
+      color: var(--azul-escuro);
+      font-size: 0.95rem;
+      line-height: 1.4;
+      transition: color 0.2s;
+    }
+
+    .mais-lidas li a:hover {
+      color: var(--azul);
+    }
+
+    .mais-lidas .ml-cat {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--azul);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 2px;
+    }
+
+    /* ===== APOIO ===== */
+    .apoio {
+      background: linear-gradient(135deg, var(--azul-escuro) 0%, #132f4c 100%);
+      border-radius: 16px;
+      padding: 36px 32px;
+      color: var(--branco);
+      text-align: center;
+    }
+
+    .apoio h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .apoio p {
+      font-size: 1rem;
+      opacity: 0.9;
+      max-width: 560px;
+      margin: 0 auto 24px;
+      line-height: 1.6;
+    }
+
+    .pix-box {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 10px;
+      padding: 16px 24px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .pix-box .label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.7;
+      margin-bottom: 4px;
+    }
+
+    .pix-box .chave {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--dourado-suave);
+      word-break: break-all;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--azul-escuro);
+      color: rgba(255,255,255,0.8);
+      padding: 48px 0 28px;
+      margin-top: 16px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 36px;
+    }
+
+    .footer-brand .logo-text {
+      color: var(--branco);
+      margin-bottom: 8px;
+    }
+
+    .footer-brand .logo-text span {
+      color: var(--dourado);
+    }
+
+    .footer-brand p {
+      font-size: 0.9rem;
+      opacity: 0.75;
+      line-height: 1.5;
+      max-width: 280px;
+    }
+
+    .footer h4 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--dourado);
+      margin-bottom: 14px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-links a {
+      font-size: 0.9rem;
+      opacity: 0.8;
+      transition: opacity 0.2s, color 0.2s;
+    }
+
+    .footer-links a:hover {
+      opacity: 1;
+      color: var(--dourado-suave);
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.1);
+      transition: background 0.2s;
+    }
+
+    .social-links a:hover {
+      background: rgba(201, 162, 39, 0.3);
+    }
+
+    .social-links svg {
+      width: 20px;
+      height: 20px;
+      fill: var(--branco);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 20px;
+      text-align: center;
+      font-size: 0.85rem;
+      opacity: 0.6;
+    }
+
+    /* ===== RESPONSIVO ===== */
+    @media (max-width: 900px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+      }
+      .hero-img {
+        min-height: 220px;
+      }
+      .news-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .menu-toggle {
+        display: block;
+      }
+      .nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--branco);
+        flex-direction: column;
+        padding: 12px 20px 20px;
+        border-bottom: 1px solid var(--borda);
+        box-shadow: var(--sombra);
+        gap: 2px;
+      }
+      .nav.open {
+        display: flex;
+      }
+      .nav a {
+        padding: 12px 14px;
+        font-size: 1rem;
+      }
+      .hero-content {
+        padding: 24px 20px;
+      }
+      .hero-content h1 {
+        font-size: 1.35rem;
+      }
+      .news-grid {
+        grid-template-columns: 1fr;
+      }
+      .videos-grid {
+        grid-template-columns: 1fr;
+      }
+      .cta-row {
+        flex-direction: column;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .apoio {
+        padding: 28px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo-area" aria-label="Bússola IA - Página inicial">
+        <!-- Logo: bússola azul e dourada + botão play -->
+        <svg class="logo-svg" viewBox="0 0 56 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Fundo azul escuro arredondado -->
+          <rect x="0" y="0" width="48" height="48" rx="12" fill="#0a2540"/>
+          <!-- Círculo externo dourado -->
+          <circle cx="24" cy="24" r="16" fill="none" stroke="#C9A227" stroke-width="2.5"/>
+          <!-- Círculo interno -->
+          <circle cx="24" cy="24" r="11" fill="none" stroke="#1a56db" stroke-width="1.5" opacity="0.6"/>
+          <!-- Agulha dourada -->
+          <polygon points="24,10 27,24 24,21.5 21,24" fill="#C9A227"/>
+          <polygon points="24,38 27,24 24,26.5 21,24" fill="#1a56db" opacity="0.5"/>
+          <!-- Centro -->
+          <circle cx="24" cy="24" r="3" fill="#C9A227"/>
+          <!-- Botão play amarelo ao lado -->
+          <circle cx="50" cy="24" r="6" fill="#F5C518"/>
+          <polygon points="48,20.5 48,27.5 54,24" fill="#0a2540"/>
+        </svg>
+        <div class="logo-text">BÚSSOLA <span>IA</span></div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+
+      <nav class="nav" id="mainNav">
+        <a href="#" class="active">Início</a>
+        <a href="#ia">Inteligência Artificial</a>
+        <a href="#ciber">Cibersegurança</a>
+        <a href="#tech">Tecnologia</a>
+        <a href="#golpes">Golpes e Segurança</a>
+        <a href="#tutoriais">Tutoriais e Vídeos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <!-- Data e edição -->
+      <div class="edicao">
+        <strong>11 de dezembro de 2026</strong> · Edição nº 48
+      </div>
+
+      <!-- MATÉRIA PRINCIPAL -->
+      <section class="hero">
+        <article class="hero-card">
+          <div class="hero-img">
+            <!-- Troque o src pela imagem da matéria. Use assets/nome.jpg -->
+            <div class="hero-placeholder" role="img" aria-label="Ilustração sobre inteligência artificial e segurança">🤖</div>
+          </div>
+          <div class="hero-content">
+            <span class="badge">Inteligência Artificial</span>
+            <h1>OpenAI lança GPT-6.3 Astra em meio a pedidos para frear a corrida da IA</h1>
+            <p>O novo modelo chega mais acessível e com foco em múltiplas tarefas, enquanto especialistas e autoridades pedem cautela com o avanço rápido da inteligência artificial e os riscos do autoaperfeiçoamento.</p>
+            <div class="meta">
+              <span>11 de dezembro de 2026</span>
+              <span>·</span>
+              <span>5 min de leitura</span>
+            </div>
+            <a href="#noticia-1" class="btn btn-primary">Ler matéria</a>
+          </div>
+        </article>
+      </section>
+
+      <!-- BOTÕES CTA -->
+      <div class="cta-row">
+        <a href="#apoio" class="btn btn-primary">Apoie a Bússola</a>
+        <a href="#apoio" class="btn btn-outline">Receber novidades</a>
+      </div>
+
+      <!-- ÚLTIMAS NOTÍCIAS -->
+      <section class="section" id="ia">
+        <h2 class="section-title">Últimas notícias</h2>
+        <div class="news-grid">
+
+          <!-- Card 1 -->
+          <article class="card" id="noticia-1">
+            <div class="card-img">
+              <div class="placeholder-icon" role="img" aria-label="Imagem da matéria sobre OpenAI">🤖</div>
+            </div>
+            <div class="card-body">
+              <span class="badge">Inteligência Artificial</span>
+              <h3>OpenAI lança GPT-6.3 Astra em meio a pedidos para frear a corrida da IA</h3>
+              <p>Novo modelo chega mais barato e versátil, enquanto cresce o debate sobre riscos do avanço acelerado da inteligência artificial.</p>
+              <div class="card-meta">
+                <span>11 dez 2026</span>
+                <span>5 min</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="card">
+            <div class="card-img">
+              <div class="placeholder-icon" role="img" aria-label="Imagem da matéria sobre Anthropic">⚠️</div>
+            </div>
+            <div class="card-body">
+              <span class="badge">Inteligência Artificial</span>
+              <h3>Anthropic eleva alerta de risco no uso de IA para treinar novos modelos</h3>
+              <p>Empresa classifica como “incerto” o risco de IA treinar sucessores sozinha e CEO critica líderes do setor por subestimar a complexidade.</p>
+              <div class="card-meta">
+                <span>11 dez 2026</span>
+                <span>4 min</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="card" id="ciber">
+            <div class="card-img">
+              <div class="placeholder-icon" role="img" aria-label="Imagem da matéria sobre ciberataques">🔒</div>
+            </div>
+            <div class="card-body">
+              <span class="badge">Cibersegurança</span>
+              <h3>Onda de ciberataques com IA preocupa governos e empresas</h3>
+              <p>De aeroportos a bancos e gigantes como a Nestlé: ataques impulsionados por inteligência artificial aumentam e expõem novas vulnerabilidades.</p>
+              <div class="card-meta">
+                <span>11 dez 2026</span>
+                <span>6 min</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="card">
+            <div class="card-img">
+              <div class="placeholder-icon" role="img" aria-label="Imagem da matéria sobre Microsoft">🛡️</div>
+            </div>
+            <div class="card-body">
+              <span class="badge">Cibersegurança</span>
+              <h3>Microsoft pede lei de segurança de IA até o primeiro semestre de 2027</h3>
+              <p>Empresa alerta que a tecnologia está avançando mais rápido que a supervisão humana e defende limites legais para sistemas de alto risco.</p>
+              <div class="card-meta">
+                <span>11 dez 2026</span>
+                <span>4 min</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="card" id="tech">
+            <div class="card-img">
+              <div class="placeholder-icon" role="img" aria-label="Imagem da matéria sobre criptografia">🔐</div>
+            </div>
+            <div class="card-body">
+              <span class="badge">Tecnologia</span>
+              <h3>OpenAI e Anthropic acham falhas na criptografia que protege a internet</h3>
+              <p>Em testes com modelos ainda não lançados, as empresas encontraram fragilidades matemáticas e aceleram a troca para criptografia pós-quântica.</p>
+              <div class="card-meta">
+                <span>5 dez 2026</span>
+                <span>5 min</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="card" id="golpes">
+            <div class="card-img">
+              <div class="placeholder-icon" role="img" aria-label="Imagem da matéria sobre golpes com IA">🎣</div>
+            </div>
+            <div class="card-body">
+              <span class="badge">Golpes e Segurança</span>
+              <h3>Como a IA está sendo usada em golpes de phishing e o que fazer</h3>
+              <p>Relatórios mostram criminosos usando chatbots para criar iscas personalizadas. Veja sinais de alerta e como se proteger no dia a dia.</p>
+              <div class="card-meta">
+                <span>10 dez 2026</span>
+                <span>7 min</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- VÍDEOS -->
+      <section class="section" id="tutoriais">
+        <h2 class="section-title">Vídeos</h2>
+        <div class="videos-grid">
+          <div class="video-card">
+            <div class="video-embed">
+              <!-- Substitua o src pelo embed do YouTube, ex: https://www.youtube.com/embed/SEU_ID -->
+              <div class="video-placeholder">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <span>Espaço para vídeo do YouTube</span>
+              </div>
+              <!--
+              <iframe src="https://www.youtube.com/embed/SEU_VIDEO_ID" title="Título do vídeo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+              -->
+            </div>
+            <h3>Como se proteger de golpes com inteligência artificial (exemplo)</h3>
+          </div>
+          <div class="video-card">
+            <div class="video-embed">
+              <div class="video-placeholder">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <span>Espaço para vídeo do YouTube</span>
+              </div>
+            </div>
+            <h3>O que é criptografia pós-quântica, explicado de forma simples (exemplo)</h3>
+          </div>
+        </div>
+      </section>
+
+      <!-- MAIS LIDAS -->
+      <section class="section">
+        <h2 class="section-title">Mais lidas</h2>
+        <div class="mais-lidas">
+          <ol>
+            <li>
+              <div>
+                <span class="ml-cat">Inteligência Artificial</span>
+                <a href="#noticia-1">OpenAI lança GPT-6.3 Astra em meio a pedidos para frear a corrida da IA</a>
+              </div>
+            </li>
+            <li>
+              <div>
+                <span class="ml-cat">Cibersegurança</span>
+                <a href="#ciber">Onda de ciberataques com IA preocupa governos e empresas</a>
+              </div>
+            </li>
+            <li>
+              <div>
+                <span class="ml-cat">Inteligência Artificial</span>
+                <a href="#ia">Anthropic eleva alerta de risco no uso de IA para treinar novos modelos</a>
+              </div>
+            </li>
+            <li>
+              <div>
+                <span class="ml-cat">Tecnologia</span>
+                <a href="#tech">OpenAI e Anthropic acham falhas na criptografia que protege a internet</a>
+              </div>
+            </li>
+            <li>
+              <div>
+                <span class="ml-cat">Golpes e Segurança</span>
+                <a href="#golpes">Como a IA está sendo usada em golpes de phishing e o que fazer</a>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- APOIO -->
+      <section class="section" id="apoio">
+        <div class="apoio">
+          <h2>Apoie a Bússola IA</h2>
+          <p>A Bússola IA é uma revista independente. Seu apoio ajuda a manter o conteúdo gratuito, em linguagem simples e sem enrolação. Qualquer valor já faz diferença.</p>
+          <div class="pix-box">
+            <div class="label">Chave Pix</div>
+            <div class="chave">[COLOQUE AQUI A CHAVE PIX]</div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo-text">BÚSSOLA <span>IA</span></div>
+          <p>IA, cibersegurança e tecnologia explicadas de forma simples.</p>
+        </div>
+        <div>
+          <h4>Categorias</h4>
+          <ul class="footer-links">
+            <li><a href="#">Início</a></li>
+            <li><a href="#ia">Inteligência Artificial</a></li>
+            <li><a href="#ciber">Cibersegurança</a></li>
+            <li><a href="#tech">Tecnologia</a></li>
+            <li><a href="#golpes">Golpes e Segurança</a></li>
+            <li><a href="#tutoriais">Tutoriais e Vídeos</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Redes sociais</h4>
+          <div class="social-links">
+            <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube">
+              <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.8 15.5v-7l6.2 3.5-6.2 3.5z"/></svg>
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 3.2-1.6 4.8-4.9 4.9-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-3.2 1.6-4.8 4.9-4.9 1.3-.1 1.7-.1 4.9-.1zm0 1.8c-3 0-3.3 0-4.5.1-2.2.1-3.3 1.2-3.4 3.4-.1 1.2-.1 1.5-.1 4.5s0 3.3.1 4.5c.1 2.1 1.2 3.3 3.4 3.4 1.2.1 1.5.1 4.5.1s3.3 0 4.5-.1c2.2-.1 3.3-1.2 3.4-3.4.1-1.2.1-1.5.1-4.5s0-3.3-.1-4.5c-.1-2.2-1.2-3.3-3.4-3.4-1.2-.1-1.5-.1-4.5-.1zm0 3.1a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zm6.4-3.3a1.2 1.2 0 1 1 0 2.3 1.2 1.2 0 0 1 0-2.3z"/></svg>
+            </a>
+            <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg viewBox="0 0 24 24"><path d="M24 12.1C24 5.4 18.6 0 12 0S0 5.4 0 12.1C0 18 4.4 23 10.1 24v-8.4H7.1v-3.5h3V9.4c0-3 1.8-4.6 4.5-4.6 1.3 0 2.6.2 2.6.2v2.9h-1.5c-1.5 0-1.9.9-1.9 1.8v2.2h3.3l-.5 3.5h-2.8V24C19.6 23 24 18 24 12.1z"/></svg>
+            </a>
+            <a href="https://x.com" target="_blank" rel="noopener" aria-label="X">
+              <svg viewBox="0 0 24 24"><path d="M18.2 2H21l-6.6 7.5L22.5 22h-6.9l-4.5-5.9L5.7 22H3l7-8L1.5 2h7l4.1 5.4L18.2 2zm-1.2 18h1.9L7.1 3.9H5.1L17 20z"/></svg>
+            </a>
+            <a href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok">
+              <svg viewBox="0 0 24 24"><path d="M19.6 6.8a4.9 4.9 0 0 1-2.9-2.7 4.9 4.9 0 0 1-.5-2h-3.6v13.3a2.9 2.9 0 1 1-2-2.8V9.1a6.5 6.5 0 1 0 4.6 6.2V9.3a8.4 8.4 0 0 0 4.4 1.2V6.9a4.9 4.9 0 0 1-0-.1z"/></svg>
+            </a>
+            <a href="https://reddit.com" target="_blank" rel="noopener" aria-label="Reddit">
+              <svg viewBox="0 0 24 24"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.4 7.8c.7 0 1.3.6 1.3 1.3 0 .5-.3 1-.7 1.2v.1c0 2.3-2.5 4.2-5.9 4.2s-5.9-1.9-5.9-4.2v-.1c-.4-.2-.7-.7-.7-1.2 0-.7.6-1.3 1.3-1.3.4 0 .8.2 1 .5 1-.7 2.3-1.1 3.7-1.2l.7-3.1c0-.2.2-.3.4-.3h.1l2.2.5c.2-.4.6-.7 1.1-.7.7 0 1.2.5 1.2 1.2s-.5 1.2-1.2 1.2c-.5 0-.9-.3-1.1-.7l-2-.4-.6 2.7c1.4.1 2.7.5 3.7 1.2.2-.3.6-.5 1-.5zm-9 3.2c0 .7.6 1.2 1.2 1.2.7 0 1.2-.5 1.2-1.2 0-.7-.5-1.2-1.2-1.2-.6 0-1.2.5-1.2 1.2zm6.6 3.4c-.8.8-2 1.2-3.4 1.2s-2.6-.4-3.4-1.2c-.1-.1-.1-.3 0-.4.1-.1.3-.1.4 0 .7.6 1.7 1 3 1s2.3-.4 3-1c.1-.1.3-.1.4 0 .1.1.1.3 0 .4zm-.3-2.2c.7 0 1.2-.5 1.2-1.2 0-.7-.5-1.2-1.2-1.2-.7 0-1.2.5-1.2 1.2 0 .7.5 1.2 1.2 1.2z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Bússola IA. Todos os direitos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Menu sanduíche
+    const toggle = document.getElementById('menuToggle');
+    const nav = document.getElementById('mainNav');
+
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+
+    // Fecha o menu ao clicar em um link (mobile)
+    nav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  </script>
+</body>
+</html>

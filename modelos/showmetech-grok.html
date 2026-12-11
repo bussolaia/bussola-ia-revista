@@ -1,0 +1,1238 @@
+    <!DOCTYPE html>
+    <html lang="pt-BR">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Bússola IA – IA, cibersegurança e tecnologia explicadas de forma simples</title>
+      <meta name="description" content="Bússola IA: inteligência artificial, cibersegurança e tecnologia explicadas de forma simples. Notícias, tutoriais e orientações práticas.">
+      <meta name="keywords" content="inteligência artificial, cibersegurança, tecnologia, golpes, tutoriais, Bússola IA">
+      <meta name="author" content="Bússola IA">
+      <meta name="robots" content="index, follow">
+    
+      <!-- Open Graph / Facebook -->
+      <meta property="og:type" content="website">
+      <meta property="og:url" content="https://bussolaia.github.io/bussola-ia-revista/">
+      <meta property="og:title" content="Bússola IA – IA, cibersegurança e tecnologia explicadas de forma simples">
+      <meta property="og:description" content="IA, cibersegurança e tecnologia explicadas de forma simples. Notícias, tutoriais e dicas práticas.">
+      <meta property="og:image" content="https://bussolaia.github.io/bussola-ia-revista/og-image.jpg">
+      <meta property="og:locale" content="pt_BR">
+      <meta property="og:site_name" content="Bússola IA">
+    
+      <!-- Twitter -->
+      <meta name="twitter:card" content="summary_large_image">
+      <meta name="twitter:title" content="Bússola IA – IA, cibersegurança e tecnologia explicadas de forma simples">
+      <meta name="twitter:description" content="IA, cibersegurança e tecnologia explicadas de forma simples.">
+      <meta name="twitter:image" content="https://bussolaia.github.io/bussola-ia-revista/og-image.jpg">
+    
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+      <style>
+        :root {
+          --azul-escuro: #0B1C2C;
+          --azul-principal: #1A3A5C;
+          --azul-medio: #2A4A6C;
+          --azul-claro: #3A6A9C;
+          --dourado: #C9A227;
+          --dourado-suave: #D4B44A;
+          --texto: #1F2937;
+          --texto-claro: #4B5563;
+          --fundo: #F8FAFC;
+          --branco: #FFFFFF;
+          --borda: #E5E7EB;
+          --sombra: 0 4px 12px rgba(11, 28, 44, 0.08);
+          --radius: 10px;
+          --transicao: 0.25s ease;
+        }
+    
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+        }
+    
+        body {
+          font-family: 'Inter', system-ui, -apple-system, sans-serif;
+          background: var(--fundo);
+          color: var(--texto);
+          line-height: 1.6;
+          font-size: 16px;
+        }
+    
+        a {
+          text-decoration: none;
+          color: inherit;
+          transition: color var(--transicao);
+        }
+    
+        img {
+          max-width: 100%;
+          height: auto;
+          display: block;
+        }
+    
+        .container {
+          width: 100%;
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 0 20px;
+        }
+    
+        /* ========== HEADER ========== */
+        .header {
+          background: var(--azul-escuro);
+          color: var(--branco);
+          position: sticky;
+          top: 0;
+          z-index: 1000;
+          box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+    
+        .header-top {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 12px 0;
+          gap: 16px;
+        }
+    
+        .logo {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          flex-shrink: 0;
+        }
+    
+        .logo-icon {
+          width: 48px;
+          height: 48px;
+          border-radius: 50%;
+          background: linear-gradient(145deg, #1A3A5C, #0B1C2C);
+          border: 2px solid var(--dourado);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          position: relative;
+          box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.25);
+        }
+    
+        .logo-icon svg {
+          width: 28px;
+          height: 28px;
+        }
+    
+        .logo-text {
+          display: flex;
+          flex-direction: column;
+        }
+    
+        .logo-text strong {
+          font-size: 1.25rem;
+          font-weight: 700;
+          letter-spacing: -0.02em;
+          color: var(--branco);
+        }
+    
+        .logo-text span {
+          font-size: 0.7rem;
+          color: var(--dourado);
+          font-weight: 500;
+          letter-spacing: 0.02em;
+        }
+    
+        .play-btn {
+          width: 28px;
+          height: 28px;
+          background: #E8B923;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+        }
+    
+        .play-btn svg {
+          width: 12px;
+          height: 12px;
+          margin-left: 2px;
+        }
+    
+        /* Menu desktop */
+        .nav-desktop {
+          display: flex;
+          align-items: center;
+          gap: 4px;
+        }
+    
+        .nav-desktop a {
+          color: rgba(255,255,255,0.9);
+          font-size: 0.9rem;
+          font-weight: 500;
+          padding: 8px 12px;
+          border-radius: 6px;
+          white-space: nowrap;
+        }
+    
+        .nav-desktop a:hover,
+        .nav-desktop a.active {
+          color: var(--dourado);
+          background: rgba(201, 162, 39, 0.12);
+        }
+    
+        .header-actions {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        }
+    
+        .btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 6px;
+          padding: 10px 18px;
+          border-radius: 8px;
+          font-weight: 600;
+          font-size: 0.875rem;
+          border: none;
+          cursor: pointer;
+          transition: all var(--transicao);
+          white-space: nowrap;
+        }
+    
+        .btn-primary {
+          background: var(--azul-claro);
+          color: var(--branco);
+        }
+    
+        .btn-primary:hover {
+          background: #4A7AAC;
+          transform: translateY(-1px);
+        }
+    
+        .btn-gold {
+          background: var(--dourado);
+          color: var(--azul-escuro);
+        }
+    
+        .btn-gold:hover {
+          background: var(--dourado-suave);
+          transform: translateY(-1px);
+        }
+    
+        .btn-outline {
+          background: transparent;
+          border: 1.5px solid rgba(255,255,255,0.35);
+          color: var(--branco);
+        }
+    
+        .btn-outline:hover {
+          border-color: var(--dourado);
+          color: var(--dourado);
+        }
+    
+        /* Hamburger */
+        .hamburger {
+          display: none;
+          flex-direction: column;
+          gap: 5px;
+          background: none;
+          border: none;
+          cursor: pointer;
+          padding: 8px;
+        }
+    
+        .hamburger span {
+          width: 24px;
+          height: 2.5px;
+          background: var(--branco);
+          border-radius: 2px;
+          transition: var(--transicao);
+        }
+    
+        .hamburger.active span:nth-child(1) {
+          transform: translateY(7.5px) rotate(45deg);
+        }
+        .hamburger.active span:nth-child(2) {
+          opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+          transform: translateY(-7.5px) rotate(-45deg);
+        }
+    
+        /* Menu mobile */
+        .nav-mobile {
+          display: none;
+          background: var(--azul-principal);
+          padding: 16px 20px 24px;
+          flex-direction: column;
+          gap: 4px;
+        }
+    
+        .nav-mobile.open {
+          display: flex;
+        }
+    
+        .nav-mobile a {
+          color: rgba(255,255,255,0.9);
+          padding: 12px 16px;
+          border-radius: 8px;
+          font-weight: 500;
+        }
+    
+        .nav-mobile a:hover {
+          background: rgba(201, 162, 39, 0.15);
+          color: var(--dourado);
+        }
+    
+        .nav-mobile .btn {
+          margin-top: 12px;
+          width: 100%;
+        }
+    
+        /* ========== HERO / DESTAQUE ========== */
+        .hero {
+          padding: 32px 0 24px;
+        }
+    
+        .hero-grid {
+          display: grid;
+          grid-template-columns: 1.6fr 1fr;
+          gap: 24px;
+        }
+    
+        .hero-main {
+          position: relative;
+          border-radius: var(--radius);
+          overflow: hidden;
+          background: var(--azul-escuro);
+          min-height: 380px;
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-end;
+          box-shadow: var(--sombra);
+        }
+    
+        .hero-main img {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          opacity: 0.55;
+        }
+    
+        .hero-main-content {
+          position: relative;
+          z-index: 2;
+          padding: 28px;
+          background: linear-gradient(transparent, rgba(11,28,44,0.92));
+          color: var(--branco);
+        }
+    
+        .badge {
+          display: inline-block;
+          background: var(--dourado);
+          color: var(--azul-escuro);
+          font-size: 0.7rem;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.04em;
+          padding: 4px 10px;
+          border-radius: 4px;
+          margin-bottom: 12px;
+        }
+    
+        .hero-main h1 {
+          font-size: 1.75rem;
+          font-weight: 700;
+          line-height: 1.25;
+          margin-bottom: 10px;
+        }
+    
+        .hero-main h1 a:hover {
+          color: var(--dourado);
+        }
+    
+        .hero-main p {
+          font-size: 0.95rem;
+          color: rgba(255,255,255,0.85);
+          margin-bottom: 12px;
+          max-width: 540px;
+        }
+    
+        .meta {
+          font-size: 0.8rem;
+          color: rgba(255,255,255,0.65);
+          display: flex;
+          gap: 12px;
+          align-items: center;
+        }
+    
+        .hero-side {
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+        }
+    
+        .hero-side-card {
+          background: var(--branco);
+          border-radius: var(--radius);
+          overflow: hidden;
+          box-shadow: var(--sombra);
+          display: flex;
+          flex-direction: column;
+          flex: 1;
+          transition: transform var(--transicao);
+        }
+    
+        .hero-side-card:hover {
+          transform: translateY(-3px);
+        }
+    
+        .hero-side-card img {
+          height: 120px;
+          object-fit: cover;
+          width: 100%;
+        }
+    
+        .hero-side-card .card-body {
+          padding: 14px 16px;
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+        }
+    
+        .hero-side-card .badge {
+          align-self: flex-start;
+          margin-bottom: 8px;
+        }
+    
+        .hero-side-card h3 {
+          font-size: 0.95rem;
+          font-weight: 600;
+          line-height: 1.35;
+          margin-bottom: 6px;
+          flex: 1;
+        }
+    
+        .hero-side-card h3 a:hover {
+          color: var(--azul-claro);
+        }
+    
+        .hero-side-card .meta {
+          color: var(--texto-claro);
+          font-size: 0.75rem;
+        }
+    
+        /* ========== SEÇÃO GERAL ========== */
+        .section {
+          padding: 36px 0;
+        }
+    
+        .section-header {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          margin-bottom: 24px;
+          gap: 16px;
+        }
+    
+        .section-title {
+          font-size: 1.35rem;
+          font-weight: 700;
+          color: var(--azul-escuro);
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        }
+    
+        .section-title::before {
+          content: '';
+          width: 4px;
+          height: 22px;
+          background: var(--dourado);
+          border-radius: 2px;
+        }
+    
+        .section-link {
+          font-size: 0.875rem;
+          font-weight: 600;
+          color: var(--azul-claro);
+        }
+    
+        .section-link:hover {
+          color: var(--dourado);
+        }
+    
+        /* ========== GRADE DE NOTÍCIAS ========== */
+        .news-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 24px;
+        }
+    
+        .news-card {
+          background: var(--branco);
+          border-radius: var(--radius);
+          overflow: hidden;
+          box-shadow: var(--sombra);
+          transition: transform var(--transicao), box-shadow var(--transicao);
+          display: flex;
+          flex-direction: column;
+        }
+    
+        .news-card:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 8px 24px rgba(11,28,44,0.12);
+        }
+    
+        .news-card img {
+          height: 180px;
+          object-fit: cover;
+          width: 100%;
+        }
+    
+        .news-card .card-body {
+          padding: 18px;
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+        }
+    
+        .news-card .badge {
+          align-self: flex-start;
+          margin-bottom: 10px;
+        }
+    
+        .news-card h3 {
+          font-size: 1.05rem;
+          font-weight: 600;
+          line-height: 1.35;
+          margin-bottom: 8px;
+        }
+    
+        .news-card h3 a:hover {
+          color: var(--azul-claro);
+        }
+    
+        .news-card p {
+          font-size: 0.875rem;
+          color: var(--texto-claro);
+          margin-bottom: 12px;
+          flex: 1;
+        }
+    
+        .news-card .meta {
+          color: var(--texto-claro);
+          font-size: 0.75rem;
+        }
+    
+        /* ========== LAYOUT 2 COLUNAS ========== */
+        .two-col {
+          display: grid;
+          grid-template-columns: 1fr 320px;
+          gap: 32px;
+        }
+    
+        /* ========== MAIS LIDAS ========== */
+        .mais-lidas {
+          background: var(--branco);
+          border-radius: var(--radius);
+          padding: 24px;
+          box-shadow: var(--sombra);
+        }
+    
+        .mais-lidas h2 {
+          font-size: 1.15rem;
+          font-weight: 700;
+          color: var(--azul-escuro);
+          margin-bottom: 20px;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        }
+    
+        .mais-lidas h2::before {
+          content: '';
+          width: 4px;
+          height: 20px;
+          background: var(--dourado);
+          border-radius: 2px;
+        }
+    
+        .mais-lidas ol {
+          list-style: none;
+          counter-reset: ranked;
+        }
+    
+        .mais-lidas li {
+          counter-increment: ranked;
+          display: flex;
+          gap: 14px;
+          padding: 14px 0;
+          border-bottom: 1px solid var(--borda);
+          align-items: flex-start;
+        }
+    
+        .mais-lidas li:last-child {
+          border-bottom: none;
+          padding-bottom: 0;
+        }
+    
+        .mais-lidas li::before {
+          content: counter(ranked);
+          font-size: 1.4rem;
+          font-weight: 700;
+          color: var(--dourado);
+          min-width: 28px;
+          line-height: 1.2;
+        }
+    
+        .mais-lidas li a {
+          font-size: 0.9rem;
+          font-weight: 500;
+          line-height: 1.4;
+        }
+    
+        .mais-lidas li a:hover {
+          color: var(--azul-claro);
+        }
+    
+        /* ========== VÍDEOS ========== */
+        .videos-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 24px;
+        }
+    
+        .video-card {
+          background: var(--branco);
+          border-radius: var(--radius);
+          overflow: hidden;
+          box-shadow: var(--sombra);
+          transition: transform var(--transicao);
+        }
+    
+        .video-card:hover {
+          transform: translateY(-4px);
+        }
+    
+        .video-thumb {
+          position: relative;
+          aspect-ratio: 16/9;
+          background: var(--azul-escuro);
+          overflow: hidden;
+        }
+    
+        .video-thumb img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          opacity: 0.85;
+        }
+    
+        .video-play {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          width: 56px;
+          height: 56px;
+          background: rgba(201, 162, 39, 0.95);
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+        }
+    
+        .video-play svg {
+          width: 22px;
+          height: 22px;
+          margin-left: 3px;
+          fill: var(--azul-escuro);
+        }
+    
+        .video-card .card-body {
+          padding: 16px;
+        }
+    
+        .video-card h3 {
+          font-size: 0.95rem;
+          font-weight: 600;
+          line-height: 1.35;
+        }
+    
+        .video-card h3 a:hover {
+          color: var(--azul-claro);
+        }
+    
+        /* ========== APOIO / PIX ========== */
+        .apoio {
+          background: linear-gradient(135deg, var(--azul-escuro), var(--azul-principal));
+          border-radius: var(--radius);
+          padding: 40px 32px;
+          color: var(--branco);
+          text-align: center;
+          box-shadow: var(--sombra);
+        }
+    
+        .apoio h2 {
+          font-size: 1.5rem;
+          font-weight: 700;
+          margin-bottom: 12px;
+        }
+    
+        .apoio p {
+          color: rgba(255,255,255,0.85);
+          max-width: 520px;
+          margin: 0 auto 24px;
+          font-size: 0.95rem;
+        }
+    
+        .pix-box {
+          background: rgba(255,255,255,0.08);
+          border: 1.5px dashed rgba(201, 162, 39, 0.5);
+          border-radius: 10px;
+          padding: 20px 24px;
+          display: inline-block;
+          margin-bottom: 20px;
+        }
+    
+        .pix-box strong {
+          display: block;
+          font-size: 0.8rem;
+          color: var(--dourado);
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+          margin-bottom: 8px;
+        }
+    
+        .pix-box span {
+          font-size: 1.05rem;
+          font-weight: 600;
+          word-break: break-all;
+        }
+    
+        .apoio-btns {
+          display: flex;
+          gap: 12px;
+          justify-content: center;
+          flex-wrap: wrap;
+        }
+    
+        /* ========== RODAPÉ ========== */
+        .footer {
+          background: var(--azul-escuro);
+          color: rgba(255,255,255,0.8);
+          padding: 48px 0 24px;
+          margin-top: 48px;
+        }
+    
+        .footer-grid {
+          display: grid;
+          grid-template-columns: 1.4fr 1fr 1fr 1fr;
+          gap: 32px;
+          margin-bottom: 40px;
+        }
+    
+        .footer-brand .logo {
+          margin-bottom: 16px;
+        }
+    
+        .footer-brand p {
+          font-size: 0.875rem;
+          line-height: 1.6;
+          max-width: 280px;
+        }
+    
+        .footer h4 {
+          color: var(--branco);
+          font-size: 0.95rem;
+          font-weight: 600;
+          margin-bottom: 16px;
+        }
+    
+        .footer ul {
+          list-style: none;
+        }
+    
+        .footer ul li {
+          margin-bottom: 10px;
+        }
+    
+        .footer ul a {
+          font-size: 0.875rem;
+          color: rgba(255,255,255,0.7);
+        }
+    
+        .footer ul a:hover {
+          color: var(--dourado);
+        }
+    
+        .social-links {
+          display: flex;
+          gap: 12px;
+          flex-wrap: wrap;
+        }
+    
+        .social-links a {
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          background: rgba(255,255,255,0.08);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: all var(--transicao);
+        }
+    
+        .social-links a:hover {
+          background: var(--dourado);
+          color: var(--azul-escuro);
+        }
+    
+        .social-links svg {
+          width: 18px;
+          height: 18px;
+          fill: currentColor;
+        }
+    
+        .footer-bottom {
+          border-top: 1px solid rgba(255,255,255,0.1);
+          padding-top: 24px;
+          text-align: center;
+          font-size: 0.8rem;
+          color: rgba(255,255,255,0.5);
+        }
+    
+        /* ========== RESPONSIVO ========== */
+        @media (max-width: 1024px) {
+          .hero-grid {
+            grid-template-columns: 1fr;
+          }
+          .hero-side {
+            flex-direction: row;
+          }
+          .hero-side-card {
+            flex: 1;
+          }
+          .news-grid {
+            grid-template-columns: repeat(2, 1fr);
+          }
+          .videos-grid {
+            grid-template-columns: repeat(2, 1fr);
+          }
+          .two-col {
+            grid-template-columns: 1fr;
+          }
+          .footer-grid {
+            grid-template-columns: 1fr 1fr;
+          }
+        }
+    
+        @media (max-width: 768px) {
+          .nav-desktop {
+            display: none;
+          }
+          .header-actions .btn-outline,
+          .header-actions .btn-primary {
+            display: none;
+          }
+          .hamburger {
+            display: flex;
+          }
+          .hero-main {
+            min-height: 300px;
+          }
+          .hero-main h1 {
+            font-size: 1.35rem;
+          }
+          .hero-side {
+            flex-direction: column;
+          }
+          .news-grid,
+          .videos-grid {
+            grid-template-columns: 1fr;
+          }
+          .footer-grid {
+            grid-template-columns: 1fr;
+            gap: 28px;
+          }
+          .section {
+            padding: 28px 0;
+          }
+          .apoio {
+            padding: 32px 20px;
+          }
+        }
+    
+        @media (max-width: 480px) {
+          .logo-text span {
+            display: none;
+          }
+          .hero-main-content {
+            padding: 20px;
+          }
+        }
+      </style>
+    </head>
+    <body>
+    
+      <!-- ========== HEADER ========== -->
+      <header class="header">
+        <div class="container">
+          <div class="header-top">
+            <a href="./" class="logo" aria-label="Bússola IA - Página inicial">
+              <div class="logo-icon" aria-hidden="true">
+                <!-- Bússola SVG -->
+                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="24" cy="24" r="20" stroke="#C9A227" stroke-width="2.5" fill="#0B1C2C"/>
+                  <circle cx="24" cy="24" r="3" fill="#C9A227"/>
+                  <!-- Agulha -->
+                  <polygon points="24,8 27,24 24,22 21,24" fill="#C9A227"/>
+                  <polygon points="24,40 27,24 24,26 21,24" fill="#8B7355"/>
+                  <!-- Marcas cardeais -->
+                  <rect x="23" y="4" width="2" height="4" fill="#C9A227"/>
+                  <rect x="23" y="40" width="2" height="4" fill="#C9A227"/>
+                  <rect x="4" y="23" width="4" height="2" fill="#C9A227"/>
+                  <rect x="40" y="23" width="4" height="2" fill="#C9A227"/>
+                </svg>
+              </div>
+              <div class="logo-text">
+                <strong>Bússola IA</strong>
+                <span>IA · Cibersegurança · Tecnologia</span>
+              </div>
+              <div class="play-btn" aria-hidden="true" title="Vídeos">
+                <svg viewBox="0 0 12 12" fill="#0B1C2C"><polygon points="2,1 11,6 2,11"/></svg>
+              </div>
+            </a>
+    
+            <nav class="nav-desktop" aria-label="Menu principal">
+              <a href="./" class="active">Início</a>
+              <a href="#ia">Inteligência Artificial</a>
+              <a href="#ciber">Cibersegurança</a>
+              <a href="#tech">Tecnologia</a>
+              <a href="#golpes">Golpes e Segurança</a>
+              <a href="#tutoriais">Tutoriais e Vídeos</a>
+            </nav>
+    
+            <div class="header-actions">
+              <a href="#apoio" class="btn btn-primary">Apoie a Bússola</a>
+              <a href="#novidades" class="btn btn-outline">Receber novidades</a>
+              <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+              </button>
+            </div>
+          </div>
+        </div>
+    
+        <nav class="nav-mobile" id="navMobile" aria-label="Menu mobile">
+          <a href="./">Início</a>
+          <a href="#ia">Inteligência Artificial</a>
+          <a href="#ciber">Cibersegurança</a>
+          <a href="#tech">Tecnologia</a>
+          <a href="#golpes">Golpes e Segurança</a>
+          <a href="#tutoriais">Tutoriais e Vídeos</a>
+          <a href="#apoio" class="btn btn-primary">Apoie a Bússola</a>
+          <a href="#novidades" class="btn btn-gold">Receber novidades</a>
+        </nav>
+      </header>
+    
+      <main>
+        <!-- ========== DESTAQUE ========== -->
+        <section class="hero">
+          <div class="container">
+            <div class="hero-grid">
+              <!-- Matéria principal -->
+              <article class="hero-main">
+                <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=900&h=500&fit=crop" alt="Ilustração conceitual de inteligência artificial com circuitos e luzes azuis" width="900" height="500">
+                <div class="hero-main-content">
+                  <span class="badge">Inteligência Artificial</span>
+                  <h1><a href="#">O que é inteligência artificial generativa? Explicação simples para começar</a></h1>
+                  <p>Entenda, em linguagem clara, o que são modelos generativos, como eles funcionam na prática e quais cuidados básicos vale a pena conhecer. (Matéria de exemplo)</p>
+                  <div class="meta">
+                    <span>5 min de leitura</span>
+                    <span>·</span>
+                    <span>Dezembro 2026</span>
+                  </div>
+                </div>
+              </article>
+    
+              <!-- Laterais do destaque -->
+              <div class="hero-side">
+                <article class="hero-side-card">
+                  <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=400&h=160&fit=crop" alt="Cadeado digital representando segurança online" width="400" height="160">
+                  <div class="card-body">
+                    <span class="badge">Cibersegurança</span>
+                    <h3><a href="#">Como proteger suas contas com autenticação em dois fatores</a></h3>
+                    <div class="meta"><span>4 min · Exemplo</span></div>
+                  </div>
+                </article>
+                <article class="hero-side-card">
+                  <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=400&h=160&fit=crop" alt="Tela de computador com código e alertas de segurança" width="400" height="160">
+                  <div class="card-body">
+                    <span class="badge">Golpes e Segurança</span>
+                    <h3><a href="#">Sinais comuns de golpes por mensagem e como reagir</a></h3>
+                    <div class="meta"><span>3 min · Exemplo</span></div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+    
+        <!-- ========== ÚLTIMAS NOTÍCIAS ========== -->
+        <section class="section" id="ia">
+          <div class="container">
+            <div class="section-header">
+              <h2 class="section-title">Últimas notícias</h2>
+              <a href="#" class="section-link">Ver todas →</a>
+            </div>
+    
+            <div class="two-col">
+              <div class="news-grid">
+                <article class="news-card">
+                  <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=400&h=220&fit=crop" alt="Robô e humano colaborando em ambiente digital" width="400" height="220">
+                  <div class="card-body">
+                    <span class="badge">Inteligência Artificial</span>
+                    <h3><a href="#">Diferença entre IA, machine learning e deep learning (sem jargão)</a></h3>
+                    <p>Um guia rápido e didático para entender os termos que mais aparecem nas notícias de tecnologia. (Exemplo)</p>
+                    <div class="meta"><span>6 min de leitura</span></div>
+                  </div>
+                </article>
+    
+                <article class="news-card">
+                  <img src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?w=400&h=220&fit=crop" alt="Pessoa digitando senha em notebook com ícone de escudo" width="400" height="220">
+                  <div class="card-body">
+                    <span class="badge">Cibersegurança</span>
+                    <h3><a href="#">Senhas fortes: o que realmente importa em 2026</a></h3>
+                    <p>Práticas simples que reduzem o risco de invasão de contas pessoais e profissionais. (Exemplo)</p>
+                    <div class="meta"><span>4 min de leitura</span></div>
+                  </div>
+                </article>
+    
+                <article class="news-card">
+                  <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&h=220&fit=crop" alt="Smartphone com notificações e aplicativos de mensagens" width="400" height="220">
+                  <div class="card-body">
+                    <span class="badge">Golpes e Segurança</span>
+                    <h3><a href="#">Golpe do falso suporte técnico: como identificar</a></h3>
+                    <p>Passo a passo do que costuma acontecer e o que fazer se você receber esse tipo de contato. (Exemplo)</p>
+                    <div class="meta"><span>5 min de leitura</span></div>
+                  </div>
+                </article>
+    
+                <article class="news-card">
+                  <img src="https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?w=400&h=220&fit=crop" alt="Código em tela de computador em ambiente de programação" width="400" height="220">
+                  <div class="card-body">
+                    <span class="badge">Tecnologia</span>
+                    <h3><a href="#">O que é nuvem computacional em linguagem simples</a></h3>
+                    <p>Explicação clara de como a nuvem funciona no dia a dia e por que tantas empresas a usam. (Exemplo)</p>
+                    <div class="meta"><span>5 min de leitura</span></div>
+                  </div>
+                </article>
+    
+                <article class="news-card">
+                  <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=400&h=220&fit=crop" alt="Pessoa estudando em frente a tablet com gráficos de dados" width="400" height="220">
+                  <div class="card-body">
+                    <span class="badge">Tutoriais</span>
+                    <h3><a href="#">Como ativar alertas de login em contas Google e Microsoft</a></h3>
+                    <p>Tutorial passo a passo para receber avisos quando alguém acessar sua conta. (Exemplo)</p>
+                    <div class="meta"><span>7 min de leitura</span></div>
+                  </div>
+                </article>
+    
+                <article class="news-card">
+                  <img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=400&h=220&fit=crop" alt="Interface de chat com inteligência artificial em tela" width="400" height="220">
+                  <div class="card-body">
+                    <span class="badge">Inteligência Artificial</span>
+                    <h3><a href="#">Cuidados básicos ao usar chatbots de IA no trabalho</a></h3>
+                    <p>Orientações práticas sobre privacidade e o que não deve ser compartilhado com essas ferramentas. (Exemplo)</p>
+                    <div class="meta"><span>4 min de leitura</span></div>
+                  </div>
+                </article>
+              </div>
+    
+              <!-- Mais lidas -->
+              <aside class="mais-lidas" id="mais-lidas">
+                <h2>Mais lidas</h2>
+                <ol>
+                  <li><a href="#">O que é inteligência artificial generativa? Explicação simples para começar</a></li>
+                  <li><a href="#">Como proteger suas contas com autenticação em dois fatores</a></li>
+                  <li><a href="#">Sinais comuns de golpes por mensagem e como reagir</a></li>
+                  <li><a href="#">Senhas fortes: o que realmente importa em 2026</a></li>
+                  <li><a href="#">Golpe do falso suporte técnico: como identificar</a></li>
+                </ol>
+              </aside>
+            </div>
+          </div>
+        </section>
+    
+        <!-- ========== VÍDEOS ========== -->
+        <section class="section" id="tutoriais" style="background: #EEF2F7;">
+          <div class="container">
+            <div class="section-header">
+              <h2 class="section-title">Vídeos do YouTube</h2>
+              <a href="https://www.youtube.com" class="section-link" target="_blank" rel="noopener">Canal no YouTube →</a>
+            </div>
+    
+            <div class="videos-grid">
+              <article class="video-card">
+                <a href="#" class="video-thumb" aria-label="Assistir vídeo: Introdução à cibersegurança">
+                  <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=480&h=270&fit=crop" alt="Miniatura: conceitos básicos de cibersegurança" width="480" height="270">
+                  <div class="video-play">
+                    <svg viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg>
+                  </div>
+                </a>
+                <div class="card-body">
+                  <h3><a href="#">Introdução à cibersegurança em 8 minutos (exemplo)</a></h3>
+                </div>
+              </article>
+    
+              <article class="video-card">
+                <a href="#" class="video-thumb" aria-label="Assistir vídeo: Como criar senhas fortes">
+                  <img src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?w=480&h=270&fit=crop" alt="Miniatura: dicas de senhas seguras" width="480" height="270">
+                  <div class="video-play">
+                    <svg viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg>
+                  </div>
+                </a>
+                <div class="card-body">
+                  <h3><a href="#">Como criar e guardar senhas fortes (exemplo)</a></h3>
+                </div>
+              </article>
+    
+              <article class="video-card">
+                <a href="#" class="video-thumb" aria-label="Assistir vídeo: O que é IA generativa">
+                  <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=480&h=270&fit=crop" alt="Miniatura: explicação sobre IA generativa" width="480" height="270">
+                  <div class="video-play">
+                    <svg viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg>
+                  </div>
+                </a>
+                <div class="card-body">
+                  <h3><a href="#">O que é IA generativa? Explicação rápida (exemplo)</a></h3>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+    
+        <!-- ========== APOIO ========== -->
+        <section class="section" id="apoio">
+          <div class="container">
+            <div class="apoio">
+              <h2>Apoie a Bússola IA</h2>
+              <p>Se o conteúdo te ajuda a entender melhor IA e cibersegurança, você pode apoiar o projeto. Toda contribuição ajuda a manter o site independente e didático.</p>
+              <div class="pix-box">
+                <strong>Chave Pix</strong>
+                <span>[COLOQUE AQUI A CHAVE PIX]</span>
+              </div>
+              <div class="apoio-btns">
+                <a href="#apoio" class="btn btn-gold">Apoie a Bússola</a>
+                <a href="#novidades" class="btn btn-outline" id="novidades">Receber novidades</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    
+      <!-- ========== RODAPÉ ========== -->
+      <footer class="footer">
+        <div class="container">
+          <div class="footer-grid">
+            <div class="footer-brand">
+              <a href="./" class="logo">
+                <div class="logo-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="24" cy="24" r="20" stroke="#C9A227" stroke-width="2.5" fill="#0B1C2C"/>
+                    <circle cx="24" cy="24" r="3" fill="#C9A227"/>
+                    <polygon points="24,8 27,24 24,22 21,24" fill="#C9A227"/>
+                    <polygon points="24,40 27,24 24,26 21,24" fill="#8B7355"/>
+                  </svg>
+                </div>
+                <div class="logo-text">
+                  <strong>Bússola IA</strong>
+                  <span>IA · Cibersegurança · Tecnologia</span>
+                </div>
+              </a>
+              <p>IA, cibersegurança e tecnologia explicadas de forma simples. Conteúdo didático para quem quer se orientar no mundo digital.</p>
+            </div>
+    
+            <div>
+              <h4>Categorias</h4>
+              <ul>
+                <li><a href="./">Início</a></li>
+                <li><a href="#ia">Inteligência Artificial</a></li>
+                <li><a href="#ciber">Cibersegurança</a></li>
+                <li><a href="#tech">Tecnologia</a></li>
+                <li><a href="#golpes">Golpes e Segurança</a></li>
+                <li><a href="#tutoriais">Tutoriais e Vídeos</a></li>
+              </ul>
+            </div>
+    
+            <div>
+              <h4>Links úteis</h4>
+              <ul>
+                <li><a href="#apoio">Apoie a Bússola</a></li>
+                <li><a href="#novidades">Receber novidades</a></li>
+                <li><a href="#mais-lidas">Mais lidas</a></li>
+              </ul>
+            </div>
+    
+            <div>
+              <h4>Redes sociais</h4>
+              <div class="social-links">
+                <a href="https://www.youtube.com" target="_blank" rel="noopener" aria-label="YouTube">
+                  <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.8 15.5v-7l6.2 3.5-6.2 3.5z"/></svg>
+                </a>
+                <a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+                  <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-3.2 1.7-4.8 4.9-4.9 1.3-.1 1.7-.1 4.9-.1zm0 1.8c-3.2 0-3.5 0-4.8.1-2.3.1-3.4 1.2-3.5 3.5-.1 1.2-.1 1.6-.1 4.8s0 3.5.1 4.8c.1 2.3 1.2 3.4 3.5 3.5 1.2.1 1.6.1 4.8.1s3.5 0 4.8-.1c2.3-.1 3.4-1.2 3.5-3.5.1-1.2.1-1.6.1-4.8s0-3.5-.1-4.8c-.1-2.3-1.2-3.4-3.5-3.5-1.3-.1-1.6-.1-4.8-.1zm0 3.1a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 8.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zm6.2-8.5a1.2 1.2 0 1 1 0-2.3 1.2 1.2 0 0 1 0 2.3z"/></svg>
+                </a>
+                <a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook">
+                  <svg viewBox="0 0 24 24"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-2.9V12h2.9V9.3c0-2.9 1.7-4.5 4.3-4.5 1.3 0 2.6.2 2.6.2v2.9h-1.5c-1.4 0-1.9.9-1.9 1.8V12h3.2l-.5 3.5h-2.7v8.4A12 12 0 0 0 24 12z"/></svg>
+                </a>
+                <a href="https://x.com" target="_blank" rel="noopener" aria-label="X (Twitter)">
+                  <svg viewBox="0 0 24 24"><path d="M18.2 2h3.5l-7.6 8.7L23.5 22h-6.6l-5.2-6.8L5.8 22H2.3l8.2-9.3L.5 2h6.8l4.7 6.2L18.2 2zm-1.2 18h1.9L7.1 4H5L17 20z"/></svg>
+                </a>
+                <a href="https://www.tiktok.com" target="_blank" rel="noopener" aria-label="TikTok">
+                  <svg viewBox="0 0 24 24"><path d="M19.6 6.9A4.8 4.8 0 0 1 16.1 5V3.2h-3.2v13.5a2.4 2.4 0 1 1-1.7-2.3v-3.3a5.6 5.6 0 1 0 4.9 5.6V9.5a8 8 0 0 0 4.7 1.5V7.8a4.8 4.8 0 0 1-1.2-.9z"/></svg>
+                </a>
+                <a href="https://www.reddit.com" target="_blank" rel="noopener" aria-label="Reddit">
+                  <svg viewBox="0 0 24 24"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.74c.69 0 1.25.56 1.25 1.25a1.25 1.25 0 0 1-2.44.56l-2.53-.78a4.3 4.3 0 0 0-3.58 0l-2.53.78a1.25 1.25 0 1 1-1.2-.69c0-.69.56-1.25 1.25-1.25.5 0 .93.29 1.13.72l2.3-.71a5.7 5.7 0 0 1 4.36 0l2.3.71c.2-.43.63-.72 1.13-.72zM7.5 12.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm9 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-9.3 4.3c.6 1.1 1.9 1.9 4.8 1.9s4.2-.8 4.8-1.9c.1-.2 0-.4-.2-.5-.2-.1-.4 0-.5.2-.4.7-1.5 1.3-4.1 1.3s-3.7-.6-4.1-1.3c-.1-.2-.3-.3-.5-.2-.2.1-.3.3-.2.5z"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+    
+          <div class="footer-bottom">
+            <p>© 2026 Bússola IA. Todos os direitos reservados. Conteúdo didático sobre IA, cibersegurança e tecnologia.</p>
+          </div>
+        </div>
+      </footer>
+    
+      <script>
+        // Menu sanduíche
+        const hamburger = document.getElementById('hamburger');
+        const navMobile = document.getElementById('navMobile');
+    
+        hamburger.addEventListener('click', () => {
+          const isOpen = navMobile.classList.toggle('open');
+          hamburger.classList.toggle('active', isOpen);
+          hamburger.setAttribute('aria-expanded', isOpen);
+          hamburger.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
+        });
+    
+        // Fechar menu ao clicar em link
+        navMobile.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => {
+            navMobile.classList.remove('open');
+            hamburger.classList.remove('active');
+            hamburger.setAttribute('aria-expanded', 'false');
+            hamburger.setAttribute('aria-label', 'Abrir menu');
+          });
+        });
+      </script>
+    </body>
+    </html>
+    

@@ -1,0 +1,1516 @@
+    <!DOCTYPE html>
+    <html lang="pt-BR">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Bússola IA — IA, cibersegurança e tecnologia explicadas de forma simples</title>
+      <meta name="description" content="Revista online Bússola IA: notícias, tutoriais e alertas de golpes sobre inteligência artificial, tecnologia da informação e cibersegurança em linguagem simples e didática." />
+      <meta name="keywords" content="Inteligência Artificial, Cibersegurança, Tecnologia, Golpes Digitais, Segurança da Informação, Tutoriais de IA, Bússola IA" />
+      <meta name="author" content="Bússola IA" />
+      <meta name="robots" content="index, follow" />
+    
+      <!-- Open Graph / Redes Sociais -->
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content="Bússola IA" />
+      <meta property="og:title" content="Bússola IA — IA, cibersegurança e tecnologia explicadas de forma simples" />
+      <meta property="og:description" content="Notícias, guias práticos e alertas de segurança digital explicados sem complicação." />
+      <meta property="og:image" content="./assets/capa-destaque.jpg" />
+      <meta property="og:locale" content="pt_BR" />
+    
+      <!-- Twitter / X Cards -->
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content="Bússola IA — IA, cibersegurança e tecnologia explicadas de forma simples" />
+      <meta name="twitter:description" content="Notícias, guias práticos e alertas de segurança digital explicados sem complicação." />
+      <meta name="twitter:image" content="./assets/capa-destaque.jpg" />
+    
+      <!-- Favicon SVG Inline (Bússola Azul e Dourada com Play) -->
+      <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1E3D'/%3E%3Ccircle cx='28' cy='32' r='18' fill='none' stroke='%232563EB' stroke-width='3'/%3E%3Ccircle cx='28' cy='32' r='13' fill='none' stroke='%23C9A227' stroke-width='1.5'/%3E%3Cpolygon points='28,18 32,32 28,46 24,32' fill='%23C9A227'/%3E%3Ccircle cx='28' cy='32' r='2.5' fill='%230B1E3D'/%3E%3Cpolygon points='49,25 49,39 59,32' fill='%23C9A227'/%3E%3C/svg%3E" />
+    
+      <!-- Fonte Inter -->
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    
+      <style>
+        :root {
+          --bg-page: #F8FAFC;
+          --bg-surface: #FFFFFF;
+          --bg-subtle: #F1F5F9;
+          --navy-dark: #0B1E3D;
+          --blue-primary: #1D4ED8;
+          --blue-hover: #1E40AF;
+          --blue-soft: #EFF6FF;
+          --gold-matte: #C9A227;
+          --gold-soft: #FBF7EA;
+          --text-main: #0F172A;
+          --text-secondary: #475569;
+          --text-muted: #64748B;
+          --border-light: #E2E8F0;
+          --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+          --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.07);
+          --radius-md: 12px;
+          --radius-lg: 16px;
+          --container-max: 1180px;
+        }
+    
+        * {
+          box-sizing: border-box;
+          margin: 0;
+          padding: 0;
+        }
+    
+        html {
+          scroll-behavior: smooth;
+          font-size: 16px;
+        }
+    
+        body {
+          font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+          background-color: var(--bg-page);
+          color: var(--text-main);
+          line-height: 1.65;
+          -webkit-font-smoothing: antialiased;
+        }
+    
+        img {
+          max-width: 100%;
+          display: block;
+        }
+    
+        a {
+          color: inherit;
+          text-decoration: none;
+        }
+    
+        button {
+          font-family: inherit;
+          cursor: pointer;
+        }
+    
+        .container {
+          width: 100%;
+          max-width: var(--container-max);
+          margin: 0 auto;
+          padding: 0 20px;
+        }
+    
+        /* ================= CABEÇALHO ================= */
+        .site-header {
+          background-color: var(--bg-surface);
+          border-bottom: 1px solid var(--border-light);
+          position: sticky;
+          top: 0;
+          z-index: 100;
+        }
+    
+        .header-top {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 18px 0 14px;
+          gap: 16px;
+        }
+    
+        .brand-block {
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+        }
+    
+        .brand-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 14px;
+        }
+    
+        .brand-logo-box {
+          width: 54px;
+          height: 46px;
+          background-color: var(--navy-dark);
+          border-radius: 12px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          box-shadow: 0 4px 12px rgba(11, 30, 61, 0.18);
+        }
+    
+        .brand-text-wrap {
+          display: flex;
+          flex-direction: column;
+        }
+    
+        .brand-title {
+          font-size: 1.65rem;
+          font-weight: 800;
+          letter-spacing: -0.03em;
+          color: var(--navy-dark);
+          line-height: 1.1;
+        }
+    
+        .brand-title span {
+          color: var(--blue-primary);
+        }
+    
+        .edition-line {
+          font-size: 0.82rem;
+          color: var(--text-muted);
+          font-weight: 500;
+          letter-spacing: 0.01em;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          padding-left: 2px;
+        }
+    
+        .edition-dot {
+          width: 5px;
+          height: 5px;
+          border-radius: 50%;
+          background-color: var(--gold-matte);
+          display: inline-block;
+        }
+    
+        .menu-toggle {
+          display: none;
+          background: var(--bg-subtle);
+          border: 1px solid var(--border-light);
+          color: var(--navy-dark);
+          width: 46px;
+          height: 46px;
+          border-radius: 10px;
+          align-items: center;
+          justify-content: center;
+        }
+    
+        /* ================= NAVEGAÇÃO ================= */
+        .main-nav {
+          border-top: 1px solid var(--border-light);
+          padding: 10px 0;
+        }
+    
+        .nav-list {
+          list-style: none;
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          flex-wrap: wrap;
+        }
+    
+        .nav-btn {
+          background: transparent;
+          border: none;
+          padding: 10px 14px;
+          border-radius: 8px;
+          font-size: 0.94rem;
+          font-weight: 600;
+          color: var(--text-secondary);
+          transition: all 0.18s ease;
+        }
+    
+        .nav-btn:hover {
+          background-color: var(--blue-soft);
+          color: var(--blue-primary);
+        }
+    
+        .nav-btn.active {
+          background-color: var(--blue-primary);
+          color: #FFFFFF;
+        }
+    
+        /* ================= MATÉRIA PRINCIPAL (CAPA) ================= */
+        .hero-section {
+          padding: 36px 0 28px;
+        }
+    
+        .hero-card {
+          background-color: var(--bg-surface);
+          border: 1px solid var(--border-light);
+          border-radius: var(--radius-lg);
+          overflow: hidden;
+          box-shadow: var(--shadow-md);
+          display: grid;
+          grid-template-columns: 1.15fr 1fr;
+        }
+    
+        .hero-image-wrap {
+          position: relative;
+          min-height: 360px;
+          background-color: var(--navy-dark);
+        }
+    
+        .hero-image-wrap img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+    
+        .hero-content {
+          padding: 36px 38px;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          gap: 16px;
+        }
+    
+        .badge-category {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          width: fit-content;
+          padding: 5px 12px;
+          border-radius: 999px;
+          font-size: 0.78rem;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.04em;
+          background-color: var(--gold-soft);
+          color: #8A6D14;
+          border: 1px solid rgba(201, 162, 39, 0.35);
+        }
+    
+        .hero-title {
+          font-size: 1.95rem;
+          font-weight: 800;
+          line-height: 1.22;
+          letter-spacing: -0.02em;
+          color: var(--navy-dark);
+        }
+    
+        .hero-summary {
+          font-size: 1.05rem;
+          color: var(--text-secondary);
+          line-height: 1.65;
+        }
+    
+        .article-meta {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          font-size: 0.86rem;
+          color: var(--text-muted);
+          font-weight: 500;
+        }
+    
+        .btn-read-hero {
+          margin-top: 6px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          width: fit-content;
+          min-height: 48px;
+          padding: 12px 24px;
+          background-color: var(--navy-dark);
+          color: #FFFFFF;
+          font-size: 0.98rem;
+          font-weight: 600;
+          border: none;
+          border-radius: 10px;
+          transition: background-color 0.2s ease;
+        }
+    
+        .btn-read-hero:hover {
+          background-color: var(--blue-primary);
+        }
+    
+        /* ================= BARRA DE AÇÃO RÁPIDA (2 BOTÕES AZUIS) ================= */
+        .quick-actions {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 16px;
+          margin-top: 20px;
+        }
+    
+        .btn-blue-action {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+          min-height: 54px;
+          padding: 14px 24px;
+          background-color: var(--blue-primary);
+          color: #FFFFFF;
+          font-size: 1rem;
+          font-weight: 700;
+          border: none;
+          border-radius: 12px;
+          box-shadow: var(--shadow-sm);
+          transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+    
+        .btn-blue-action:hover {
+          background-color: var(--blue-hover);
+          transform: translateY(-1px);
+        }
+    
+        /* ================= TÍTULOS DE SEÇÃO ================= */
+        .section-block {
+          padding: 36px 0;
+        }
+    
+        .section-header {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          margin-bottom: 24px;
+          gap: 12px;
+          flex-wrap: wrap;
+        }
+    
+        .section-title {
+          font-size: 1.45rem;
+          font-weight: 800;
+          color: var(--navy-dark);
+          letter-spacing: -0.02em;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        }
+    
+        .section-title::before {
+          content: "";
+          width: 6px;
+          height: 24px;
+          border-radius: 4px;
+          background-color: var(--gold-matte);
+          display: inline-block;
+        }
+    
+        .filter-status {
+          font-size: 0.9rem;
+          color: var(--text-muted);
+          font-weight: 500;
+        }
+    
+        /* ================= GRADE DE NOTÍCIAS + SIDEBAR MAIS LIDAS ================= */
+        .content-layout {
+          display: grid;
+          grid-template-columns: 1fr 330px;
+          gap: 32px;
+          align-items: start;
+        }
+    
+        .news-grid {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 24px;
+        }
+    
+        .news-card {
+          background-color: var(--bg-surface);
+          border: 1px solid var(--border-light);
+          border-radius: var(--radius-md);
+          overflow: hidden;
+          box-shadow: var(--shadow-sm);
+          display: flex;
+          flex-direction: column;
+          transition: transform 0.2s ease, box-shadow 0.2s ease;
+          cursor: pointer;
+        }
+    
+        .news-card:hover {
+          transform: translateY(-3px);
+          box-shadow: var(--shadow-md);
+        }
+    
+        .card-thumb {
+          height: 195px;
+          background-color: var(--bg-subtle);
+          overflow: hidden;
+        }
+    
+        .card-thumb img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+    
+        .card-body {
+          padding: 20px;
+          display: flex;
+          flex-direction: column;
+          flex: 1;
+          gap: 10px;
+        }
+    
+        .card-category {
+          font-size: 0.76rem;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.04em;
+          color: var(--blue-primary);
+        }
+    
+        .card-title {
+          font-size: 1.12rem;
+          font-weight: 700;
+          line-height: 1.35;
+          color: var(--navy-dark);
+        }
+    
+        .card-excerpt {
+          font-size: 0.94rem;
+          color: var(--text-secondary);
+          line-height: 1.55;
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+    
+        .card-footer {
+          margin-top: auto;
+          padding-top: 12px;
+          border-top: 1px solid var(--border-light);
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          font-size: 0.82rem;
+          color: var(--text-muted);
+          font-weight: 500;
+        }
+    
+        /* ================= MAIS LIDAS (1 A 5) ================= */
+        .most-read-box {
+          background-color: var(--bg-surface);
+          border: 1px solid var(--border-light);
+          border-radius: var(--radius-lg);
+          padding: 24px;
+          box-shadow: var(--shadow-sm);
+        }
+    
+        .most-read-title {
+          font-size: 1.2rem;
+          font-weight: 800;
+          color: var(--navy-dark);
+          margin-bottom: 18px;
+          padding-bottom: 12px;
+          border-bottom: 2px solid var(--gold-matte);
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+        }
+    
+        .most-read-list {
+          list-style: none;
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+        }
+    
+        .most-read-item {
+          display: flex;
+          align-items: flex-start;
+          gap: 14px;
+          cursor: pointer;
+          padding-bottom: 14px;
+          border-bottom: 1px solid var(--border-light);
+        }
+    
+        .most-read-item:last-child {
+          border-bottom: none;
+          padding-bottom: 0;
+        }
+    
+        .rank-number {
+          width: 30px;
+          height: 30px;
+          border-radius: 8px;
+          background-color: var(--gold-soft);
+          color: #8A6D14;
+          border: 1px solid rgba(201, 162, 39, 0.4);
+          font-weight: 800;
+          font-size: 0.92rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          margin-top: 2px;
+        }
+    
+        .most-read-text {
+          font-size: 0.94rem;
+          font-weight: 600;
+          color: var(--text-main);
+          line-height: 1.4;
+          transition: color 0.15s ease;
+        }
+    
+        .most-read-item:hover .most-read-text {
+          color: var(--blue-primary);
+        }
+    
+        /* ================= VÍDEOS DO YOUTUBE ================= */
+        .videos-section {
+          background-color: var(--bg-surface);
+          border-top: 1px solid var(--border-light);
+          border-bottom: 1px solid var(--border-light);
+          padding: 44px 0;
+          margin-top: 20px;
+        }
+    
+        .videos-grid {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 28px;
+        }
+    
+        .video-card {
+          background-color: var(--bg-page);
+          border: 1px solid var(--border-light);
+          border-radius: var(--radius-md);
+          overflow: hidden;
+          box-shadow: var(--shadow-sm);
+        }
+    
+        .video-embed-wrapper {
+          position: relative;
+          width: 100%;
+          padding-bottom: 56.25%; /* Proporção 16:9 */
+          background-color: var(--navy-dark);
+        }
+    
+        .video-embed-wrapper iframe {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          border: 0;
+        }
+    
+        .video-info {
+          padding: 18px 20px;
+        }
+    
+        .video-tag {
+          font-size: 0.76rem;
+          font-weight: 700;
+          color: #8A6D14;
+          text-transform: uppercase;
+          letter-spacing: 0.04em;
+          margin-bottom: 6px;
+          display: block;
+        }
+    
+        .video-title {
+          font-size: 1.08rem;
+          font-weight: 700;
+          color: var(--navy-dark);
+          line-height: 1.4;
+        }
+    
+        /* ================= SEÇÃO DE APOIO (PIX) ================= */
+        .support-section {
+          padding: 48px 0;
+        }
+    
+        .support-card {
+          background-color: var(--bg-surface);
+          border: 1px solid var(--border-light);
+          border-top: 4px solid var(--gold-matte);
+          border-radius: var(--radius-lg);
+          padding: 36px;
+          box-shadow: var(--shadow-md);
+          display: grid;
+          grid-template-columns: 1.2fr 1fr;
+          gap: 32px;
+          align-items: center;
+        }
+    
+        .support-title {
+          font-size: 1.55rem;
+          font-weight: 800;
+          color: var(--navy-dark);
+          margin-bottom: 12px;
+        }
+    
+        .support-desc {
+          font-size: 1rem;
+          color: var(--text-secondary);
+          line-height: 1.65;
+        }
+    
+        .pix-box {
+          background-color: var(--bg-subtle);
+          border: 1px dashed var(--gold-matte);
+          border-radius: var(--radius-md);
+          padding: 22px;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+    
+        .pix-label {
+          font-size: 0.82rem;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.04em;
+          color: var(--text-muted);
+        }
+    
+        .pix-key-value {
+          font-size: 1rem;
+          font-weight: 700;
+          color: var(--navy-dark);
+          background-color: var(--bg-surface);
+          padding: 12px 14px;
+          border-radius: 8px;
+          border: 1px solid var(--border-light);
+          word-break: break-all;
+        }
+    
+        .btn-copy-pix {
+          min-height: 46px;
+          background-color: var(--blue-primary);
+          color: #FFFFFF;
+          border: none;
+          border-radius: 8px;
+          font-size: 0.95rem;
+          font-weight: 600;
+          padding: 10px 18px;
+          transition: background-color 0.2s ease;
+        }
+    
+        .btn-copy-pix:hover {
+          background-color: var(--blue-hover);
+        }
+    
+        /* ================= NEWSLETTER SIMPLES ================= */
+        .newsletter-bar {
+          background-color: var(--blue-soft);
+          border: 1px solid #DBEAFE;
+          border-radius: var(--radius-lg);
+          padding: 28px 32px;
+          margin-bottom: 44px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 24px;
+          flex-wrap: wrap;
+        }
+    
+        .newsletter-text h3 {
+          font-size: 1.2rem;
+          font-weight: 800;
+          color: var(--navy-dark);
+          margin-bottom: 4px;
+        }
+    
+        .newsletter-text p {
+          font-size: 0.95rem;
+          color: var(--text-secondary);
+        }
+    
+        .newsletter-form {
+          display: flex;
+          gap: 10px;
+          flex: 1;
+          max-width: 440px;
+          min-width: 260px;
+        }
+    
+        .newsletter-form input {
+          flex: 1;
+          min-height: 48px;
+          padding: 0 14px;
+          border: 1px solid #CBD5E1;
+          border-radius: 10px;
+          font-size: 0.95rem;
+          font-family: inherit;
+        }
+    
+        .newsletter-form button {
+          min-height: 48px;
+          padding: 0 20px;
+          background-color: var(--blue-primary);
+          color: #FFFFFF;
+          border: none;
+          border-radius: 10px;
+          font-weight: 700;
+          font-size: 0.95rem;
+        }
+    
+        /* ================= RODAPÉ ================= */
+        .site-footer {
+          background-color: var(--navy-dark);
+          color: #E2E8F0;
+          padding: 48px 0 32px;
+        }
+    
+        .footer-grid {
+          display: grid;
+          grid-template-columns: 1.3fr 1fr 1fr;
+          gap: 36px;
+          padding-bottom: 32px;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+    
+        .footer-brand-name {
+          font-size: 1.4rem;
+          font-weight: 800;
+          color: #FFFFFF;
+          margin-bottom: 10px;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        }
+    
+        .footer-slogan {
+          font-size: 0.95rem;
+          color: #94A3B8;
+          max-width: 340px;
+          line-height: 1.6;
+        }
+    
+        .footer-heading {
+          font-size: 0.9rem;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+          color: var(--gold-matte);
+          margin-bottom: 14px;
+        }
+    
+        .footer-links {
+          list-style: none;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+    
+        .footer-links a,
+        .footer-links button {
+          background: none;
+          border: none;
+          color: #CBD5E1;
+          font-size: 0.94rem;
+          text-align: left;
+          padding: 0;
+          transition: color 0.15s ease;
+        }
+    
+        .footer-links a:hover,
+        .footer-links button:hover {
+          color: #FFFFFF;
+        }
+    
+        .social-pills {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+        }
+    
+        .social-pill {
+          display: inline-flex;
+          align-items: center;
+          padding: 9px 14px;
+          border-radius: 8px;
+          background-color: rgba(255, 255, 255, 0.08);
+          color: #FFFFFF;
+          font-size: 0.88rem;
+          font-weight: 600;
+          transition: background-color 0.2s ease;
+        }
+    
+        .social-pill:hover {
+          background-color: var(--blue-primary);
+        }
+    
+        .footer-bottom {
+          padding-top: 24px;
+          font-size: 0.85rem;
+          color: #94A3B8;
+          display: flex;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 12px;
+        }
+    
+        /* ================= MODAL DE LEITURA DA MATÉRIA ================= */
+        .modal-backdrop {
+          position: fixed;
+          inset: 0;
+          background-color: rgba(15, 23, 42, 0.65);
+          display: none;
+          align-items: center;
+          justify-content: center;
+          padding: 20px;
+          z-index: 200;
+        }
+    
+        .modal-backdrop.open {
+          display: flex;
+        }
+    
+        .modal-article {
+          background-color: var(--bg-surface);
+          width: 100%;
+          max-width: 760px;
+          max-height: 90vh;
+          overflow-y: auto;
+          border-radius: var(--radius-lg);
+          padding: 32px;
+          box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+          position: relative;
+        }
+    
+        .modal-close {
+          position: sticky;
+          top: 0;
+          float: right;
+          background-color: var(--bg-subtle);
+          border: 1px solid var(--border-light);
+          color: var(--navy-dark);
+          padding: 8px 14px;
+          border-radius: 8px;
+          font-weight: 700;
+          font-size: 0.9rem;
+        }
+    
+        .modal-article h2 {
+          font-size: 1.65rem;
+          font-weight: 800;
+          color: var(--navy-dark);
+          line-height: 1.28;
+          margin: 14px 0;
+          clear: both;
+        }
+    
+        .modal-article img {
+          width: 100%;
+          max-height: 340px;
+          object-fit: cover;
+          border-radius: 12px;
+          margin: 18px 0;
+        }
+    
+        .modal-body-text p {
+          font-size: 1.05rem;
+          color: var(--text-main);
+          line-height: 1.75;
+          margin-bottom: 16px;
+        }
+    
+        /* ================= RESPONSIVIDADE ================= */
+        @media (max-width: 980px) {
+          .hero-card {
+            grid-template-columns: 1fr;
+          }
+    
+          .hero-image-wrap {
+            min-height: 260px;
+          }
+    
+          .content-layout {
+            grid-template-columns: 1fr;
+          }
+    
+          .support-card {
+            grid-template-columns: 1fr;
+          }
+    
+          .footer-grid {
+            grid-template-columns: 1fr 1fr;
+          }
+        }
+    
+        @media (max-width: 768px) {
+          .menu-toggle {
+            display: flex;
+          }
+    
+          .main-nav {
+            display: none;
+          }
+    
+          .main-nav.open {
+            display: block;
+          }
+    
+          .nav-list {
+            flex-direction: column;
+            align-items: stretch;
+            padding: 8px 0;
+          }
+    
+          .nav-btn {
+            text-align: left;
+            padding: 12px 14px;
+            font-size: 1rem;
+          }
+    
+          .hero-content {
+            padding: 24px 20px;
+          }
+    
+          .hero-title {
+            font-size: 1.5rem;
+          }
+    
+          .quick-actions {
+            grid-template-columns: 1fr;
+          }
+    
+          .news-grid,
+          .videos-grid,
+          .footer-grid {
+            grid-template-columns: 1fr;
+          }
+    
+          .brand-title {
+            font-size: 1.4rem;
+          }
+        }
+      </style>
+    </head>
+    <body>
+    
+      <!-- ================= 1 e 2. CABEÇALHO E LINHA DE EDIÇÃO ================= -->
+      <header class="site-header">
+        <div class="container">
+          <div class="header-top">
+            <div class="brand-block">
+              <a href="#topo" class="brand-link" onclick="filtrarCategoria('Todas')" aria-label="Página inicial da Bússola IA">
+                <!-- Logo Exclusiva: Bússola redonda azul e dourada, agulha dourada e botão de play ao lado, fundo azul escuro -->
+                <div class="brand-logo-box" aria-hidden="true">
+                  <svg width="42" height="34" viewBox="0 0 64 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="24" cy="26" r="18" stroke="#3B82F6" stroke-width="3" />
+                    <circle cx="24" cy="26" r="13" stroke="#C9A227" stroke-width="1.5" stroke-dasharray="2 2" />
+                    <polygon points="24,11 28,26 24,41 20,26" fill="#C9A227" />
+                    <polygon points="24,11 28,26 24,26" fill="#E5C158" />
+                    <circle cx="24" cy="26" r="2.8" fill="#0B1E3D" stroke="#C9A227" stroke-width="1.2" />
+                    <polygon points="47,18 47,34 60,26" fill="#C9A227" />
+                  </svg>
+                </div>
+                <div class="brand-text-wrap">
+                  <span class="brand-title">BÚSSOLA <span>IA</span></span>
+                </div>
+              </a>
+              <div class="edition-line">
+                <span id="data-hoje">11 de dezembro de 2026</span>
+                <span class="edition-dot" aria-hidden="true"></span>
+                <span>Edição nº 042</span>
+              </div>
+            </div>
+    
+            <button class="menu-toggle" id="btn-menu-mobile" aria-label="Abrir menu de categorias" aria-expanded="false">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+    
+          <!-- ================= 3. MENU DE CATEGORIAS ================= -->
+          <nav class="main-nav" id="main-nav" aria-label="Categorias da revista">
+            <ul class="nav-list">
+              <li><button class="nav-btn active" data-cat="Todas">Início</button></li>
+              <li><button class="nav-btn" data-cat="Inteligência Artificial">Inteligência Artificial</button></li>
+              <li><button class="nav-btn" data-cat="Cibersegurança">Cibersegurança</button></li>
+              <li><button class="nav-btn" data-cat="Tecnologia">Tecnologia</button></li>
+              <li><button class="nav-btn" data-cat="Golpes e Segurança">Golpes e Segurança</button></li>
+              <li><button class="nav-btn" data-cat="Tutoriais">Tutoriais</button></li>
+              <li><a href="#secao-videos" class="nav-btn" style="display:inline-block;">Vídeos</a></li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+    
+      <main id="topo">
+        <!-- ================= 4 e 5. MATÉRIA PRINCIPAL + 2 BOTÕES AZUIS ================= -->
+        <section class="hero-section">
+          <div class="container">
+            <article class="hero-card" id="hero-article">
+              <div class="hero-image-wrap">
+                <img
+                  src="./assets/capa-destaque.jpg"
+                  alt="Ilustração sobre autenticação em dois fatores e proteção de contas digitais"
+                  onerror="usarImagemFallback(this, 'Segurança Digital na Prática')"
+                />
+              </div>
+              <div class="hero-content">
+                <span class="badge-category">Destaque · Cibersegurança</span>
+                <h1 class="hero-title">Chaves de acesso (Passkeys): como funciona a tecnologia que está substituindo as senhas tradicionais</h1>
+                <p class="hero-summary">
+                  Entenda de forma simples por que grandes serviços de e-mail, bancos e redes sociais estão trocando senhas escritas pela biometria do seu próprio celular — e como isso bloqueia invasões à distância.
+                </p>
+                <div class="article-meta">
+                  <span>11 dez 2026</span>
+                  <span>•</span>
+                  <span>4 min de leitura</span>
+                </div>
+                <button class="btn-read-hero" onclick="abrirMateria('destaque')">
+                  Ler matéria completa
+                </button>
+              </div>
+            </article>
+    
+            <!-- Dois botões lado a lado em azul -->
+            <div class="quick-actions">
+              <a href="#secao-apoio" class="btn-blue-action">
+                Apoie a Bússola
+              </a>
+              <a href="#secao-novidades" class="btn-blue-action">
+                Receber novidades
+              </a>
+            </div>
+          </div>
+        </section>
+    
+        <!-- ================= 6 e 8. ÚLTIMAS NOTÍCIAS + MAIS LIDAS ================= -->
+        <section class="section-block" id="secao-noticias">
+          <div class="container">
+            <div class="section-header">
+              <h2 class="section-title" id="titulo-grade">Últimas notícias</h2>
+              <span class="filter-status" id="status-filtro">Mostrando todas as editorias</span>
+            </div>
+    
+            <div class="content-layout">
+              <!-- Grade de Cards -->
+              <div class="news-grid" id="news-grid"></div>
+    
+              <!-- Lista Numerada 1 a 5: Mais lidas -->
+              <aside class="most-read-box" aria-label="Matérias mais lidas">
+                <h3 class="most-read-title">Mais lidas</h3>
+                <ol class="most-read-list" id="most-read-list"></ol>
+              </aside>
+            </div>
+          </div>
+        </section>
+    
+        <!-- ================= 7. SEÇÃO DE VÍDEOS DO YOUTUBE ================= -->
+        <section class="videos-section" id="secao-videos">
+          <div class="container">
+            <div class="section-header">
+              <h2 class="section-title">Vídeos da Bússola IA</h2>
+              <span class="filter-status">Explicações visuais passo a passo</span>
+            </div>
+    
+            <div class="videos-grid">
+              <div class="video-card">
+                <div class="video-embed-wrapper">
+                  <!-- Substitua o ID do vídeo após /embed/ pelo ID real do seu vídeo no YouTube -->
+                  <iframe
+                    src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ"
+                    title="Como blindar o WhatsApp contra clonagem em 3 passos simples"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                  </iframe>
+                </div>
+                <div class="video-info">
+                  <span class="video-tag">Golpes e Segurança · Vídeo</span>
+                  <h3 class="video-title">[Exemplo de vídeo] Como ativar a confirmação em duas etapas e proteger seu WhatsApp</h3>
+                </div>
+              </div>
+    
+              <div class="video-card">
+                <div class="video-embed-wrapper">
+                  <!-- Substitua o ID do vídeo após /embed/ pelo ID real do seu vídeo no YouTube -->
+                  <iframe
+                    src="https://www.youtube-nocookie.com/embed/M7lc1UVf-VE"
+                    title="O que são modelos de linguagem e como usar IA no dia a dia"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                  </iframe>
+                </div>
+                <div class="video-info">
+                  <span class="video-tag">Inteligência Artificial · Vídeo</span>
+                  <h3 class="video-title">[Exemplo de vídeo] Inteligência artificial no dia a dia: como fazer perguntas melhores e evitar erros</h3>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+    
+        <!-- ================= 9. SEÇÃO DE APOIO (PIX) + NEWSLETTER ================= -->
+        <section class="support-section" id="secao-apoio">
+          <div class="container">
+            <div class="support-card">
+              <div>
+                <h2 class="support-title">Apoie o jornalismo didático da Bússola IA</h2>
+                <p class="support-desc">
+                  A Bússola IA nasceu para traduzir inteligência artificial, tecnologia e segurança digital para o português claro, sem sustos e sem termos complicados. Seu apoio ajuda a manter nossas reportagens, guias gratuitos e alertas contra golpes no ar.
+                </p>
+              </div>
+    
+              <div class="pix-box">
+                <span class="pix-label">Chave Pix para apoio</span>
+                <div class="pix-key-value" id="chave-pix">[COLOQUE AQUI A CHAVE PIX]</div>
+                <button class="btn-copy-pix" id="btn-copiar-pix" onclick="copiarPix()">
+                  Copiar chave Pix
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+    
+        <section class="container" id="secao-novidades">
+          <div class="newsletter-bar">
+            <div class="newsletter-text">
+              <h3>Receba o resumo semanal da Bússola IA</h3>
+              <p>As notícias mais importantes e alertas de golpes explicados em 5 minutos, direto no seu e-mail.</p>
+            </div>
+            <form class="newsletter-form" onsubmit="inscreverNewsletter(event)">
+              <input type="email" id="email-novidades" placeholder="Digite seu melhor e-mail" required aria-label="Seu e-mail" />
+              <button type="submit">Cadastrar</button>
+            </form>
+          </div>
+        </section>
+      </main>
+    
+      <!-- ================= 10. RODAPÉ ================= -->
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-grid">
+            <div>
+              <div class="footer-brand-name">BÚSSOLA IA</div>
+              <p class="footer-slogan">IA, cibersegurança e tecnologia explicadas de forma simples.</p>
+            </div>
+    
+            <div>
+              <h4 class="footer-heading">Categorias</h4>
+              <ul class="footer-links">
+                <li><button onclick="irParaCategoria('Todas')">Início</button></li>
+                <li><button onclick="irParaCategoria('Inteligência Artificial')">Inteligência Artificial</button></li>
+                <li><button onclick="irParaCategoria('Cibersegurança')">Cibersegurança</button></li>
+                <li><button onclick="irParaCategoria('Tecnologia')">Tecnologia</button></li>
+                <li><button onclick="irParaCategoria('Golpes e Segurança')">Golpes e Segurança</button></li>
+                <li><button onclick="irParaCategoria('Tutoriais')">Tutoriais</button></li>
+              </ul>
+            </div>
+    
+            <div>
+              <h4 class="footer-heading">Redes Sociais</h4>
+              <div class="social-pills">
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-pill">YouTube</a>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-pill">Instagram</a>
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-pill">Facebook</a>
+                <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="social-pill">X</a>
+                <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="social-pill">TikTok</a>
+                <a href="https://reddit.com" target="_blank" rel="noopener noreferrer" class="social-pill">Reddit</a>
+              </div>
+            </div>
+          </div>
+    
+          <div class="footer-bottom">
+            <span>© 2026 Bússola IA. Todos os direitos reservados.</span>
+            <span>Edição de contingência e arquivo rápido.</span>
+          </div>
+        </div>
+      </footer>
+    
+      <!-- ================= MODAL PARA LEITURA COMPLETA ================= -->
+      <div class="modal-backdrop" id="modal-leitura" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+        <div class="modal-article">
+          <button class="modal-close" onclick="fecharModal()">Fechar ✕</button>
+          <span class="badge-category" id="modal-categoria">Categoria</span>
+          <h2 id="modal-titulo">Título da matéria</h2>
+          <div class="article-meta" id="modal-meta">Data • Tempo de leitura</div>
+          <img id="modal-imagem" src="" alt="" />
+          <div class="modal-body-text" id="modal-conteudo"></div>
+        </div>
+      </div>
+    
+      <script>
+        /* =====================================================================
+           BANCO DE MATÉRIAS DA REVISTA (EDITE AQUI PARA PUBLICAR NOVAS NOTÍCIAS)
+           ===================================================================== */
+        const MATERIA_DESTAQUE = {
+          id: "destaque",
+          categoria: "Cibersegurança",
+          titulo: "Chaves de acesso (Passkeys): como funciona a tecnologia que está substituindo as senhas tradicionais",
+          resumo: "Entenda de forma simples por que grandes serviços de e-mail, bancos e redes sociais estão trocando senhas escritas pela biometria do seu próprio celular — e como isso bloqueia invasões à distância.",
+          data: "11 dez 2026",
+          tempoLeitura: "4 min de leitura",
+          imagem: "./assets/capa-destaque.jpg",
+          alt: "Celular com cadeado digital representando chaves de acesso biométricas",
+          conteudo: [
+            "Durante décadas, a segurança da internet dependeu de sequências de letras, números e símbolos que precisamos decorar ou anotar. O problema é que senhas podem ser vazadas em falhas de sites ou digitadas por engano em páginas falsas.",
+            "As chaves de acesso — conhecidas em inglês como Passkeys — resolvem esse problema usando um par de códigos matemáticos invisíveis. Uma metade fica guardada no site ou aplicativo, e a outra permanece trancada dentro do chip de segurança do seu próprio celular ou computador.",
+            "Na prática, para entrar na sua conta, você não digita nada: basta confirmar sua digital, reconhecimento facial ou o PIN de desbloqueio do aparelho. Como nenhuma senha viaja pela internet, criminosos não conseguem roubar seu acesso mesmo que criem um site falso idêntico ao original.",
+            "Para ativar hoje mesmo, procure a opção 'Chaves de acesso' ou 'Passkeys' nas configurações de segurança da sua conta Google, Apple, Microsoft ou WhatsApp."
+          ]
+        };
+    
+        const MATERIAS = [
+          {
+            id: "ia-alucinacao",
+            categoria: "Inteligência Artificial",
+            titulo: "Por que assistentes de IA às vezes inventam respostas — e como conferir informações importantes",
+            resumo: "Modelos de linguagem calculam palavras prováveis, não consultam uma enciclopédia fixa. Veja hábitos simples para usar a ferramenta com segurança.",
+            data: "10 dez 2026",
+            tempoLeitura: "3 min de leitura",
+            imagem: "./assets/noticia-ia-1.jpg",
+            alt: "Pessoa analisando texto gerado por inteligência artificial em um notebook",
+            conteudo: [
+              "Quem usa assistentes de inteligência artificial já deve ter notado que, vez ou outra, a ferramenta responde com total convicção algo que não aconteceu. Na área técnica, esse comportamento é chamado de alucinação.",
+              "Isso ocorre porque esses sistemas foram treinados para prever qual palavra combina melhor com a anterior, formando frases coerentes. Eles são ótimos para resumir textos, revisar e-mails e organizar ideias, mas não substituem a checagem de fatos.",
+              "Sempre que pesquisar leis, dosagens de remédios, datas históricas ou dados financeiros, peça para a ferramenta mostrar as fontes originais e confirme o conteúdo em sites oficiais."
+            ]
+          },
+          {
+            id: "golpe-falso-suporte",
+            categoria: "Golpes e Segurança",
+            titulo: "Golpe da falsa central de atendimento: sinais claros de que a ligação não é do seu banco",
+            resumo: "Criminosos usam dados básicos para assustar clientes sobre compras suspeitas e pedem instalação de aplicativos de acesso remoto.",
+            data: "09 dez 2026",
+            tempoLeitura: "4 min de leitura",
+            imagem: "./assets/noticia-golpe-1.jpg",
+            alt: "Alerta de segurança na tela de um smartphone durante ligação suspeita",
+            conteudo: [
+              "O roteiro costuma ser parecido: o telefone toca e uma gravação ou atendente informa que uma compra de alto valor foi aprovada no seu cartão. O objetivo é gerar pressa e medo para que você não pare para pensar.",
+              "Em seguida, o falso atendente pede para você instalar um aplicativo de 'suporte técnico' ou fazer uma transferência para uma suposta 'conta segura'. Nenhum banco legítimo pede isso.",
+              "Se receber uma ligação assim, desligue imediatamente. Aguarde alguns minutos, pegue outro telefone se possível e ligue para o número oficial impresso no verso do seu cartão."
+            ]
+          },
+          {
+            id: "tutorial-autenticador",
+            categoria: "Tutoriais",
+            titulo: "Passo a passo: como trocar o código por SMS por um aplicativo autenticador no celular",
+            resumo: "Mensagens de texto podem ser interceptadas em golpes de troca de chip. Aprenda a configurar uma camada extra de proteção em cinco minutos.",
+            data: "08 dez 2026",
+            tempoLeitura: "5 min de leitura",
+            imagem: "./assets/noticia-tutorial-1.jpg",
+            alt: "Tela de aplicativo autenticador gerando códigos temporários de seis dígitos",
+            conteudo: [
+              "Receber um código de seis dígitos por SMS já ajuda a proteger suas contas, mas ainda depende da operadora de telefonia. Se um golpista conseguir clonar ou transferir sua linha para outro chip, ele pode receber esses códigos.",
+              "Os aplicativos autenticadores — como Google Authenticator, Microsoft Authenticator ou Ente Auth — geram códigos temporários direto no seu aparelho, funcionando mesmo sem sinal de internet ou rede celular.",
+              "Para ativar: baixe o aplicativo na loja oficial do seu celular, entre nas configurações de segurança da sua rede social ou e-mail, escolha 'Aplicativo autenticador' e aponte a câmera para o QR Code exibido na tela."
+            ]
+          },
+          {
+            id: "tecnologia-nuvem-backup",
+            categoria: "Tecnologia",
+            titulo: "Regra do backup 3-2-1: o jeito mais simples de nunca mais perder fotos e documentos importantes",
+            resumo: "Confiar apenas na memória do celular ou em um único pen drive é arriscado. Veja como organizar cópias de segurança sem gastar muito.",
+            data: "07 dez 2026",
+            tempoLeitura: "3 min de leitura",
+            imagem: "./assets/noticia-tec-1.jpg",
+            alt: "Computador, HD externo e ícone de nuvem representando cópias de segurança",
+            conteudo: [
+              "Celulares caem, notebooks queimam e arquivos podem ser apagados por acidente. Por isso, especialistas em tecnologia recomendam uma regra prática chamada 3-2-1.",
+              "Ela significa manter 3 cópias dos seus arquivos importantes, em 2 tipos diferentes de mídia (por exemplo, o computador e um HD externo), sendo pelo menos 1 cópia fora de casa — como um serviço de armazenamento na nuvem.",
+              "Com essa organização simples, mesmo que um aparelho estrague de vez, suas lembranças de família e documentos de trabalho continuam salvos."
+            ]
+          },
+          {
+            id: "ciber-atualizacoes",
+            categoria: "Cibersegurança",
+            titulo: "Por que adiar a atualização do celular e do navegador abre portas para invasores",
+            resumo: "Atualizações de sistema não trazem apenas ícones novos: a maior parte delas corrige falhas descobertas por pesquisadores de segurança.",
+            data: "06 dez 2026",
+            tempoLeitura: "3 min de leitura",
+            imagem: "./assets/noticia-ciber-2.jpg",
+            alt: "Notificação de atualização de sistema operacional em smartphone",
+            conteudo: [
+              "É comum clicar em 'lembrar mais tarde' quando o celular ou o navegador avisa que há uma nova versão disponível. Porém, adiar esse processo por semanas deixa o aparelho exposto a falhas já conhecidas.",
+              "Quando uma empresa corrige uma brecha de segurança, ela publica a atualização. A partir desse momento, criminosos analisam o que foi corrigido para tentar atacar quem ainda usa a versão antiga.",
+              "Deixe as atualizações automáticas ativadas para o sistema operacional e para o navegador de internet. É uma das medidas mais eficazes e gratuitas de proteção."
+            ]
+          },
+          {
+            id: "ia-clonagem-voz",
+            categoria: "Inteligência Artificial",
+            titulo: "[Matéria de exemplo] Áudios falsos criados por IA: como combinar uma 'palavra-chave' com sua família",
+            resumo: "Ferramentas modernas conseguem imitar timbres de voz a partir de poucos segundos de gravação. Veja como se prevenir contra pedidos urgentes de dinheiro.",
+            data: "05 dez 2026",
+            tempoLeitura: "4 min de leitura",
+            imagem: "./assets/noticia-ia-2.jpg",
+            alt: "Ondas sonoras digitais representando síntese de voz",
+            conteudo: [
+              "[Este texto é um exemplo ilustrativo para a edição reserva da revista.] Com o avanço das ferramentas de síntese de áudio, bastam alguns segundos de voz extraídos de vídeos públicos nas redes sociais para criar mensagens falsas convincentes.",
+              "Golpistas usam essa técnica para enviar áudios curtos simulando parentes em apuros ou pedindo transferências urgentes via Pix.",
+              "Uma medida simples e eficaz é combinar uma palavra ou pergunta de segurança com pais, filhos e parceiros. Se alguém pedir dinheiro com urgência, faça uma ligação de vídeo ou pergunte a senha combinada antes de qualquer transferência."
+            ]
+          }
+        ];
+    
+        const MAIS_LIDAS = [
+          { id: "destaque", titulo: "Chaves de acesso (Passkeys): como funciona a tecnologia que está substituindo as senhas tradicionais" },
+          { id: "golpe-falso-suporte", titulo: "Golpe da falsa central de atendimento: sinais claros de que a ligação não é do seu banco" },
+          { id: "tutorial-autenticador", titulo: "Passo a passo: como trocar o código por SMS por um aplicativo autenticador no celular" },
+          { id: "ia-alucinacao", titulo: "Por que assistentes de IA às vezes inventam respostas — e como conferir informações importantes" },
+          { id: "tecnologia-nuvem-backup", titulo: "Regra do backup 3-2-1: o jeito mais simples de nunca mais perder fotos e documentos importantes" }
+        ];
+    
+        /* =====================================================================
+           GERADOR DE PLACEHOLDER VISUAL (CASO A IMAGEM AINDA NÃO ESTEJA NA PASTA ASSETS)
+           ===================================================================== */
+        function usarImagemFallback(imgElement, texto) {
+          imgElement.onerror = null;
+          const svg = `
+            <svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+              <defs>
+                <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0B1E3D"/>
+                  <stop offset="100%" stop-color="#1D4ED8"/>
+                </linearGradient>
+              </defs>
+              <rect width="800" height="450" fill="url(#g)"/>
+              <circle cx="400" cy="185" r="46" fill="none" stroke="#C9A227" stroke-width="3"/>
+              <polygon points="400,148 410,185 400,222 390,185" fill="#C9A227"/>
+              <text x="400" y="275" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle">BÚSSOLA IA</text>
+              <text x="400" y="310" fill="#CBD5E1" font-family="Inter, Arial, sans-serif" font-size="18" text-anchor="middle">${texto}</text>
+            </svg>`;
+          imgElement.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+        }
+    
+        /* =====================================================================
+           RENDERIZAÇÃO DOS CARDS E DA LISTA MAIS LIDAS
+           ===================================================================== */
+        function renderizarNoticias(categoriaSelecionada = "Todas") {
+          const grid = document.getElementById("news-grid");
+          const tituloGrade = document.getElementById("titulo-grade");
+          const statusFiltro = document.getElementById("status-filtro");
+    
+          const filtradas = categoriaSelecionada === "Todas"
+            ? MATERIAS
+            : MATERIAS.filter(m => m.categoria === categoriaSelecionada);
+    
+          tituloGrade.textContent = categoriaSelecionada === "Todas"
+            ? "Últimas notícias"
+            : categoriaSelecionada;
+    
+          statusFiltro.textContent = categoriaSelecionada === "Todas"
+            ? "Mostrando todas as editorias"
+            : `${filtradas.length} matéria(s) encontrada(s)`;
+    
+          grid.innerHTML = filtradas.map(materia => `
+            <article class="news-card" onclick="abrirMateria('${materia.id}')">
+              <div class="card-thumb">
+                <img
+                  src="${materia.imagem}"
+                  alt="${materia.alt}"
+                  loading="lazy"
+                  onerror="usarImagemFallback(this, '${materia.categoria}')"
+                />
+              </div>
+              <div class="card-body">
+                <span class="card-category">${materia.categoria}</span>
+                <h3 class="card-title">${materia.titulo}</h3>
+                <p class="card-excerpt">${materia.resumo}</p>
+                <div class="card-footer">
+                  <span>${materia.data}</span>
+                  <span>${materia.tempoLeitura}</span>
+                </div>
+              </div>
+            </article>
+          `).join("");
+        }
+    
+        function renderizarMaisLidas() {
+          const lista = document.getElementById("most-read-list");
+          lista.innerHTML = MAIS_LIDAS.map((item, index) => `
+            <li class="most-read-item" onclick="abrirMateria('${item.id}')">
+              <span class="rank-number">${index + 1}</span>
+              <span class="most-read-text">${item.titulo}</span>
+            </li>
+          `).join("");
+        }
+    
+        /* =====================================================================
+           NAVEGAÇÃO POR CATEGORIAS E MENU SANDUÍCHE
+           ===================================================================== */
+        function filtrarCategoria(categoria) {
+          document.querySelectorAll(".nav-btn[data-cat]").forEach(btn => {
+            btn.classList.toggle("active", btn.dataset.cat === categoria);
+          });
+          renderizarNoticias(categoria);
+    
+          // Fecha menu mobile após clicar
+          const nav = document.getElementById("main-nav");
+          const toggle = document.getElementById("btn-menu-mobile");
+          nav.classList.remove("open");
+          toggle.setAttribute("aria-expanded", "false");
+        }
+    
+        function irParaCategoria(categoria) {
+          filtrarCategoria(categoria);
+          document.getElementById("secao-noticias").scrollIntoView({ behavior: "smooth" });
+        }
+    
+        document.querySelectorAll(".nav-btn[data-cat]").forEach(btn => {
+          btn.addEventListener("click", () => filtrarCategoria(btn.dataset.cat));
+        });
+    
+        document.getElementById("btn-menu-mobile").addEventListener("click", () => {
+          const nav = document.getElementById("main-nav");
+          const toggle = document.getElementById("btn-menu-mobile");
+          const aberto = nav.classList.toggle("open");
+          toggle.setAttribute("aria-expanded", String(aberto));
+        });
+    
+        /* =====================================================================
+           MODAL DE LEITURA COMPLETA
+           ===================================================================== */
+        function abrirMateria(id) {
+          const materia = id === "destaque"
+            ? MATERIA_DESTAQUE
+            : MATERIAS.find(m => m.id === id);
+    
+          if (!materia) return;
+    
+          document.getElementById("modal-categoria").textContent = materia.categoria;
+          document.getElementById("modal-titulo").textContent = materia.titulo;
+          document.getElementById("modal-meta").textContent = `${materia.data} • ${materia.tempoLeitura}`;
+    
+          const img = document.getElementById("modal-imagem");
+          img.src = materia.imagem;
+          img.alt = materia.alt;
+          img.onerror = () => usarImagemFallback(img, materia.categoria);
+    
+          document.getElementById("modal-conteudo").innerHTML = materia.conteudo
+            .map(paragrafo => `<p>${paragrafo}</p>`)
+            .join("");
+    
+          document.getElementById("modal-leitura").classList.add("open");
+          document.body.style.overflow = "hidden";
+        }
+    
+        function fecharModal() {
+          document.getElementById("modal-leitura").classList.remove("open");
+          document.body.style.overflow = "";
+        }
+    
+        document.getElementById("modal-leitura").addEventListener("click", (e) => {
+          if (e.target.id === "modal-leitura") fecharModal();
+        });
+    
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") fecharModal();
+        });
+    
+        /* =====================================================================
+           AÇÕES DE PIX E NEWSLETTER
+           ===================================================================== */
+        function copiarPix() {
+          const chave = document.getElementById("chave-pix").textContent.trim();
+          const btn = document.getElementById("btn-copiar-pix");
+    
+          navigator.clipboard.writeText(chave).then(() => {
+            const textoOriginal = btn.textContent;
+            btn.textContent = "Chave copiada!";
+            setTimeout(() => { btn.textContent = textoOriginal; }, 2500);
+          }).catch(() => {
+            alert("Copie a chave Pix exibida na caixa acima: " + chave);
+          });
+        }
+    
+        function inscreverNewsletter(event) {
+          event.preventDefault();
+          const input = document.getElementById("email-novidades");
+          alert("Obrigado! O e-mail " + input.value + " foi registrado para receber novidades.");
+          input.value = "";
+        }
+    
+        // Inicializa a página
+        renderizarNoticias("Todas");
+        renderizarMaisLidas();
+      </script>
+    </body>
+    </html>
+    

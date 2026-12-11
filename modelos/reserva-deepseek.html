@@ -1,0 +1,993 @@
+    <!DOCTYPE html>
+    <html lang="pt-BR">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Bússola IA — IA, cibersegurança e tecnologia explicadas de forma simples</title>
+      <meta name="description" content="Revista online de notícias sobre inteligência artificial, tecnologia da informação e cibersegurança. Linguagem simples e didática para quem não é da área.">
+      <meta name="author" content="Bússola IA">
+      <meta name="robots" content="index, follow">
+      <link rel="canonical" href="https://bussolaia.github.io/bussola-ia-revista/">
+      <!-- Open Graph -->
+      <meta property="og:type" content="website">
+      <meta property="og:title" content="Bússola IA — IA, cibersegurança e tecnologia explicadas de forma simples">
+      <meta property="og:description" content="Notícias de inteligência artificial, cibersegurança e tecnologia com linguagem acessível. Sua bússola no mundo digital.">
+      <meta property="og:url" content="https://bussolaia.github.io/bussola-ia-revista/">
+      <meta property="og:image" content="assets/og-bussola.jpg">
+      <meta property="og:locale" content="pt_BR">
+      <!-- Twitter -->
+      <meta name="twitter:card" content="summary_large_image">
+      <meta name="twitter:title" content="Bússola IA — IA, cibersegurança e tecnologia explicadas de forma simples">
+      <meta name="twitter:description" content="Notícias de IA, cibersegurança e tecnologia com linguagem acessível.">
+      <meta name="twitter:image" content="assets/og-bussola.jpg">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+      <style>
+        /* ===== RESET & BASE ===== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+        body {
+          font-family: 'Inter', system-ui, -apple-system, sans-serif;
+          background: #f8f9fb;
+          color: #1a1d26;
+          line-height: 1.6;
+          font-size: 16px;
+        }
+        img { max-width: 100%; height: auto; display: block; }
+        a { color: inherit; text-decoration: none; }
+        ul, ol { list-style: none; }
+        button, input { font: inherit; }
+    
+        :root {
+          --azul: #1a4b8c;
+          --azul-escuro: #0f2b4f;
+          --azul-claro: #e8eef7;
+          --dourado: #c9a227;
+          --dourado-suave: #f5efd9;
+          --texto: #1a1d26;
+          --texto-sec: #4a5060;
+          --texto-leve: #6b7280;
+          --branco: #ffffff;
+          --sombra: 0 4px 20px rgba(15, 43, 79, 0.08);
+          --sombra-hover: 0 8px 30px rgba(15, 43, 79, 0.14);
+          --raio: 16px;
+          --raio-peq: 10px;
+          --transicao: 0.25s ease;
+        }
+    
+        .container {
+          width: 100%;
+          max-width: 1160px;
+          margin: 0 auto;
+          padding: 0 20px;
+        }
+    
+        /* ===== HEADER ===== */
+        .header {
+          background: var(--branco);
+          border-bottom: 1px solid #e5e9f0;
+          position: sticky;
+          top: 0;
+          z-index: 100;
+        }
+        .header-inner {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 14px 0;
+        }
+        .logo-area {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+        }
+        .logo-icon {
+          width: 48px;
+          height: 48px;
+          flex-shrink: 0;
+        }
+        .logo-text {
+          display: flex;
+          flex-direction: column;
+          line-height: 1.15;
+        }
+        .logo-name {
+          font-size: 1.35rem;
+          font-weight: 800;
+          letter-spacing: 0.04em;
+          color: var(--azul-escuro);
+        }
+        .logo-name span { color: var(--dourado); }
+        .logo-tagline {
+          font-size: 0.68rem;
+          color: var(--texto-leve);
+          font-weight: 500;
+          letter-spacing: 0.02em;
+        }
+    
+        .menu-toggle {
+          display: none;
+          background: none;
+          border: 2px solid #d1d8e3;
+          border-radius: 10px;
+          width: 48px;
+          height: 48px;
+          cursor: pointer;
+          align-items: center;
+          justify-content: center;
+          flex-direction: column;
+          gap: 5px;
+          transition: var(--transicao);
+        }
+        .menu-toggle:hover { border-color: var(--azul); }
+        .menu-toggle span {
+          display: block;
+          width: 22px;
+          height: 2.5px;
+          background: var(--azul-escuro);
+          border-radius: 2px;
+          transition: var(--transicao);
+        }
+        .menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .menu-toggle.active span:nth-child(2) { opacity: 0; }
+        .menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+    
+        .nav-menu {
+          display: flex;
+          gap: 4px;
+          flex-wrap: wrap;
+        }
+        .nav-menu a {
+          padding: 8px 14px;
+          border-radius: 8px;
+          font-size: 0.9rem;
+          font-weight: 500;
+          color: var(--texto-sec);
+          transition: var(--transicao);
+          white-space: nowrap;
+        }
+        .nav-menu a:hover,
+        .nav-menu a.ativo {
+          background: var(--azul-claro);
+          color: var(--azul-escuro);
+        }
+    
+        /* ===== DATA / EDIÇÃO ===== */
+        .edicao-linha {
+          text-align: center;
+          padding: 10px 0 0;
+          font-size: 0.82rem;
+          color: var(--texto-leve);
+          font-weight: 500;
+          letter-spacing: 0.02em;
+        }
+        .edicao-linha .separador { margin: 0 8px; color: #c5cdd8; }
+    
+        /* ===== MAIN ===== */
+        .main { padding: 24px 0 60px; }
+    
+        /* ===== DESTAQUE ===== */
+        .destaque {
+          background: var(--branco);
+          border-radius: var(--raio);
+          overflow: hidden;
+          box-shadow: var(--sombra);
+          margin-bottom: 28px;
+          display: grid;
+          grid-template-columns: 1.1fr 1fr;
+          transition: var(--transicao);
+        }
+        .destaque:hover { box-shadow: var(--sombra-hover); }
+        .destaque-img {
+          width: 100%;
+          height: 100%;
+          min-height: 300px;
+          object-fit: cover;
+          background: #dfe5ee;
+        }
+        .destaque-corpo {
+          padding: 32px 36px;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+        }
+        .destaque-categoria {
+          display: inline-block;
+          background: var(--dourado-suave);
+          color: #7a6218;
+          font-size: 0.72rem;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.08em;
+          padding: 5px 12px;
+          border-radius: 20px;
+          margin-bottom: 14px;
+          width: fit-content;
+        }
+        .destaque-titulo {
+          font-size: 1.65rem;
+          font-weight: 800;
+          line-height: 1.3;
+          color: var(--azul-escuro);
+          margin-bottom: 12px;
+        }
+        .destaque-resumo {
+          font-size: 0.95rem;
+          color: var(--texto-sec);
+          margin-bottom: 18px;
+          line-height: 1.65;
+        }
+        .destaque-meta {
+          font-size: 0.8rem;
+          color: var(--texto-leve);
+          margin-bottom: 20px;
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          flex-wrap: wrap;
+        }
+        .btn-primario {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          background: var(--azul);
+          color: var(--branco);
+          font-weight: 600;
+          font-size: 0.95rem;
+          padding: 14px 28px;
+          border-radius: 12px;
+          border: none;
+          cursor: pointer;
+          transition: var(--transicao);
+          width: fit-content;
+          min-height: 48px;
+          text-align: center;
+        }
+        .btn-primario:hover { background: var(--azul-escuro); transform: translateY(-1px); }
+        .btn-primario:active { transform: translateY(0); }
+    
+        /* ===== BOTÕES DE AÇÃO ===== */
+        .acoes-duplas {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 16px;
+          margin-bottom: 40px;
+        }
+        .btn-acao {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+          background: var(--azul);
+          color: var(--branco);
+          font-weight: 600;
+          font-size: 1rem;
+          padding: 16px 20px;
+          border-radius: 14px;
+          border: none;
+          cursor: pointer;
+          transition: var(--transicao);
+          min-height: 56px;
+          text-align: center;
+        }
+        .btn-acao:hover { background: var(--azul-escuro); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(26, 75, 140, 0.25); }
+    
+        /* ===== SEÇÕES ===== */
+        .secao-titulo {
+          font-size: 1.35rem;
+          font-weight: 800;
+          color: var(--azul-escuro);
+          margin-bottom: 20px;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        }
+        .secao-titulo::before {
+          content: '';
+          width: 5px;
+          height: 26px;
+          background: var(--dourado);
+          border-radius: 3px;
+          flex-shrink: 0;
+        }
+    
+        /* ===== GRADE DE NOTÍCIAS ===== */
+        .grade-noticias {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 22px;
+          margin-bottom: 48px;
+        }
+        .card-noticia {
+          background: var(--branco);
+          border-radius: var(--raio);
+          overflow: hidden;
+          box-shadow: var(--sombra);
+          transition: var(--transicao);
+          display: flex;
+          flex-direction: column;
+        }
+        .card-noticia:hover { box-shadow: var(--sombra-hover); transform: translateY(-3px); }
+        .card-noticia-img {
+          width: 100%;
+          height: 170px;
+          object-fit: cover;
+          background: #dfe5ee;
+        }
+        .card-noticia-corpo {
+          padding: 18px 20px 20px;
+          display: flex;
+          flex-direction: column;
+          flex: 1;
+        }
+        .card-categoria {
+          font-size: 0.68rem;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.07em;
+          color: var(--azul);
+          margin-bottom: 8px;
+        }
+        .card-titulo {
+          font-size: 1.02rem;
+          font-weight: 700;
+          line-height: 1.4;
+          color: var(--azul-escuro);
+          margin-bottom: 8px;
+          display: -webkit-box;
+          -webkit-line-clamp: 3;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+        .card-resumo {
+          font-size: 0.85rem;
+          color: var(--texto-sec);
+          line-height: 1.6;
+          margin-bottom: 14px;
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+          flex: 1;
+        }
+        .card-meta {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          font-size: 0.75rem;
+          color: var(--texto-leve);
+          border-top: 1px solid #eef1f6;
+          padding-top: 12px;
+          margin-top: auto;
+        }
+    
+        /* ===== VÍDEOS ===== */
+        .secao-videos { margin-bottom: 48px; }
+        .video-destaque {
+          background: var(--branco);
+          border-radius: var(--raio);
+          overflow: hidden;
+          box-shadow: var(--sombra);
+        }
+        .video-wrapper {
+          position: relative;
+          padding-bottom: 56.25%;
+          height: 0;
+          background: #0f2b4f;
+        }
+        .video-wrapper iframe {
+          position: absolute;
+          top: 0; left: 0;
+          width: 100%; height: 100%;
+          border: none;
+        }
+        .video-info {
+          padding: 20px 24px 24px;
+        }
+        .video-titulo {
+          font-size: 1.1rem;
+          font-weight: 700;
+          color: var(--azul-escuro);
+          margin-bottom: 6px;
+        }
+        .video-desc {
+          font-size: 0.85rem;
+          color: var(--texto-sec);
+        }
+    
+        /* ===== MAIS LIDAS ===== */
+        .secao-mais-lidas { margin-bottom: 48px; }
+        .lista-mais-lidas {
+          background: var(--branco);
+          border-radius: var(--raio);
+          box-shadow: var(--sombra);
+          padding: 8px 0;
+        }
+        .item-mais-lida {
+          display: flex;
+          align-items: flex-start;
+          gap: 18px;
+          padding: 16px 24px;
+          transition: var(--transicao);
+          border-bottom: 1px solid #f0f2f7;
+        }
+        .item-mais-lida:last-child { border-bottom: none; }
+        .item-mais-lida:hover { background: #f8f9fc; }
+        .numero-mais-lida {
+          font-size: 1.6rem;
+          font-weight: 800;
+          color: var(--dourado);
+          line-height: 1;
+          min-width: 32px;
+          text-align: center;
+          flex-shrink: 0;
+        }
+        .texto-mais-lida {
+          font-size: 0.92rem;
+          font-weight: 600;
+          color: var(--azul-escuro);
+          line-height: 1.45;
+        }
+        .meta-mais-lida {
+          font-size: 0.72rem;
+          color: var(--texto-leve);
+          margin-top: 3px;
+        }
+    
+        /* ===== APOIO ===== */
+        .secao-apoio {
+          background: var(--branco);
+          border-radius: var(--raio);
+          box-shadow: var(--sombra);
+          padding: 36px 32px;
+          margin-bottom: 48px;
+          border: 1px solid var(--dourado-suave);
+        }
+        .secao-apoio .secao-titulo::before { background: var(--dourado); }
+        .apoio-texto {
+          font-size: 0.95rem;
+          color: var(--texto-sec);
+          line-height: 1.7;
+          margin-bottom: 14px;
+          max-width: 720px;
+        }
+        .pix-box {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          background: var(--dourado-suave);
+          border: 1px dashed var(--dourado);
+          border-radius: 12px;
+          padding: 16px 20px;
+          margin-top: 20px;
+          flex-wrap: wrap;
+        }
+        .pix-label {
+          font-size: 0.78rem;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          color: #7a6218;
+        }
+        .pix-chave {
+          font-size: 1rem;
+          font-weight: 700;
+          color: var(--azul-escuro);
+          word-break: break-all;
+        }
+    
+        /* ===== FOOTER ===== */
+        .footer {
+          background: var(--azul-escuro);
+          color: #c8d2e0;
+          padding: 48px 0 32px;
+        }
+        .footer-grade {
+          display: grid;
+          grid-template-columns: 1.5fr 1fr 1fr;
+          gap: 40px;
+          margin-bottom: 36px;
+        }
+        .footer-logo-nome {
+          font-size: 1.3rem;
+          font-weight: 800;
+          color: var(--branco);
+          letter-spacing: 0.04em;
+          margin-bottom: 6px;
+        }
+        .footer-logo-nome span { color: var(--dourado); }
+        .footer-slogan {
+          font-size: 0.85rem;
+          color: #9aabC2;
+          line-height: 1.6;
+          max-width: 300px;
+        }
+        .footer-titulo {
+          font-size: 0.82rem;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.08em;
+          color: var(--dourado);
+          margin-bottom: 14px;
+        }
+        .footer-links { display: flex; flex-direction: column; gap: 8px; }
+        .footer-links a {
+          font-size: 0.88rem;
+          color: #b0bfd4;
+          transition: var(--transicao);
+        }
+        .footer-links a:hover { color: var(--branco); }
+        .footer-redes { display: flex; flex-wrap: wrap; gap: 12px; }
+        .footer-redes a {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: rgba(255,255,255,0.08);
+          padding: 10px 16px;
+          border-radius: 10px;
+          font-size: 0.85rem;
+          color: #d0dae8;
+          transition: var(--transicao);
+        }
+        .footer-redes a:hover { background: rgba(201, 162, 39, 0.2); color: var(--branco); }
+        .footer-base {
+          border-top: 1px solid rgba(255,255,255,0.1);
+          padding-top: 24px;
+          text-align: center;
+          font-size: 0.78rem;
+          color: #7d8ea8;
+        }
+    
+        /* ===== RESPONSIVO ===== */
+        @media (max-width: 960px) {
+          .destaque { grid-template-columns: 1fr; }
+          .destaque-img { min-height: 240px; max-height: 320px; }
+          .destaque-corpo { padding: 24px 28px; }
+          .grade-noticias { grid-template-columns: repeat(2, 1fr); }
+          .footer-grade { grid-template-columns: 1fr 1fr; }
+        }
+    
+        @media (max-width: 768px) {
+          .menu-toggle { display: flex; }
+          .nav-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--branco);
+            flex-direction: column;
+            padding: 12px 20px 20px;
+            gap: 4px;
+            box-shadow: 0 12px 30px rgba(15,43,79,0.12);
+            border-top: 1px solid #eef1f6;
+          }
+          .nav-menu.aberto { display: flex; }
+          .nav-menu a { padding: 12px 16px; font-size: 0.95rem; border-radius: 10px; }
+          .logo-name { font-size: 1.15rem; }
+          .logo-icon { width: 42px; height: 42px; }
+          .destaque-titulo { font-size: 1.3rem; }
+          .acoes-duplas { grid-template-columns: 1fr; gap: 12px; }
+          .grade-noticias { grid-template-columns: 1fr; }
+          .card-noticia-img { height: 200px; }
+          .secao-apoio { padding: 28px 22px; }
+          .footer-grade { grid-template-columns: 1fr; gap: 28px; }
+          .footer-redes a { padding: 10px 14px; font-size: 0.8rem; }
+          .main { padding: 18px 0 48px; }
+        }
+    
+        @media (max-width: 480px) {
+          .container { padding: 0 16px; }
+          .logo-tagline { display: none; }
+          .destaque-corpo { padding: 20px 18px; }
+          .destaque-titulo { font-size: 1.15rem; }
+          .btn-primario { width: 100%; }
+          .card-noticia-corpo { padding: 16px 16px 18px; }
+          .item-mais-lida { padding: 14px 18px; gap: 14px; }
+          .numero-mais-lida { font-size: 1.35rem; min-width: 28px; }
+          .texto-mais-lida { font-size: 0.85rem; }
+        }
+    
+        /* Acessibilidade: foco visível */
+        a:focus-visible, button:focus-visible {
+          outline: 3px solid var(--dourado);
+          outline-offset: 2px;
+          border-radius: 4px;
+        }
+      </style>
+    </head>
+    <body>
+    
+      <!-- ===== HEADER ===== -->
+      <header class="header" id="topo">
+        <div class="container header-inner">
+          <a href="#" class="logo-area" aria-label="Bússola IA — Página inicial">
+            <!-- LOGO: bússola redonda azul/dourada, agulha dourada, botão de play amarelo, fundo azul escuro -->
+            <svg class="logo-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Bússola IA: bússola azul e dourada com botão de play">
+              <!-- Fundo circular azul escuro -->
+              <circle cx="32" cy="32" r="30" fill="#0F2B4F"/>
+              <circle cx="32" cy="32" r="28" fill="none" stroke="#1A4B8C" stroke-width="2"/>
+              <!-- Anel dourado -->
+              <circle cx="32" cy="32" r="20" fill="none" stroke="#C9A227" stroke-width="2.2"/>
+              <!-- Marcações da bússola -->
+              <line x1="32" y1="10" x2="32" y2="14" stroke="#C9A227" stroke-width="2" stroke-linecap="round"/>
+              <line x1="32" y1="50" x2="32" y2="54" stroke="#C9A227" stroke-width="2" stroke-linecap="round"/>
+              <line x1="10" y1="32" x2="14" y2="32" stroke="#C9A227" stroke-width="2" stroke-linecap="round"/>
+              <line x1="50" y1="32" x2="54" y2="32" stroke="#C9A227" stroke-width="2" stroke-linecap="round"/>
+              <!-- Agulha dourada apontando para nordeste -->
+              <polygon points="32,32 42,22 34,32" fill="#C9A227"/>
+              <polygon points="32,32 22,42 30,32" fill="#8A7318" opacity="0.7"/>
+              <circle cx="32" cy="32" r="3" fill="#0F2B4F" stroke="#C9A227" stroke-width="1.2"/>
+              <!-- Botão de play amarelo no canto -->
+              <circle cx="48" cy="14" r="9" fill="#F2C94C"/>
+              <polygon points="45,10 45,18 52,14" fill="#0F2B4F"/>
+            </svg>
+            <div class="logo-text">
+              <span class="logo-name">BÚSSOLA <span>IA</span></span>
+              <span class="logo-tagline">IA, cibersegurança e tecnologia explicadas de forma simples</span>
+            </div>
+          </a>
+    
+          <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu de categorias" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+    
+          <nav class="nav-menu" id="navMenu" aria-label="Menu principal">
+            <a href="#" class="ativo">Início</a>
+            <a href="#ia">Inteligência Artificial</a>
+            <a href="#ciberseguranca">Cibersegurança</a>
+            <a href="#tecnologia">Tecnologia</a>
+            <a href="#golpes">Golpes e Segurança</a>
+            <a href="#tutoriais">Tutoriais</a>
+            <a href="#videos">Vídeos</a>
+          </nav>
+        </div>
+        <!-- Linha minimalista com data e edição -->
+        <div class="edicao-linha" id="edicaoLinha">
+          <span id="dataHoje">11 de dezembro de 2026</span>
+          <span class="separador">•</span>
+          <span>Edição nº 042</span>
+        </div>
+      </header>
+    
+      <!-- ===== MAIN ===== -->
+      <main class="main">
+        <div class="container">
+    
+          <!-- ===== MATÉRIA PRINCIPAL ===== -->
+          <article class="destaque" id="ia">
+            <img
+              class="destaque-img"
+              src="assets/destaque-anac-ia.jpg"
+              alt="Representação de aeronave com sistemas de inteligência artificial e painéis digitais de segurança de voo"
+              loading="eager"
+              width="640" height="400"
+            >
+            <div class="destaque-corpo">
+              <span class="destaque-categoria">Inteligência Artificial</span>
+              <h1 class="destaque-titulo">Brasil dá passo inédito: Anac cria regra para certificar aeronaves com IA</h1>
+              <p class="destaque-resumo">
+                Agência regulamentou o uso de redes neurais em sistemas de segurança de voo da Embraer. É a primeira Condição Especial do tipo no mundo, e coloca o país na liderança do debate sobre aviação e inteligência artificial.
+              </p>
+              <div class="destaque-meta">
+                <span>28 de dezembro de 2025</span>
+                <span>•</span>
+                <span>6 min de leitura</span>
+              </div>
+              <a href="#" class="btn-primario" aria-label="Ler matéria completa sobre certificação de aeronaves com IA pela Anac">Ler matéria completa</a>
+            </div>
+          </article>
+    
+          <!-- ===== BOTÕES DE AÇÃO ===== -->
+          <div class="acoes-duplas">
+            <a href="#apoio" class="btn-acao" aria-label="Apoie a Bússola IA">🤝 Apoie a Bússola</a>
+            <a href="#receber-novidades" class="btn-acao" aria-label="Receber novidades da Bússola IA">📬 Receber novidades</a>
+          </div>
+    
+          <!-- ===== ÚLTIMAS NOTÍCIAS ===== -->
+          <section aria-labelledby="titulo-ultimas">
+            <h2 class="secao-titulo" id="titulo-ultimas">Últimas notícias</h2>
+            <div class="grade-noticias" id="ciberseguranca">
+    
+              <!-- Card 1: Cibersegurança -->
+              <article class="card-noticia">
+                <img
+                  class="card-noticia-img"
+                  src="assets/card-golpe-pix.jpg"
+                  alt="Ilustração de mensagens falsas no WhatsApp e transferências via Pix sendo bloqueadas"
+                  loading="lazy"
+                  width="400" height="200"
+                >
+                <div class="card-noticia-corpo">
+                  <span class="card-categoria">Cibersegurança</span>
+                  <h3 class="card-titulo">Golpe do falso patrão: grupo movimentou R$ 6,8 bilhões com acessos indevidos</h3>
+                  <p class="card-resumo">Polícia Civil de SP prendeu oito suspeitos em operação contra esquema que usava engenharia social e transferências não autorizadas.</p>
+                  <div class="card-meta">
+                    <span>9 de dezembro de 2025</span>
+                    <span>4 min de leitura</span>
+                  </div>
+                </div>
+              </article>
+    
+              <!-- Card 2: IA -->
+              <article class="card-noticia">
+                <img
+                  class="card-noticia-img"
+                  src="assets/card-claude.jpg"
+                  alt="Interface de assistente de inteligência artificial com blocos de automação de tarefas"
+                  loading="lazy"
+                  width="400" height="200"
+                >
+                <div class="card-noticia-corpo">
+                  <span class="card-categoria">Inteligência Artificial</span>
+                  <h3 class="card-titulo">Claude ganha “habilidades” compartilháveis para automatizar o trabalho</h3>
+                  <p class="card-resumo">Anthropic transforma instruções repetitivas em padrão aberto e permite distribuir rotinas para equipes inteiras sem complicação.</p>
+                  <div class="card-meta">
+                    <span>18 de dezembro de 2025</span>
+                    <span>5 min de leitura</span>
+                  </div>
+                </div>
+              </article>
+    
+              <!-- Card 3: Tecnologia -->
+              <article class="card-noticia" id="tecnologia">
+                <img
+                  class="card-noticia-img"
+                  src="assets/card-gemini-flash.jpg"
+                  alt="Ícone do Google Gemini ao lado de um raio representando velocidade de resposta"
+                  loading="lazy"
+                  width="400" height="200"
+                >
+                <div class="card-noticia-corpo">
+                  <span class="card-categoria">Tecnologia</span>
+                  <h3 class="card-titulo">Gemini 3 Flash chega para acabar com a escolha entre IA rápida e IA inteligente</h3>
+                  <p class="card-resumo">Google aposta em modelo que une raciocínio avançado e baixa latência, e já virou padrão no chatbot e na busca.</p>
+                  <div class="card-meta">
+                    <span>16 de dezembro de 2025</span>
+                    <span>4 min de leitura</span>
+                  </div>
+                </div>
+              </article>
+    
+              <!-- Card 4: Golpes e Segurança -->
+              <article class="card-noticia" id="golpes">
+                <img
+                  class="card-noticia-img"
+                  src="assets/card-alianca-fraudes.jpg"
+                  alt="Símbolo de escudo digital protegendo transações bancárias e dados pessoais"
+                  loading="lazy"
+                  width="400" height="200"
+                >
+                <div class="card-noticia-corpo">
+                  <span class="card-categoria">Golpes e Segurança</span>
+                  <h3 class="card-titulo">Brasil é 2º país com mais tentativas de golpe digital; aliança quer mudar isso</h3>
+                  <p class="card-resumo">Ministério da Justiça e Febraban lançam 23 ações integradas para prevenção, repressão e acolhimento de vítimas de fraudes bancárias.</p>
+                  <div class="card-meta">
+                    <span>3 de dezembro de 2025</span>
+                    <span>5 min de leitura</span>
+                  </div>
+                </div>
+              </article>
+    
+              <!-- Card 5: IA e Direito -->
+              <article class="card-noticia">
+                <img
+                  class="card-noticia-img"
+                  src="assets/card-direito-autoral-ia.jpg"
+                  alt="Livro e imagem digital representando direitos autorais e inteligência artificial generativa"
+                  loading="lazy"
+                  width="400" height="200"
+                >
+                <div class="card-noticia-corpo">
+                  <span class="card-categoria">Inteligência Artificial</span>
+                  <h3 class="card-titulo">Comissão aprova regra: IA só usa sua imagem ou obra com autorização</h3>
+                  <p class="card-resumo">Projeto exige consentimento prévio para treinar sistemas generativos com textos, músicas e rostos. Texto ainda vai passar por outras comissões.</p>
+                  <div class="card-meta">
+                    <span>19 de dezembro de 2025</span>
+                    <span>4 min de leitura</span>
+                  </div>
+                </div>
+              </article>
+    
+              <!-- Card 6: Tutoriais -->
+              <article class="card-noticia" id="tutoriais">
+                <img
+                  class="card-noticia-img"
+                  src="assets/card-pix-seguro.jpg"
+                  alt="Pessoa usando celular com alerta de segurança e ícone de cadeado na tela"
+                  loading="lazy"
+                  width="400" height="200"
+                >
+                <div class="card-noticia-corpo">
+                  <span class="card-categoria">Tutoriais</span>
+                  <h3 class="card-titulo">Como se proteger do golpe do falso patrão no WhatsApp (guia rápido)</h3>
+                  <p class="card-resumo">Criminosos se passam por chefes e pedem transferências urgentes. Veja sinais de alerta e o que fazer para não cair.</p>
+                  <div class="card-meta">
+                    <span>10 de dezembro de 2025</span>
+                    <span>3 min de leitura</span>
+                  </div>
+                </div>
+              </article>
+    
+            </div>
+          </section>
+    
+          <!-- ===== VÍDEOS ===== -->
+          <section class="secao-videos" id="videos" aria-labelledby="titulo-videos">
+            <h2 class="secao-titulo" id="titulo-videos">Vídeos</h2>
+            <div class="video-destaque">
+              <div class="video-wrapper">
+                <!-- Substitua o src pelo embed do seu vídeo do YouTube -->
+                <iframe
+                  src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+                  title="Vídeo: Entendendo inteligência artificial de forma simples"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen
+                  loading="lazy"
+                ></iframe>
+              </div>
+              <div class="video-info">
+                <h3 class="video-titulo">IA explicada em 5 minutos: o que você precisa saber para não ficar para trás</h3>
+                <p class="video-desc">Um passeio rápido e sem jargão pelo mundo da inteligência artificial, dos conceitos básicos às aplicações do dia a dia.</p>
+              </div>
+            </div>
+          </section>
+    
+          <!-- ===== MAIS LIDAS ===== -->
+          <section class="secao-mais-lidas" aria-labelledby="titulo-mais-lidas">
+            <h2 class="secao-titulo" id="titulo-mais-lidas">Mais lidas</h2>
+            <ol class="lista-mais-lidas">
+              <li class="item-mais-lida">
+                <span class="numero-mais-lida">1</span>
+                <div>
+                  <div class="texto-mais-lida">Anac cria regra inédita para aeronaves com IA: o que muda para quem voa</div>
+                  <div class="meta-mais-lida">Inteligência Artificial • 6 min</div>
+                </div>
+              </li>
+              <li class="item-mais-lida">
+                <span class="numero-mais-lida">2</span>
+                <div>
+                  <div class="texto-mais-lida">Golpe do falso patrão: como criminosos usam WhatsApp para desviar milhões</div>
+                  <div class="meta-mais-lida">Cibersegurança • 4 min</div>
+                </div>
+              </li>
+              <li class="item-mais-lida">
+                <span class="numero-mais-lida">3</span>
+                <div>
+                  <div class="texto-mais-lida">ChatGPT, Gemini ou Claude: qual escolher para trabalhar?</div>
+                  <div class="meta-mais-lida">Inteligência Artificial • 7 min</div>
+                </div>
+              </li>
+              <li class="item-mais-lida">
+                <span class="numero-mais-lida">4</span>
+                <div>
+                  <div class="texto-mais-lida">Brasil é 2º em tentativas de golpe digital: veja como se proteger</div>
+                  <div class="meta-mais-lida">Golpes e Segurança • 5 min</div>
+                </div>
+              </li>
+              <li class="item-mais-lida">
+                <span class="numero-mais-lida">5</span>
+                <div>
+                  <div class="texto-mais-lida">Metade dos brasileiros que usam IA já aplicam no trabalho, diz estudo</div>
+                  <div class="meta-mais-lida">Tecnologia • 4 min</div>
+                </div>
+              </li>
+            </ol>
+          </section>
+    
+          <!-- ===== APOIO ===== -->
+          <section class="secao-apoio" id="apoio" aria-labelledby="titulo-apoio">
+            <h2 class="secao-titulo" id="titulo-apoio">Apoie a Bússola IA</h2>
+            <p class="apoio-texto">
+              A Bússola IA é um projeto independente. Nosso compromisso é traduzir notícias de inteligência artificial, cibersegurança e tecnologia para uma linguagem que qualquer pessoa entenda — sem alarmismo, sem jargão e sem propaganda enganosa.
+            </p>
+            <p class="apoio-texto">
+              Se esse trabalho te ajuda a navegar pelo mundo digital com mais segurança, você pode apoiar de forma simples e direta via Pix. Qualquer valor é bem-vindo e ajuda a manter a revista no ar.
+            </p>
+            <div class="pix-box" id="receber-novidades">
+              <span class="pix-label">Chave Pix:</span>
+              <span class="pix-chave">[COLOQUE AQUI A CHAVE PIX]</span>
+            </div>
+          </section>
+    
+        </div>
+      </main>
+    
+      <!-- ===== FOOTER ===== -->
+      <footer class="footer">
+        <div class="container">
+          <div class="footer-grade">
+            <div>
+              <div class="footer-logo-nome">BÚSSOLA <span>IA</span></div>
+              <p class="footer-slogan">IA, cibersegurança e tecnologia explicadas de forma simples. Sua bússola no mundo digital.</p>
+            </div>
+            <div>
+              <div class="footer-titulo">Categorias</div>
+              <ul class="footer-links">
+                <li><a href="#ia">Inteligência Artificial</a></li>
+                <li><a href="#ciberseguranca">Cibersegurança</a></li>
+                <li><a href="#tecnologia">Tecnologia</a></li>
+                <li><a href="#golpes">Golpes e Segurança</a></li>
+                <li><a href="#tutoriais">Tutoriais</a></li>
+                <li><a href="#videos">Vídeos</a></li>
+              </ul>
+            </div>
+            <div>
+              <div class="footer-titulo">Redes sociais</div>
+              <div class="footer-redes">
+                <a href="#" aria-label="YouTube da Bússola IA" target="_blank" rel="noopener">▶ YouTube</a>
+                <a href="#" aria-label="Instagram da Bússola IA" target="_blank" rel="noopener">📷 Instagram</a>
+                <a href="#" aria-label="Facebook da Bússola IA" target="_blank" rel="noopener">📘 Facebook</a>
+                <a href="#" aria-label="X (Twitter) da Bússola IA" target="_blank" rel="noopener">𝕏 X</a>
+                <a href="#" aria-label="TikTok da Bússola IA" target="_blank" rel="noopener">🎵 TikTok</a>
+                <a href="#" aria-label="Reddit da Bússola IA" target="_blank" rel="noopener">👽 Reddit</a>
+              </div>
+            </div>
+          </div>
+          <div class="footer-base">
+            © 2026 Bússola IA. Todos os direitos reservados. Revista online independente.
+          </div>
+        </div>
+      </footer>
+    
+      <script>
+        (function () {
+          // ===== DATA AUTOMÁTICA =====
+          const meses = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+          const hoje = new Date();
+          const dataFormatada = hoje.getDate() + ' de ' + meses[hoje.getMonth()] + ' de ' + hoje.getFullYear();
+          const elData = document.getElementById('dataHoje');
+          if (elData) elData.textContent = dataFormatada;
+    
+          // ===== MENU SANDUÍCHE =====
+          const toggle = document.getElementById('menuToggle');
+          const menu = document.getElementById('navMenu');
+    
+          if (toggle && menu) {
+            toggle.addEventListener('click', function () {
+              const aberto = menu.classList.toggle('aberto');
+              toggle.classList.toggle('active', aberto);
+              toggle.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+            });
+    
+            // Fecha ao clicar em um link (útil no celular)
+            menu.querySelectorAll('a').forEach(function (link) {
+              link.addEventListener('click', function () {
+                menu.classList.remove('aberto');
+                toggle.classList.remove('active');
+                toggle.setAttribute('aria-expanded', 'false');
+              });
+            });
+    
+            // Fecha ao clicar fora
+            document.addEventListener('click', function (e) {
+              if (!toggle.contains(e.target) && !menu.contains(e.target)) {
+                menu.classList.remove('aberto');
+                toggle.classList.remove('active');
+                toggle.setAttribute('aria-expanded', 'false');
+              }
+            });
+          }
+    
+          // ===== BOTÃO "RECEBER NOVIDADES" — rola até o Pix e destaca =====
+          const btnNovidades = document.querySelector('a[href="#receber-novidades"]');
+          const pixBox = document.getElementById('receber-novidades');
+          if (btnNovidades && pixBox) {
+            btnNovidades.addEventListener('click', function (e) {
+              // deixa o comportamento nativo de âncora cuidar do scroll
+              // apenas dá um feedback visual
+              pixBox.style.transition = 'box-shadow 0.3s';
+              pixBox.style.boxShadow = '0 0 0 3px #C9A227';
+              setTimeout(function () {
+                pixBox.style.boxShadow = 'none';
+              }, 1800);
+            });
+          }
+        })();
+      </script>
+    
+    </body>
+    </html>
+    

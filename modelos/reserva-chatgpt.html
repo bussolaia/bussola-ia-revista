@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b4e">
+  <title>Bússola IA — IA, cibersegurança e tecnologia explicadas de forma simples</title>
+  <meta name="description" content="Bússola IA: notícias, explicações e tutoriais sobre inteligência artificial, tecnologia da informação, golpes digitais e cibersegurança em linguagem simples.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="./">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Bússola IA">
+  <meta property="og:title" content="Bússola IA — Tecnologia explicada de forma simples">
+  <meta property="og:description" content="Notícias e guias sobre inteligência artificial, cibersegurança e tecnologia.">
+  <meta property="og:image" content="assets/capa-bussola-ia.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bússola IA">
+  <meta name="twitter:description" content="IA, cibersegurança e tecnologia explicadas de forma simples.">
+  <meta name="twitter:image" content="assets/capa-bussola-ia.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#102b4e;--blue:#1769aa;--blue2:#2386cf;--gold:#c9a227;--ink:#172536;--muted:#64748b;--line:#e5ebf1;--paper:#f5f8fb;--white:#fff;--shadow:0 10px 30px rgba(16,43,78,.08);--radius:18px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+    .topline{background:#fff;border-bottom:1px solid var(--line)}.topline-inner{min-height:42px;display:flex;align-items:center;justify-content:space-between;gap:16px;color:var(--muted);font-size:.78rem}.edition{font-weight:700;color:#51657b}
+    header{background:var(--navy);color:#fff}.brandbar{min-height:112px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:15px}.brandmark{width:68px;height:68px;flex:none}.brandname{font-size:clamp(1.65rem,4vw,2.35rem);font-weight:900;letter-spacing:.045em;line-height:1}.tagline{font-size:.83rem;color:#c9d7e7;margin-top:7px}.header-note{color:#d3deea;font-size:.82rem;text-align:right;max-width:220px}
+    .nav{border-top:1px solid rgba(255,255,255,.13)}.nav-inner{display:flex;align-items:center;gap:5px;min-height:51px}.nav a{padding:13px 14px;color:#e7eef7;font-size:.86rem;font-weight:600;border-radius:9px}.nav a:hover,.nav a:focus-visible{background:rgba(255,255,255,.12);outline:none}.menu-toggle{display:none;background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:10px;padding:9px 12px;font-size:1.2rem}
+    main{padding:34px 0 70px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:34px 0 17px}.section-head h2{font-size:1.45rem;line-height:1.2;margin:0;color:var(--navy);letter-spacing:-.035em}.section-head p{margin:5px 0 0;color:var(--muted);font-size:.88rem}.eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+    .hero{display:grid;grid-template-columns:1.08fr .92fr;background:#fff;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}.hero-art{min-height:380px;position:relative;display:flex;align-items:end;padding:26px;background:linear-gradient(135deg,#0e2d51,#1769aa 60%,#7db3d8);isolation:isolate}.hero-art:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 75% 25%,rgba(201,162,39,.45),transparent 28%),linear-gradient(0deg,rgba(5,20,38,.5),transparent 65%);z-index:-1}.hero-art:after{content:"";position:absolute;width:270px;height:270px;border:1px solid rgba(255,255,255,.28);border-radius:50%;right:12%;top:12%;box-shadow:0 0 0 22px rgba(255,255,255,.04),0 0 0 55px rgba(255,255,255,.035)}.hero-visual{position:absolute;right:17%;top:22%;font-size:clamp(5rem,12vw,9rem);color:rgba(255,255,255,.9);font-weight:900;letter-spacing:-.1em}.hero-art-label{color:#fff;background:rgba(8,27,48,.62);border:1px solid rgba(255,255,255,.22);padding:7px 11px;border-radius:30px;font-size:.72rem;font-weight:700;backdrop-filter:blur(8px)}
+    .hero-copy{padding:clamp(25px,4vw,48px);display:flex;flex-direction:column;justify-content:center}.kicker{font-size:.73rem;text-transform:uppercase;letter-spacing:.1em;font-weight:800;color:var(--blue)}.hero h1{font-size:clamp(1.8rem,3.2vw,2.7rem);line-height:1.12;letter-spacing:-.055em;color:var(--navy);margin:13px 0}.hero-copy p{color:#536579;margin:0 0 20px;font-size:1rem}.meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#758397;font-size:.78rem}.meta .dot{width:4px;height:4px;background:var(--gold);border-radius:50%}.primary-btn,.outline-btn{display:inline-flex;align-items:center;justify-content:center;min-height:47px;padding:0 20px;border-radius:11px;font-weight:750;font-size:.88rem;transition:.2s}.primary-btn{background:var(--blue);color:#fff;box-shadow:0 5px 14px rgba(23,105,170,.2)}.primary-btn:hover{background:#10588f;transform:translateY(-1px)}.outline-btn{border:1px solid var(--line);color:var(--navy);background:#fff}.cta-row{display:flex;gap:12px;margin:20px 0 4px}.cta-row a{flex:1}
+    .news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:19px}.news-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 5px 18px rgba(16,43,78,.045);display:flex;flex-direction:column;transition:.2s}.news-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.card-art{height:178px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:3.5rem;font-weight:900;position:relative;overflow:hidden}.card-art:before,.video-art:before{content:"";position:absolute;width:180px;height:180px;border:1px solid rgba(255,255,255,.27);border-radius:50%;right:-28px;top:-52px;box-shadow:0 0 0 22px rgba(255,255,255,.05),0 0 0 50px rgba(255,255,255,.04)}.art-cyber{background:linear-gradient(135deg,#102b4e,#2375b8)}.art-ai{background:linear-gradient(135deg,#25446b,#6b8dbb)}.art-tech{background:linear-gradient(135deg,#183f55,#368b91)}.art-gold{background:linear-gradient(135deg,#364967,#9a8344)}.art-purple{background:linear-gradient(135deg,#342d62,#6c66a5)}.card-art span{position:relative;z-index:1;text-shadow:0 5px 20px rgba(0,0,0,.2)}.card-body{padding:19px;display:flex;flex-direction:column;flex:1}.category{font-size:.69rem;color:var(--blue);font-weight:850;letter-spacing:.1em;text-transform:uppercase}.card-body h3{font-size:1.08rem;line-height:1.35;letter-spacing:-.025em;color:var(--navy);margin:9px 0}.card-body p{font-size:.86rem;color:#627287;margin:0 0 18px;line-height:1.6}.card-meta{margin-top:auto;display:flex;gap:10px;color:#8491a2;font-size:.72rem}
+    .lower-grid{display:grid;grid-template-columns:1.35fr .8fr;gap:22px;align-items:start}.video-box,.popular-box,.support-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 5px 18px rgba(16,43,78,.045);padding:22px}.video-frame{aspect-ratio:16/9;background:linear-gradient(135deg,#102b4e,#1b5e91);border-radius:13px;display:flex;align-items:center;justify-content:center;color:white;position:relative;overflow:hidden}.video-frame:before{content:"";position:absolute;width:230px;height:230px;border:1px solid rgba(255,255,255,.22);border-radius:50%;box-shadow:0 0 0 30px rgba(255,255,255,.04)}.play{position:relative;z-index:1;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--navy);font-size:1.55rem;padding-left:4px;box-shadow:0 8px 30px rgba(0,0,0,.2)}.video-title{font-weight:800;color:var(--navy);margin:15px 0 4px}.video-note{font-size:.78rem;color:var(--muted);margin:0}.popular-list{list-style:none;padding:0;margin:0;counter-reset:rank}.popular-list li{counter-increment:rank;display:grid;grid-template-columns:34px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);align-items:start}.popular-list li:last-child{border:0}.popular-list li:before{content:counter(rank,decimal-leading-zero);font-size:1.1rem;font-weight:900;color:var(--gold)}.popular-list a{font-size:.86rem;font-weight:700;line-height:1.4;color:var(--navy)}.popular-list small{display:block;color:#8a97a8;font-size:.7rem;margin-top:4px}
+    .support-box{display:grid;grid-template-columns:1fr auto;gap:25px;align-items:center;background:linear-gradient(120deg,#fff,#f1f6fb)}.support-box h2{margin:0 0 8px;color:var(--navy);font-size:1.35rem}.support-box p{margin:0;color:#617187;font-size:.88rem;max-width:690px}.pix-area{min-width:230px;background:#fff;border:1px dashed #c6d3df;border-radius:13px;padding:13px}.pix-label{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:800}.pix-key{font-size:.86rem;font-weight:750;color:var(--navy);margin:6px 0 10px;overflow-wrap:anywhere}.copy-btn{border:0;background:var(--blue);color:#fff;border-radius:8px;padding:9px 12px;font-size:.77rem;font-weight:750;cursor:pointer}
+    footer{background:#0d223d;color:#d7e2ee;padding:42px 0 22px}.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:35px}.footer-brand{font-size:1.35rem;font-weight:900;letter-spacing:.05em;color:#fff}.footer-tag{font-size:.82rem;color:#aebfd1;max-width:290px}.footer-title{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:#fff;font-weight:800;margin:5px 0 13px}.footer-links{display:flex;flex-wrap:wrap;gap:9px 14px}.footer-links a{font-size:.8rem;color:#c0cfdd}.footer-links a:hover{color:#fff}.copyright{border-top:1px solid rgba(255,255,255,.13);margin-top:30px;padding-top:17px;color:#8fa3b8;font-size:.72rem;display:flex;justify-content:space-between;gap:12px}
+    .notice{font-size:.74rem;color:#8492a3;margin-top:12px}.mobile-only{display:none}
+    @media(max-width:900px){.nav-inner{gap:0}.nav a{padding:13px 9px;font-size:.78rem}.news-grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr 1fr}.lower-grid{grid-template-columns:1fr}.support-box{grid-template-columns:1fr}.pix-area{max-width:340px}}
+    @media(max-width:650px){.wrap{width:min(100% - 28px,560px)}.topline-inner{min-height:37px;font-size:.7rem}.brandbar{min-height:90px}.brandmark{width:56px;height:56px}.tagline{font-size:.72rem;max-width:230px}.header-note{display:none}.menu-toggle{display:block}.nav-inner{display:none;flex-direction:column;align-items:stretch;padding:8px 0 13px}.nav.open .nav-inner{display:flex}.nav a{padding:11px 12px;font-size:.9rem}.nav{position:relative}.hero{grid-template-columns:1fr}.hero-art{min-height:235px}.hero-visual{font-size:6rem}.hero-copy{padding:25px 22px}.hero h1{font-size:1.85rem}.cta-row{gap:9px}.cta-row a{padding:0 10px;font-size:.77rem;min-height:46px}.news-grid{grid-template-columns:1fr;gap:14px}.card-art{height:190px}.section-head{margin-top:30px}.section-head h2{font-size:1.3rem}.footer-grid{grid-template-columns:1fr;gap:22px}.copyright{flex-direction:column}.support-box{padding:20px}.video-box,.popular-box{padding:17px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"Bússola IA","description":"IA, cibersegurança e tecnologia explicadas de forma simples.","url":"./","logo":"assets/logo-bussola-ia.png"}
+  </script>
+</head>
+<body>
+  <div class="topline"><div class="wrap topline-inner"><span>Informação para navegar melhor no mundo digital</span><span class="edition"><time id="today-date">11 de dezembro de 2026</time> · Edição nº <span id="edition-number">001</span></span></div></div>
+  <header>
+    <div class="wrap brandbar">
+      <a class="brand" href="./" aria-label="Bússola IA — página inicial">
+        <svg class="brandmark" viewBox="0 0 100 100" role="img" aria-label="Logo: bússola redonda azul e dourada com botão de play">
+          <circle cx="43" cy="50" r="38" fill="#173f68" stroke="#c9a227" stroke-width="4"/>
+          <circle cx="43" cy="50" r="29" fill="none" stroke="#d9e6f2" stroke-opacity=".7" stroke-width="1.5"/>
+          <path d="M43 19 L49 48 L43 43 L37 48 Z" fill="#c9a227"/>
+          <path d="M43 81 L37 52 L43 57 L49 52 Z" fill="#f2f6fb"/>
+          <circle cx="43" cy="50" r="4" fill="#c9a227"/>
+          <path d="M43 8v7 M43 85v7 M1 50h7 M78 50h7" stroke="#dbe7f2" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="82" cy="76" r="15" fill="#c9a227" stroke="#102b4e" stroke-width="4"/>
+          <path d="M78 68 L90 76 L78 84 Z" fill="#102b4e"/>
+        </svg>
+        <span><span class="brandname">BÚSSOLA IA</span><span class="tagline">IA, cibersegurança e tecnologia explicadas de forma simples.</span></span>
+      </a>
+      <div class="header-note">Notícias e conhecimento para entender o que muda no mundo digital.</div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav">☰</button>
+    </div>
+    <nav class="nav" id="main-nav" aria-label="Menu principal"><div class="wrap nav-inner">
+      <a href="#inicio">Início</a><a href="#inteligencia-artificial">Inteligência Artificial</a><a href="#ciberseguranca">Cibersegurança</a><a href="#tecnologia">Tecnologia</a><a href="#golpes">Golpes e Segurança</a><a href="#tutoriais">Tutoriais</a><a href="#videos">Vídeos</a>
+    </div></nav>
+  </header>
+
+  <main class="wrap" id="inicio">
+    <div class="eyebrow">Destaque da edição</div>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-art" role="img" aria-label="Ilustração abstrata de segurança digital e inteligência artificial, em tons de azul e dourado">
+        <div class="hero-visual" aria-hidden="true">AI</div><span class="hero-art-label">INTELIGÊNCIA ARTIFICIAL · SEGURANÇA</span>
+      </div>
+      <div class="hero-copy">
+        <span class="kicker">Cibersegurança · 5 de dezembro de 2026</span>
+        <h1 id="hero-title">IA encontra fragilidades na criptografia: o que isso significa para a segurança digital?</h1>
+        <p>OpenAI e Anthropic informaram que modelos ainda não lançados identificaram pontos fracos em sistemas matemáticos usados para proteger dados. Entenda o que foi divulgado — e por que não significa que suas senhas foram quebradas.</p>
+        <div class="meta"><span>Redação Bússola IA</span><span class="dot"></span><span>6 min de leitura</span></div>
+        <a class="primary-btn" style="align-self:flex-start;margin-top:23px" href="https://apnews.com/article/bd8ee8d5cfe695f147b2acd85f62b592" target="_blank" rel="noopener">Ler matéria e fonte ↗</a>
+      </div>
+    </section>
+
+    <div class="cta-row" aria-label="Apoie e acompanhe a revista">
+      <a class="primary-btn" href="#apoie">Apoie a Bússola</a>
+      <a class="primary-btn" href="#novidades">Receber novidades</a>
+    </div>
+
+    <section id="ultimas">
+      <div class="section-head"><div><div class="eyebrow">Fique por dentro</div><h2>Últimas notícias</h2><p>Informação útil, sem complicação.</p></div></div>
+      <div class="news-grid">
+        <article class="news-card" id="ciberseguranca">
+          <div class="card-art art-cyber" role="img" aria-label="Ilustração de escudo digital representando cibersegurança"><span>盾</span></div>
+          <div class="card-body"><span class="category">Cibersegurança</span><h3>Austrália enfrenta onda de ataques digitais contra grandes empresas</h3><p>Incidentes recentes atingiram empresas de varejo e serviços. Autoridades investigam e especialistas apontam como a automação pode acelerar ataques.</p><div class="card-meta"><span>9 dez. 2026</span><span>·</span><span>4 min de leitura</span></div><a class="notice" href="https://www.reuters.com/legal/government/australia-becomes-latest-victim-global-wave-ai-cyberattacks-2026-12-09/" target="_blank" rel="noopener">Fonte: Reuters ↗</a></div>
+        </article>
+        <article class="news-card" id="inteligencia-artificial">
+          <div class="card-art art-ai" role="img" aria-label="Ilustração abstrata de inteligência artificial"><span>AI</span></div>
+          <div class="card-body"><span class="category">Inteligência Artificial</span><h3>Modelos de IA ajudam a encontrar falhas — e elevam a responsabilidade de quem os desenvolve</h3><p>O avanço da capacidade de análise pode apoiar pesquisadores e equipes de defesa, mas também exige controles para reduzir o uso malicioso.</p><div class="card-meta"><span>6 dez. 2026</span><span>·</span><span>5 min de leitura</span></div><a class="notice" href="https://apnews.com/article/bd8ee8d5cfe695f147b2acd85f62b592" target="_blank" rel="noopener">Fonte: Associated Press ↗</a></div>
+        </article>
+        <article class="news-card" id="tecnologia">
+          <div class="card-art art-tech" role="img" aria-label="Ilustração de rede e infraestrutura tecnológica"><span>NET</span></div>
+          <div class="card-body"><span class="category">Tecnologia</span><h3>Por que a criptografia pós-quântica entrou na agenda das empresas</h3><p>Órgãos e companhias estão antecipando planos para atualizar métodos de proteção de dados diante da evolução da computação e da pesquisa em IA.</p><div class="card-meta"><span>3 dez. 2026</span><span>·</span><span>5 min de leitura</span></div><a class="notice" href="https://www.washingtonpost.com/technology/2026/12/03/tech-giants-issue-urgent-warning-over-encryption-security/" target="_blank" rel="noopener">Fonte: The Washington Post ↗</a></div>
+        </article>
+        <article class="news-card" id="golpes">
+          <div class="card-art art-gold" role="img" aria-label="Ilustração de cadeado representando proteção contra golpes"><span>!</span></div>
+          <div class="card-body"><span class="category">Golpes e Segurança</span><h3>Como desconfiar de mensagens urgentes que imitam bancos e empresas</h3><p>Golpistas usam pressão, links e falsas centrais de atendimento. Confira medidas simples para verificar uma mensagem antes de agir.</p><div class="card-meta"><span>Guia da redação</span><span>·</span><span>4 min de leitura</span></div><span class="notice">Conteúdo educativo — não é relato de um incidente específico.</span></div>
+        </article>
+        <article class="news-card" id="tutoriais">
+          <div class="card-art art-purple" role="img" aria-label="Ilustração de computador e ferramentas digitais"><span>✓</span></div>
+          <div class="card-body"><span class="category">Tutoriais</span><h3>Checklist: cinco hábitos para proteger suas contas online</h3><p>Ative a autenticação em duas etapas, use senhas únicas, atualize seus dispositivos e aprenda a reconhecer páginas falsas.</p><div class="card-meta"><span>Guia da redação</span><span>·</span><span>3 min de leitura</span></div><span class="notice">Conteúdo educativo.</span></div>
+        </article>
+        <article class="news-card">
+          <div class="card-art art-cyber" role="img" aria-label="Ilustração de monitoramento de segurança"><span>24/7</span></div>
+          <div class="card-body"><span class="category">Cibersegurança</span><h3>Agentes de IA no cibercrime: por que a velocidade virou um desafio</h3><p>Alerta publicado pela agência CISA descreve o uso de estruturas autônomas para ampliar a velocidade e a escala de operações maliciosas.</p><div class="card-meta"><span>30 nov. 2026</span><span>·</span><span>5 min de leitura</span></div><a class="notice" href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks" target="_blank" rel="noopener">Fonte: CISA ↗</a></div>
+        </article>
+      </div>
+    </section>
+
+    <div class="lower-grid">
+      <section id="videos">
+        <div class="section-head"><div><div class="eyebrow">Aprenda assistindo</div><h2>Vídeos da Bússola</h2></div></div>
+        <div class="video-box">
+          <a class="video-frame" href="https://www.youtube.com/@" target="_blank" rel="noopener" aria-label="Abrir canal do YouTube da Bússola IA"><span class="play">▶</span></a>
+          <div class="video-title">Entenda a inteligência artificial sem complicação</div>
+          <p class="video-note">Área reservada para incorporar um vídeo do canal. Substitua este bloco pelo código de incorporação do YouTube quando o vídeo estiver publicado.</p>
+        </div>
+      </section>
+      <aside>
+        <div class="section-head"><div><div class="eyebrow">Em destaque</div><h2>Mais lidas</h2></div></div>
+        <div class="popular-box"><ol class="popular-list">
+          <li><div><a href="#inicio">IA encontra fragilidades na criptografia: entenda o alerta</a><small>Inteligência Artificial · 6 min</small></div></li>
+          <li><div><a href="#ciberseguranca">O que fazer depois de um vazamento de dados?</a><small>Segurança · Guia</small></div></li>
+          <li><div><a href="#golpes">Como identificar mensagens falsas de bancos</a><small>Golpes · 4 min</small></div></li>
+          <li><div><a href="#tecnologia">Criptografia pós-quântica em linguagem simples</a><small>Tecnologia · 5 min</small></div></li>
+          <li><div><a href="#tutoriais">Cinco hábitos para proteger suas contas</a><small>Tutoriais · 3 min</small></div></li>
+        </ol><p class="notice">Lista demonstrativa; atualize conforme a audiência real do site.</p></div>
+      </aside>
+    </div>
+
+    <section id="apoie">
+      <div class="section-head"><div><div class="eyebrow">Jornalismo independente</div><h2>Apoie a Bússola IA</h2></div></div>
+      <div class="support-box">
+        <div><h2>Ajude a manter a informação acessível</h2><p>A sua contribuição ajuda a manter a revista, pesquisar pautas, produzir explicações e ampliar a cobertura de inteligência artificial, tecnologia e segurança digital. Apoiar é voluntário — você decide se e quando contribuir.</p></div>
+        <div class="pix-area"><div class="pix-label">Chave Pix da revista</div><div class="pix-key" id="pix-key">[COLOQUE AQUI A CHAVE PIX]</div><button class="copy-btn" id="copy-pix" type="button">Copiar chave Pix</button></div>
+      </div>
+    </section>
+    <section id="novidades">
+      <div class="section-head"><div><div class="eyebrow">Acompanhe a revista</div><h2>Receber novidades</h2><p>O espaço de inscrição pode ser conectado a uma lista de e-mails quando ela estiver pronta.</p></div></div>
+      <div class="support-box"><div><h2>Fique por dentro das próximas edições</h2><p>Em breve: cadastro para receber notícias e guias da Bússola IA. Até lá, acompanhe os canais oficiais da revista.</p></div><a class="primary-btn" href="#redes">Ver redes sociais</a></div>
+    </section>
+  </main>
+
+  <footer id="redes"><div class="wrap">
+    <div class="footer-grid">
+      <div><div class="footer-brand">BÚSSOLA IA</div><p class="footer-tag">IA, cibersegurança e tecnologia explicadas de forma simples.</p></div>
+      <div><div class="footer-title">Categorias</div><div class="footer-links"><a href="#inicio">Início</a><a href="#inteligencia-artificial">Inteligência Artificial</a><a href="#ciberseguranca">Cibersegurança</a><a href="#tecnologia">Tecnologia</a><a href="#golpes">Golpes e Segurança</a><a href="#tutoriais">Tutoriais</a><a href="#videos">Vídeos</a></div></div>
+      <div><div class="footer-title">Redes sociais</div><div class="footer-links"><a href="https://youtube.com/" target="_blank" rel="noopener">YouTube</a><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a><a href="https://facebook.com/" target="_blank" rel="noopener">Facebook</a><a href="https://x.com/" target="_blank" rel="noopener">X</a><a href="https://tiktok.com/" target="_blank" rel="noopener">TikTok</a><a href="https://reddit.com/" target="_blank" rel="noopener">Reddit</a></div><p class="notice">Troque os links genéricos pelos perfis oficiais da revista.</p></div>
+    </div>
+    <div class="copyright"><span>© <span id="year">2026</span> Bússola IA. Todos os direitos reservados.</span><span>Informação clara para um mundo digital mais seguro.</span></div>
+  </div></footer>
+  <script>
+    // Atualiza a data automaticamente; a edição pode ser alterada manualmente.
+    const now = new Date();
+    document.getElementById('today-date').textContent = new Intl.DateTimeFormat('pt-BR',{day:'numeric',month:'long',year:'numeric'}).format(now);
+    document.getElementById('year').textContent = now.getFullYear();
+    const toggle = document.getElementById('menu-toggle');
+    const nav = document.getElementById('main-nav');
+    toggle.addEventListener('click', () => {
+      const opened = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(opened));
+      toggle.setAttribute('aria-label', opened ? 'Fechar menu' : 'Abrir menu');
+      toggle.textContent = opened ? '✕' : '☰';
+    });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      nav.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); toggle.textContent='☰';
+    }));
+    document.getElementById('copy-pix').addEventListener('click', async () => {
+      const key = document.getElementById('pix-key').textContent.trim();
+      if (key.startsWith('[')) { alert('Substitua o texto pela chave Pix verdadeira antes de usar.'); return; }
+      try { await navigator.clipboard.writeText(key); alert('Chave Pix copiada.'); }
+      catch { alert('Não foi possível copiar automaticamente. Selecione e copie a chave Pix.'); }
+    });
+  </script>
+</body>
+</html>

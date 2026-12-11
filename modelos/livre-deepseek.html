@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bússola IA — Segurança & Inteligência</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    :root {
+      --bg-deep: #0a0f1e;
+      --bg-panel: #111827;
+      --border-glow: #2a3a5e;
+      --accent: #4f9eff;
+      --accent-glow: #2563eb;
+      --text-primary: #e2e8f0;
+      --text-muted: #94a3b8;
+      --danger: #f87171;
+      --warning: #fbbf24;
+      --safe: #34d399;
+      --glass-bg: rgba(17, 24, 39, 0.75);
+      --card-shadow: 0 20px 35px -8px rgba(0, 0, 0, 0.8);
+    }
+
+    body {
+      background: radial-gradient(circle at 15% 20%, #0f1a2f, #050914);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      backdrop-filter: blur(2px);
+    }
+
+    .site-wrapper {
+      max-width: 1280px;
+      width: 100%;
+    }
+
+    /* Bússola decorativa sutil no fundo */
+    .compass-bg {
+      position: fixed;
+      top: 5%;
+      right: 2%;
+      width: 380px;
+      height: 380px;
+      border: 2px dashed #1e2b4a;
+      border-radius: 50%;
+      opacity: 0.2;
+      pointer-events: none;
+      z-index: 0;
+      transform: rotate(15deg);
+    }
+
+    .compass-bg::before,
+    .compass-bg::after {
+      content: "";
+      position: absolute;
+      background: #1e2b4a;
+    }
+
+    .compass-bg::before {
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      transform: translateY(-50%);
+    }
+
+    .compass-bg::after {
+      left: 50%;
+      top: 0;
+      width: 1px;
+      height: 100%;
+      transform: translateX(-50%);
+    }
+
+    /* HEADER */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0 2rem 0;
+      position: relative;
+      z-index: 3;
+      border-bottom: 1px solid rgba(79, 158, 255, 0.15);
+      margin-bottom: 2.5rem;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .logo-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(145deg, #16233f, #0b1222);
+      border: 1px solid var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 15px rgba(79, 158, 255, 0.3);
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: var(--accent);
+      transform: rotate(-10deg);
+      transition: transform 0.2s ease;
+    }
+
+    .logo-icon span {
+      display: inline-block;
+      transform: rotate(10deg);
+    }
+
+    .logo-text {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(120deg, #ffffff, #a0c8ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .logo-text small {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      background: none;
+      -webkit-background-clip: unset;
+      background-clip: unset;
+      display: block;
+      letter-spacing: 0.5px;
+      margin-top: -0.3rem;
+    }
+
+    .badge-cyber {
+      background: rgba(79, 158, 255, 0.08);
+      border: 1px solid rgba(79, 158, 255, 0.4);
+      padding: 0.35rem 1rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      backdrop-filter: blur(8px);
+    }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      align-items: center;
+      margin-bottom: 4rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-content h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, #fff, #b7d3ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-highlight {
+      color: var(--accent);
+      text-shadow: 0 0 12px rgba(79, 158, 255, 0.5);
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin-bottom: 2.5rem;
+      border-left: 3px solid var(--accent);
+      padding-left: 1.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #2563eb);
+      border: none;
+      padding: 0.9rem 2.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 1rem;
+      color: white;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 8px 18px -6px #2563eb;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -8px #2563eb;
+      background: linear-gradient(135deg, #63a9ff, #3b7df0);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(79, 158, 255, 0.5);
+      padding: 0.9rem 2.2rem;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 1rem;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      background: rgba(79, 158, 255, 0.05);
+    }
+
+    .hero-visual {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-glow);
+      border-radius: 2rem;
+      padding: 2rem 1.5rem;
+      box-shadow: var(--card-shadow);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -20%;
+      width: 140%;
+      height: 140%;
+      background: radial-gradient(circle, rgba(79, 158, 255, 0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .compass-widget {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .compass-dial {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: #0b1220;
+      border: 2px solid #253a5e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: inset 0 0 30px #00000055, 0 0 30px #1e3a5f;
+    }
+
+    .dial-center {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 16px var(--accent);
+    }
+
+    .dial-needle {
+      position: absolute;
+      width: 4px;
+      height: 70px;
+      background: linear-gradient(to bottom, var(--danger) 0%, var(--danger) 45%, #ffffff 45%, #ffffff 55%, var(--safe) 55%, var(--safe) 100%);
+      border-radius: 4px;
+      transform: rotate(35deg);
+      transition: transform 0.3s ease;
+      box-shadow: 0 0 12px #4f9eff88;
+    }
+
+    .needle-label {
+      position: absolute;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .label-n { top: 6px; color: var(--danger); }
+    .label-s { bottom: 6px; color: var(--safe); }
+    .label-e { right: 10px; }
+    .label-w { left: 10px; }
+
+    .threat-badge {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 0.8rem;
+      font-size: 0.8rem;
+    }
+
+    .threat-badge span {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot.red { background: var(--danger); box-shadow: 0 0 6px var(--danger); }
+    .dot.green { background: var(--safe); box-shadow: 0 0 6px var(--safe); }
+
+    /* SEÇÃO PILARES */
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .section-title span {
+      background: linear-gradient(90deg, var(--accent), transparent);
+      width: 60px;
+      height: 3px;
+      border-radius: 3px;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    .pillar-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-glow);
+      border-radius: 1.8rem;
+      padding: 2rem 1.8rem;
+      transition: all 0.25s ease;
+      box-shadow: 0 10px 20px -10px #00000080;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pillar-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 24px 36px -16px #2563eb50;
+    }
+
+    .pillar-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1.2rem;
+      filter: drop-shadow(0 0 10px #4f9eff80);
+    }
+
+    .pillar-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .pillar-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .pillar-tag {
+      display: inline-block;
+      background: #1e2d4a;
+      padding: 0.2rem 0.9rem;
+      border-radius: 50px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: #9ec3ff;
+      border: 1px solid #2e4a7a;
+    }
+
+    /* PAINEL DE AMEAÇAS (interativo) */
+    .threat-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-glow);
+      border-radius: 2rem;
+      padding: 2rem 2rem 1.8rem;
+      margin-bottom: 4rem;
+      box-shadow: var(--card-shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .panel-header h2 {
+      font-size: 1.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .live-indicator {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: var(--safe);
+      background: #0f1d2e;
+      padding: 0.3rem 1rem;
+      border-radius: 50px;
+      border: 1px solid #2a5740;
+    }
+
+    .live-indicator .dot {
+      background: var(--safe);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.2); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .threat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .threat-item {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: 1rem;
+      background: #0b111e;
+      padding: 0.9rem 1.5rem;
+      border-radius: 60px;
+      border-left: 4px solid var(--danger);
+      transition: 0.15s ease;
+      font-size: 0.95rem;
+    }
+
+    .threat-item:hover {
+      background: #121e30;
+      border-left-color: var(--accent);
+    }
+
+    .threat-name {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .threat-level {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .level-critico { background: #4a1a1a; color: #f87171; border: 1px solid #a03030; }
+    .level-alto { background: #3b2e0f; color: #fbbf24; border: 1px solid #b68b2c; }
+    .level-medio { background: #1e2f3a; color: #7bb3f0; border: 1px solid #2c5a7a; }
+
+    .threat-time {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-family: monospace;
+    }
+
+    .refresh-btn {
+      background: #1e2c45;
+      border: 1px solid #33507a;
+      color: white;
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: 0.15s;
+      margin-left: 1rem;
+    }
+
+    .refresh-btn:hover {
+      background: #2a3f60;
+      border-color: var(--accent);
+    }
+
+    /* FOOTER */
+    footer {
+      margin-top: 3rem;
+      padding: 2rem 0 1rem;
+      border-top: 1px solid rgba(79, 158, 255, 0.2);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    .footer-brand {
+      font-weight: 600;
+      color: #b7c9e8;
+    }
+
+    /* RESPONSIVO */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .hero-content h1 {
+        font-size: 2.6rem;
+      }
+      .compass-bg {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 1rem; }
+      .logo-text { font-size: 1.5rem; }
+      .hero-content h1 { font-size: 2rem; }
+      .threat-item { grid-template-columns: 1fr auto; }
+      .threat-time { display: none; }
+      .footer { flex-direction: column; gap: 1rem; }
+      .panel-header { flex-direction: column; align-items: start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="compass-bg"></div>
+
+  <div class="site-wrapper">
+    <!-- HEADER -->
+    <header>
+      <div class="logo-area">
+        <div class="logo-icon"><span>⟡</span></div>
+        <div class="logo-text">
+          Bússola IA
+          <small>Segurança Inteligente</small>
+        </div>
+      </div>
+      <div class="badge-cyber">Cyber Defense · IA</div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Encontre o norte da <span class="hero-highlight">cibersegurança</span> com IA.</h1>
+        <p>
+          A Bússola IA orienta suas decisões em um oceano de ameaças digitais. 
+          Inteligência artificial para detectar, prever e responder — antes que o ataque aconteça.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary" id="exploreBtn">Explorar a plataforma →</button>
+          <button class="btn-outline" id="demoBtn">Solicitar demonstração</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="compass-widget">
+          <div class="compass-dial">
+            <div class="dial-needle" id="compassNeedle"></div>
+            <div class="dial-center"></div>
+            <span class="needle-label label-n">Ameaça</span>
+            <span class="needle-label label-s">Seguro</span>
+            <span class="needle-label label-e">Leste</span>
+            <span class="needle-label label-w">Oeste</span>
+          </div>
+          <div class="threat-badge">
+            <span><span class="dot red"></span> Risco crítico</span>
+            <span><span class="dot green"></span> Protegido</span>
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 1rem;">↻ Agulha dinâmica · IA em tempo real</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO PILARES -->
+    <h2 class="section-title"><span></span> Direções da Bússola</h2>
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <div class="pillar-icon">🛡️</div>
+        <h3>Defesa Preditiva</h3>
+        <p>Modelos de IA antecipam vetores de ataque com base em padrões globais e inteligência de ameaças.</p>
+        <span class="pillar-tag">ML · Detecção</span>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon">🧠</div>
+        <h3>Resposta Autônoma</h3>
+        <p>Orquestração inteligente de contramedidas: isolamento, quarentena e remediação em segundos.</p>
+        <span class="pillar-tag">SOAR · Automação</span>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon">🔍</div>
+        <h3>XDR com Visão 360°</h3>
+        <p>Correlação de sinais de endpoints, rede e nuvem com explicabilidade para analistas.</p>
+        <span class="pillar-tag">XDR · IA</span>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon">🔐</div>
+        <h3>Confiança Zero</h3>
+        <p>Políticas adaptativas que validam cada acesso com base em risco comportamental.</p>
+        <span class="pillar-tag">Zero Trust</span>
+      </div>
+    </div>
+
+    <!-- PAINEL DE AMEAÇAS -->
+    <div class="threat-panel">
+      <div class="panel-header">
+        <h2>📡 Radar de Ameaças <span style="font-size:0.8rem; font-weight:400; color:var(--text-muted);">(simulação)</span></h2>
+        <div style="display: flex; align-items: center;">
+          <div class="live-indicator"><span class="dot"></span> Monitorando</div>
+          <button class="refresh-btn" id="refreshThreats">↻ Atualizar</button>
+        </div>
+      </div>
+      <div class="threat-list" id="threatList">
+        <!-- itens injetados via JS -->
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-brand">Bússola IA © 2025 — Inteligência que orienta.</div>
+      <div class="footer-links">
+        <a href="#">Privacidade</a>
+        <a href="#">Termos</a>
+        <a href="#">Contato</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function() {
+      // ========== DADOS SIMULADOS DE AMEAÇAS ==========
+      const threatTemplates = [
+        { name: "Ransomware · LockBit 4.0", level: "CRÍTICO", levelClass: "level-critico" },
+        { name: "Phishing com IA generativa", level: "ALTO", levelClass: "level-alto" },
+        { name: "Exploração 0-day · Apache", level: "CRÍTICO", levelClass: "level-critico" },
+        { name: "Movimento lateral · SMB", level: "MÉDIO", levelClass: "level-medio" },
+        { name: "Ataque DDoS volumétrico", level: "ALTO", levelClass: "level-alto" },
+        { name: "Token de acesso vazado", level: "MÉDIO", levelClass: "level-medio" },
+        { name: "C2 · Tráfego suspeito", level: "ALTO", levelClass: "level-alto" },
+        { name: "Engenharia social · deepfake", level: "CRÍTICO", levelClass: "level-critico" },
+        { name: "Varredura de portas · IoT", level: "MÉDIO", levelClass: "level-medio" },
+        { name: "Injeção de comando · API", level: "ALTO", levelClass: "level-alto" },
+      ];
+
+      const threatList = document.getElementById('threatList');
+
+      // Função para gerar hora aleatória recente (formato HH:MM:SS)
+      function randomTime() {
+        const now = new Date();
+        const minutesAgo = Math.floor(Math.random() * 12);
+        now.setMinutes(now.getMinutes() - minutesAgo);
+        return now.toLocaleTimeString('pt-BR', { hour12: false });
+      }
+
+      // Renderiza a lista de ameaças com 5 itens aleatórios
+      function renderThreats() {
+        const shuffled = [...threatTemplates].sort(() => Math.random() - 0.5);
+        const selected = shuffled.slice(0, 5);
+        threatList.innerHTML = '';
+
+        selected.forEach(threat => {
+          const item = document.createElement('div');
+          item.className = 'threat-item';
+          item.innerHTML = `
+            <div class="threat-name">⚠️ ${threat.name}</div>
+            <div class="threat-level ${threat.levelClass}">${threat.level}</div>
+            <div class="threat-time">${randomTime()}</div>
+          `;
+          threatList.appendChild(item);
+        });
+      }
+
+      // ========== AGULHA DA BÚSSOLA DINÂMICA ==========
+      const needle = document.getElementById('compassNeedle');
+      let currentAngle = 35; // ângulo inicial (graus)
+
+      function randomizeNeedle() {
+        // Variação suave entre -10 e 80 graus, com leve aleatoriedade
+        const baseAngle = 35;
+        const variation = (Math.random() * 50) - 25; // -25 a +25
+        const newAngle = Math.min(80, Math.max(-10, baseAngle + variation));
+        currentAngle = newAngle;
+        needle.style.transform = `rotate(${newAngle}deg)`;
+      }
+
+      // ========== INTERATIVIDADE ==========
+      document.getElementById('refreshThreats').addEventListener('click', () => {
+        renderThreats();
+        randomizeNeedle();
+      });
+
+      // Animação periódica da agulha (a cada 8 segundos)
+      setInterval(() => {
+        randomizeNeedle();
+      }, 8000);
+
+      // Botão "Explorar" e "Demonstração" – apenas um alerta simpático
+      document.getElementById('exploreBtn').addEventListener('click', () => {
+        alert('🔭 Em breve: painel interativo da Bússola IA. Esta é uma demonstração conceitual.');
+      });
+      document.getElementById('demoBtn').addEventListener('click', () => {
+        alert('📩 Obrigado pelo interesse! Nossa equipe entrará em contato (simulação).');
+      });
+
+      // Inicialização
+      renderThreats();
+      randomizeNeedle();
+
+      // Pequena melhoria: atualiza a agulha a cada clique no painel também
+      threatList.addEventListener('click', randomizeNeedle);
+    })();
+  </script>
+</body>
+</html>

@@ -448,6 +448,56 @@ html[data-theme="dark"] .brand{color:var(--ink)}
   .hero-actions{gap:10px;margin-top:18px}
   .hero-actions .btn{flex:1 1 150px;padding:12px 14px;font-size:.95rem}
 }
+
+/* ===== Fontes cerca de 12% menores =====
+   Nome da revista, manchete, títulos das matérias e texto do corpo
+   um pouco menores, mantendo a hierarquia e a leitura confortável
+   no computador e no celular. Rótulos pequenos (editoria, data,
+   selos) e os campos de busca/newsletter ficam como estavam, para
+   não perder legibilidade nem dar zoom automático no celular. */
+body{font-size:14.5px}
+.brand-name{font-size:clamp(1.65rem,3.5vw,2.25rem)}
+.brand-edition{font-size:.8rem}
+.lead h1{font-size:clamp(1.45rem,3.15vw,2.2rem)}
+.lead p{font-size:.92rem}
+.side-title{font-size:.95rem}
+.side-card h3{font-size:.9rem}
+.side-card p{font-size:.84rem}
+.sec-head h2{font-size:1.28rem}
+.sec-head p{font-size:.86rem}
+.card h3{font-size:1rem}
+.card p{font-size:.86rem}
+.row-item h3{font-size:.95rem}
+.row-item p{font-size:.84rem}
+.newsletter h2{font-size:1.32rem}
+.gloss h3{font-size:1.02rem}
+.gloss p{font-size:.87rem}
+th,td{font-size:.87rem}
+.support h2{font-size:1.5rem}
+.sup-card h3{font-size:.95rem}
+.sup-card p{font-size:.84rem}
+.veja-cara h2{font-size:1.2rem}
+.veja-cara>p{font-size:.87rem}
+.reader h1{font-size:clamp(1.4rem,3.5vw,2.1rem)}
+.reader .dek{font-size:1.1rem}
+.article-body{font-size:1.04rem;line-height:1.72}
+.article-body h2{font-size:1.15rem}
+.didatico li{font-size:.94rem}
+.quem h2{font-size:.95rem}
+.quem-card h3{font-size:.92rem}
+.leia a h4{font-size:.94rem}
+.play{font-size:1rem}
+.btn{font-size:.88rem}
+.theme-toggle{font-size:.85rem}
+.hero-actions .btn{font-size:.92rem}
+footer h4{font-size:.88rem}
+footer a{font-size:.87rem}
+@media (max-width:600px){
+  body{font-size:14.5px}
+  .brand-name{font-size:1.35rem}
+  .hero-actions .btn{font-size:.88rem}
+  .article-body{font-size:1.02rem}
+}
 </style>
 </head>
 <body>
@@ -584,7 +634,7 @@ html[data-theme="dark"] .brand{color:var(--ink)}
           <a class="play" href="https://www.youtube.com/watch?v=XVVPIgcAtpk" target="_blank" rel="noopener"><i>▶</i> Assistir: “Ataques com IA derrubam seguro-desemprego em 17 estados dos EUA”</a>
         </div>
         <div>
-          <h3 class="display" style="font-size:1.5rem;margin:0 0 10px">Documentários curtos sobre IA, tecnologia e cibersegurança</h3>
+          <h3 class="display" style="font-size:1.32rem;margin:0 0 10px">Documentários curtos sobre IA, tecnologia e cibersegurança</h3>
           <p style="color:var(--ink2)">O canal Bússola IA publica análises aprofundadas, com fontes verificadas, no mesmo espírito desta revista: nada de pânico, nada de promessa milagrosa — só o que aconteceu, explicado. O canal também aprofunda temas desta edição, como os ataques com IA aos sistemas de seguro-desemprego nos Estados Unidos — a reportagem em destaque de hoje.</p>
           <p style="color:var(--ink2)"><strong>Novo vídeo no canal:</strong> <a href="https://www.youtube.com/watch?v=XVVPIgcAtpk" target="_blank" rel="noopener"><strong>“Ataques com IA derrubam seguro-desemprego em 17 estados dos EUA”</strong></a> — publicado em 11 dez 2026. É o tema da reportagem em destaque desta edição, que traz o vídeo embutido e o texto completo, com as fontes originais.</p>
           <p style="color:var(--ink2)"><strong>Também novo no canal:</strong> <a href="https://youtu.be/WGK3V7H39pA" target="_blank" rel="noopener"><strong>“Phishing com IA no Brasil: o golpe da vaga falsa e como não cair”</strong></a> — publicado em 11 dez 2026, tema da segunda reportagem desta edição, também com vídeo embutido e fontes originais.</p>
@@ -626,7 +676,7 @@ html[data-theme="dark"] .brand{color:var(--ink)}
   <div class="foot-grid">
     <div>
       <h4>Bússola IA</h4>
-      <p style="font-size:.93rem;margin:0;max-width:36ch">Revista online de tecnologia da informação em linguagem didática. IA, cibersegurança, internet e ciência — com fontes verificadas e links para a matéria original em toda notícia.</p>
+      <p style="font-size:.86rem;margin:0;max-width:36ch">Revista online de tecnologia da informação em linguagem didática. IA, cibersegurança, internet e ciência — com fontes verificadas e links para a matéria original em toda notícia.</p>
     </div>
     <div><h4>Editorias</h4>
       <a href="#" onclick="filterCat('ia');return false">Inteligência Artificial</a>
@@ -940,7 +990,7 @@ function openArticle(id){
     +'</div>'
     +'<div class="tags" style="margin:14px 0">'+tags+'</div>'
     +'<div class="ad-slot"><b>Publicidade</b>Espaço reservado para o Google AdSense — 1 bloco por matéria, ativado quando houver tráfego.</div>'
-    +'<h3 class="display" style="font-size:1.3rem">Leia também</h3><div class="leia">'
+    +'<h3 class="display" style="font-size:1.15rem">Leia também</h3><div class="leia">'
     +rel.map(function(r){return '<a href="#" onclick="openArticle(\''+r.id+'\');return false"><span class="cat">'+r.catLabel+'</span><h4>'+r.title+'</h4></a>';}).join('')
     +'</div>';
   document.getElementById('home').style.display='none';

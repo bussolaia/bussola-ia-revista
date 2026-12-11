@@ -37,7 +37,8 @@
   --bg:#ffffff; --bg2:#f1f5f9; --ink:#0a1220; --ink2:#2f3a4a; --muted:#5f6f84;
   --line:#d9e2ec; --card:#ffffff;
   --blue:#0066cc; --blue-vivo:#007dff; --blue-dark:#004c99; --blue-soft:#e6f1ff;
-  --amber:#f5a800; --orange:#c2410c; --yellow:#ffd23f; --red:#d92d20;
+  --gold:#c9a227; --gold-hover:#a8891e; --gold-soft:#f4ecd2;
+  --quem-ink:#7c6114; --band-border:#c9a227; --red:#d92d20;
   --header-bg:#ffffff; --header-ink:#0a1220;
   --shadow:0 10px 30px rgba(6,30,70,.08);
 }
@@ -368,19 +369,23 @@ html:not([data-theme="dark"]) footer{background:#f1f5f9!important;color:#2f3a4a!
    60% dominante: branco de fundo e texto preto — leitura sem cansaço.
    30% secundária: azul, a cor da marca Bússola IA — navegação, títulos,
    links, busca e realces de seção seguem azuis.
-   10% destaque: amarelo e laranja só em pontos pequenos — selo da
-   manchete, marcador dos selos de editoria, selos de tabela e os botões
-   de assinar e apoiar. Vermelho fica reservado ao alerta urgente
-   (selo de golpes digitais). */
-.btn-warm{background:var(--amber);color:#1a1200;border-color:transparent}
-.btn-warm:hover{background:var(--orange);color:#ffffff}
-.lead .cat{background:var(--amber);color:#1a1200;padding:5px 10px;border-radius:4px}
-.cat::before{content:"";display:inline-block;width:7px;height:7px;border-radius:1px;background:var(--amber);margin-right:7px;vertical-align:1px}
+   10% destaque: dourado fosco (#c9a227, o tom da logo oficial da
+   bússola) só em pontos pequenos — selo da manchete, marcador dos
+   selos de editoria, etiquetas de identificação, faixa de destaque,
+   selos de tabela e os botões de assinar e apoiar, sempre com texto
+   escuro sobre o dourado para manter a leitura. Vermelho fica
+   reservado ao alerta urgente (selo de golpes digitais). */
+.btn-warm{background:var(--gold);color:#1a1200;border-color:transparent}
+.btn-warm:hover{background:var(--gold-hover);color:#1a1200}
+.lead .cat{background:var(--gold);color:#1a1200;padding:5px 10px;border-radius:4px}
+.cat::before{content:"";display:inline-block;width:7px;height:7px;border-radius:1px;background:var(--gold);margin-right:7px;vertical-align:1px}
 .lead .cat::before{display:none}
 .cat-alert{color:var(--red)}
 .cat-alert::before{background:var(--red)}
-.pill{background:var(--amber);color:#1a1200}
-::selection{background:#ffe9a8;color:#0a1220}
+.pill{background:var(--gold);color:#1a1200}
+.quem-kind{color:var(--quem-ink);background:var(--gold-soft)}
+.veja-cara{border-top-color:var(--band-border)}
+::selection{background:#e9dcb4;color:#0a1220}
 
 /* ===== Modo escuro — botão no topo (layout do GitHub, commit 7b668bf) =====
    O tema claro continua o padrão. O escuro entra com data-theme="dark"
@@ -388,18 +393,19 @@ html:not([data-theme="dark"]) footer{background:#f1f5f9!important;color:#2f3a4a!
    com a escolha salva em localStorage ('bussola-theme'). */
 .theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:4px;padding:10px 14px;font-weight:700;font-size:.95rem;background:transparent;color:var(--ink);border:2px solid var(--line);cursor:pointer;min-height:44px;font-family:inherit}
 .theme-toggle:hover{background:var(--bg2)}
-html[data-theme="dark"]{color-scheme:dark;--bg:#050f1d;--bg2:#0a1a2e;--surface:#0a1c31;--input-bg:#0d2239;--nav-bg:#07182b;--ink:#eef3f8;--ink2:#c3d0de;--muted:#a7bacc;--line:#223a54;--border-strong:#3d5a7a;--article-ink:#e6edf5;--nav-ink-active:#fff;--quem-ink:#f2b705;--band-border:#f2b705;--btn-dark-bg:#eef3f8;--btn-dark-ink:#071d36;--navy:#04101f;--navy2:#16406e;--gold:#f2b705;--gold-soft:#2b2205;--blue:#7ab8f5;--red:#ff9a8a;--card:#0a1c31;--header-bg:#04101f;--header-ink:#eef3f8;--blue-soft:#0d2239;--shadow:0 10px 30px rgba(0,0,0,.4)}
+html[data-theme="dark"]{color-scheme:dark;--bg:#050f1d;--bg2:#0a1a2e;--surface:#0a1c31;--input-bg:#0d2239;--nav-bg:#07182b;--ink:#eef3f8;--ink2:#c3d0de;--muted:#a7bacc;--line:#223a54;--border-strong:#3d5a7a;--article-ink:#e6edf5;--nav-ink-active:#fff;--quem-ink:#c9a227;--band-border:#c9a227;--btn-dark-bg:#eef3f8;--btn-dark-ink:#071d36;--navy:#04101f;--navy2:#16406e;--gold:#c9a227;--gold-hover:#d6b44a;--gold-soft:#29220f;--blue:#7ab8f5;--red:#ff9a8a;--card:#0a1c31;--header-bg:#04101f;--header-ink:#eef3f8;--blue-soft:#0d2239;--shadow:0 10px 30px rgba(0,0,0,.4)}
 html[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
 html[data-theme="dark"] .masthead,html[data-theme="dark"] .newsletter,html[data-theme="dark"] .video-band,html[data-theme="dark"] footer{background:#04101f}
 html[data-theme="dark"] .datebar{background:#020a14}
-html[data-theme="dark"] ::selection{background:#7a5c00;color:#ffffff}
-html[data-theme="dark"] .btn-warm:hover,html[data-theme="dark"] .searchbar .btn:hover{background:#ffd23e;color:#201600}
+html[data-theme="dark"] ::selection{background:var(--gold);color:#1a1200}
+html[data-theme="dark"] .btn-warm:hover{background:var(--gold-hover);color:#1a1200}
 html[data-theme="dark"] .btn-blue{background:#0066cc;color:#ffffff}
 html[data-theme="dark"] .btn-blue:hover{background:#1d4e82}
 /* Adaptação às peças desta página: links e realces usam o azul claro do
    tema escuro; caixas que eram brancas/claras usam as superfícies novas. */
 html[data-theme="dark"] a{color:#7ab8f5}
 html[data-theme="dark"] .cat{color:#7ab8f5}
+html[data-theme="dark"] .lead .cat{color:#1a1200}
 html[data-theme="dark"] .cat-alert{color:var(--red)}
 html[data-theme="dark"] .home-refs-label{color:#7ab8f5}
 html[data-theme="dark"] .quem-kind{color:var(--quem-ink);background:var(--gold-soft)}

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b2b">
+  <meta name="description" content="Bússola IA — inteligência artificial, cibersegurança e tecnologia explicadas com clareza.">
+  <title>Bússola IA — Tecnologia com direção</title>
+  <style>
+    :root {
+      --ink: #102334;
+      --muted: #607486;
+      --navy: #071b2b;
+      --navy-2: #0d2a3e;
+      --paper: #f5f8f7;
+      --white: #fff;
+      --mint: #9af0d0;
+      --lime: #d5f36a;
+      --line: #dce6e5;
+      --orange: #ff9b70;
+      --shadow: 0 18px 50px rgba(8, 34, 51, .10);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .wrap { width: min(1160px, calc(100% - 44px)); margin: 0 auto; }
+    .topline { height: 5px; background: linear-gradient(90deg, var(--mint), var(--lime), var(--orange)); }
+    header {
+      background: var(--navy); color: white; position: relative; z-index: 5;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+    }
+    .nav { min-height: 82px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:850; letter-spacing:-.04em; font-size:1.28rem; }
+    .brand-mark {
+      width:39px; height:39px; border-radius:13px; display:grid; place-items:center;
+      color:var(--navy); background:var(--mint); box-shadow: inset 0 0 0 1px rgba(255,255,255,.35);
+    }
+    .brand-mark svg { width:25px; height:25px; }
+    .brand span small { display:block; font-size:.59rem; letter-spacing:.15em; color:#a8c0ca; font-weight:650; margin-top:-3px; }
+    .navlinks { display:flex; align-items:center; gap:30px; color:#c7d5db; font-size:.91rem; }
+    .navlinks a:hover { color:var(--mint); }
+    .nav-cta { background:var(--mint); color:var(--navy); border-radius:999px; padding:11px 17px; font-weight:800; font-size:.88rem; }
+    .menu-btn { display:none; border:1px solid #496171; color:white; background:transparent; border-radius:10px; padding:8px 11px; }
+    .hero { background:var(--navy); color:white; overflow:hidden; position:relative; }
+    .hero:before {
+      content:""; position:absolute; width:620px; height:620px; right:-130px; top:-240px; border-radius:50%;
+      border:1px solid rgba(154,240,208,.15); box-shadow:0 0 0 55px rgba(154,240,208,.025),0 0 0 110px rgba(154,240,208,.02);
+    }
+    .hero-grid { min-height:555px; display:grid; grid-template-columns:1.08fr .92fr; align-items:center; gap:50px; padding:74px 0 86px; position:relative; }
+    .eyebrow { color:var(--mint); text-transform:uppercase; letter-spacing:.17em; font-size:.72rem; font-weight:850; display:flex; align-items:center; gap:10px; }
+    .eyebrow:before { content:""; width:24px; height:2px; background:var(--mint); }
+    h1 { font-size:clamp(3rem, 6.2vw, 5.5rem); line-height:.99; letter-spacing:-.065em; margin:22px 0 22px; max-width:680px; }
+    h1 em { color:var(--mint); font-style:normal; }
+    .hero-copy { color:#c3d2d9; font-size:1.08rem; max-width:530px; }
+    .hero-actions { display:flex; gap:13px; flex-wrap:wrap; margin-top:32px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; border-radius:999px; padding:14px 20px; font-weight:800; font-size:.91rem; transition:transform .2s, background .2s; }
+    .btn:hover { transform:translateY(-2px); }
+    .btn-primary { background:var(--mint); color:var(--navy); }
+    .btn-ghost { color:white; border:1px solid #496171; }
+    .hero-note { color:#89a4b1; font-size:.78rem; margin-top:26px; }
+    .radar-wrap { display:grid; place-items:center; min-height:370px; position:relative; }
+    .radar {
+      width:min(390px, 100%); aspect-ratio:1; border-radius:50%; position:relative;
+      background:radial-gradient(circle at center, rgba(154,240,208,.18) 0 2%, transparent 2.5% 19%, rgba(154,240,208,.10) 19.3% 19.7%, transparent 20% 39%, rgba(154,240,208,.10) 39.3% 39.7%, transparent 40% 59%, rgba(154,240,208,.10) 59.3% 59.7%, transparent 60% 79%, rgba(154,240,208,.10) 79.3% 79.7%, transparent 80%);
+      border:1px solid rgba(154,240,208,.2);
+    }
+    .radar:before,.radar:after { content:""; position:absolute; background:rgba(154,240,208,.12); }
+    .radar:before { width:1px; height:100%; left:50%; }
+    .radar:after { height:1px; width:100%; top:50%; }
+    .radar-sweep { position:absolute; inset:0; border-radius:50%; background:conic-gradient(from 0deg, transparent 0 72%, rgba(154,240,208,.23) 100%); animation:spin 12s linear infinite; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    .radar-center { position:absolute; inset:39%; border-radius:50%; background:var(--mint); display:grid; place-items:center; color:var(--navy); box-shadow:0 0 45px rgba(154,240,208,.4); }
+    .radar-center svg { width:44%; }
+    .radar-point { position:absolute; width:12px; height:12px; border-radius:50%; background:var(--lime); box-shadow:0 0 0 7px rgba(213,243,106,.12),0 0 20px var(--lime); }
+    .p1 { top:19%; left:63%; } .p2 { top:61%; left:17%; background:var(--orange); box-shadow:0 0 0 7px rgba(255,155,112,.12),0 0 20px var(--orange); }
+    .p3 { bottom:15%; right:25%; }
+    .radar-label { position:absolute; font-size:.72rem; color:#a7c0ca; letter-spacing:.1em; text-transform:uppercase; }
+    .rl1 { top:8%; left:11%; } .rl2 { bottom:12%; left:14%; } .rl3 { right:4%; bottom:32%; }
+    .signal-card { position:absolute; right:-2px; bottom:12px; background:#12344a; border:1px solid #315267; border-radius:16px; padding:13px 16px; box-shadow:var(--shadow); }
+    .signal-card strong { display:block; color:var(--mint); font-size:.82rem; }
+    .signal-card span { color:#b7c9d1; font-size:.72rem; }
+    .ticker { background:var(--lime); color:var(--navy); overflow:hidden; }
+    .ticker-inner { display:flex; justify-content:space-between; gap:25px; padding:13px 0; font-size:.75rem; text-transform:uppercase; letter-spacing:.12em; font-weight:900; white-space:nowrap; }
+    .ticker b { color:#47601a; }
+    section { padding:88px 0; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:30px; margin-bottom:34px; }
+    .kicker { color:#55806f; text-transform:uppercase; letter-spacing:.16em; font-size:.72rem; font-weight:900; }
+    h2 { font-size:clamp(2rem,4vw,3.2rem); line-height:1.05; letter-spacing:-.055em; margin:11px 0 0; }
+    .section-desc { max-width:390px; color:var(--muted); margin:0; }
+    .feature-grid { display:grid; grid-template-columns:1.15fr .85fr; gap:20px; }
+    .feature-main { min-height:390px; border-radius:var(--radius); overflow:hidden; background:var(--navy-2); color:white; position:relative; padding:34px; display:flex; flex-direction:column; justify-content:end; box-shadow:var(--shadow); }
+    .feature-art { position:absolute; inset:0; opacity:.95; background:radial-gradient(circle at 72% 30%, rgba(154,240,208,.28), transparent 23%),linear-gradient(135deg,#123b50,#071b2b 65%); }
+    .feature-art:before { content:""; position:absolute; width:280px; height:280px; border:1px solid rgba(154,240,208,.4); border-radius:50%; right:12%; top:7%; box-shadow:0 0 0 35px rgba(154,240,208,.035),0 0 0 70px rgba(154,240,208,.025); }
+    .feature-art:after { content:"AI"; position:absolute; right:18%; top:14%; font-size:8rem; line-height:1; font-weight:900; letter-spacing:-.1em; color:rgba(154,240,208,.22); }
+    .feature-main > *:not(.feature-art) { position:relative; z-index:1; }
+    .tag { display:inline-flex; align-items:center; gap:7px; width:max-content; border:1px solid rgba(154,240,208,.45); color:var(--mint); border-radius:999px; padding:6px 10px; font-size:.68rem; text-transform:uppercase; letter-spacing:.12em; font-weight:850; }
+    .feature-main h3 { font-size:clamp(1.8rem,3.5vw,2.7rem); line-height:1.08; letter-spacing:-.05em; max-width:530px; margin:16px 0 10px; }
+    .feature-main p { color:#c0d2d9; max-width:520px; margin:0; }
+    .feature-side { display:grid; gap:20px; }
+    .mini-feature { background:white; border:1px solid var(--line); border-radius:var(--radius); padding:25px; display:flex; flex-direction:column; justify-content:space-between; min-height:185px; box-shadow:0 8px 30px rgba(8,34,51,.04); }
+    .mini-top { display:flex; justify-content:space-between; align-items:center; color:#5a7787; font-size:.75rem; font-weight:800; text-transform:uppercase; letter-spacing:.1em; }
+    .mini-icon { width:39px; height:39px; display:grid; place-items:center; border-radius:12px; background:#e5f8ef; color:#236b54; font-size:1.2rem; }
+    .mini-feature h3 { font-size:1.32rem; line-height:1.2; letter-spacing:-.035em; margin:18px 0 0; }
+    .topics { background:#eaf1ef; }
+    .topic-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; }
+    .topic { padding:24px; background:rgba(255,255,255,.72); border:1px solid #dce8e3; border-radius:18px; min-height:190px; transition:transform .2s, box-shadow .2s; }
+    .topic:hover { transform:translateY(-4px); box-shadow:var(--shadow); }
+    .topic .num { color:#78a38e; font-size:.75rem; font-weight:900; letter-spacing:.12em; }
+    .topic h3 { font-size:1.35rem; letter-spacing:-.04em; margin:26px 0 7px; }
+    .topic p { color:var(--muted); font-size:.91rem; margin:0; }
+    .articles { background:var(--paper); }
+    .filters { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 25px; }
+    .filter { cursor:pointer; border:1px solid var(--line); background:white; color:#526b79; padding:9px 15px; border-radius:999px; font-size:.8rem; font-weight:800; }
+    .filter.active,.filter:hover { background:var(--navy); color:white; border-color:var(--navy); }
+    .article-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .article { background:white; border:1px solid var(--line); border-radius:19px; overflow:hidden; transition:transform .2s,box-shadow .2s; }
+    .article:hover { transform:translateY(-4px); box-shadow:var(--shadow); }
+    .article-visual { height:165px; position:relative; overflow:hidden; display:grid; place-items:center; background:#dcefe7; }
+    .article-visual:before { content:""; position:absolute; width:160px; height:160px; border:1px solid rgba(7,27,43,.2); border-radius:50%; box-shadow:0 0 0 24px rgba(7,27,43,.035),0 0 0 48px rgba(7,27,43,.025); }
+    .article-visual span { position:relative; font-size:3.5rem; font-weight:900; letter-spacing:-.1em; color:#1a5b4a; }
+    .visual-blue { background:#dce9f5; } .visual-blue span { color:#17456a; }
+    .visual-sand { background:#f4e8d9; } .visual-sand span { color:#9b5b35; }
+    .article-body { padding:21px; }
+    .article-meta { display:flex; justify-content:space-between; gap:10px; color:#78909b; font-size:.7rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; }
+    .article h3 { font-size:1.2rem; line-height:1.22; letter-spacing:-.035em; margin:13px 0 9px; }
+    .article p { color:var(--muted); font-size:.88rem; margin:0 0 18px; }
+    .read-link { color:#226c56; font-size:.82rem; font-weight:900; }
+    .read-link span { display:inline-block; transition:transform .2s; }
+    .read-link:hover span { transform:translateX(4px); }
+    .newsletter { padding:0 0 88px; }
+    .newsletter-box { border-radius:26px; padding:45px; background:var(--navy); color:white; display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:35px; position:relative; overflow:hidden; }
+    .newsletter-box:after { content:""; position:absolute; width:300px; height:300px; border:1px solid rgba(154,240,208,.2); border-radius:50%; right:22%; top:-220px; box-shadow:0 0 0 35px rgba(154,240,208,.03),0 0 0 70px rgba(154,240,208,.025); }
+    .newsletter h2 { font-size:2.35rem; max-width:430px; }
+    .newsletter p { color:#b6c9d2; max-width:440px; margin-bottom:0; }
+    .signup { display:flex; gap:9px; position:relative; z-index:1; }
+    .signup input { width:100%; min-width:0; background:#15354a; border:1px solid #426075; color:white; padding:15px 17px; border-radius:999px; outline:none; }
+    .signup input:focus { border-color:var(--mint); }
+    .signup button { border:0; cursor:pointer; background:var(--mint); color:var(--navy); padding:0 19px; border-radius:999px; font-weight:900; white-space:nowrap; }
+    .form-message { color:var(--mint); font-size:.8rem; margin-top:10px; min-height:1.3em; }
+    footer { background:#04131f; color:#b3c5cd; padding:40px 0 25px; }
+    .footer-top { display:flex; justify-content:space-between; gap:25px; align-items:start; padding-bottom:28px; border-bottom:1px solid #1d3747; }
+    .footer-brand { color:white; }
+    .footer-brand p { color:#91a9b5; max-width:310px; font-size:.85rem; }
+    .footer-links { display:flex; gap:24px; flex-wrap:wrap; font-size:.83rem; }
+    .footer-links a:hover { color:var(--mint); }
+    .copyright { display:flex; justify-content:space-between; gap:20px; padding-top:20px; font-size:.73rem; color:#718b99; }
+    .backtop { color:var(--mint); }
+    .toast { position:fixed; bottom:20px; left:50%; transform:translate(-50%,20px); background:#0d2a3e; color:white; padding:12px 18px; border-radius:999px; box-shadow:var(--shadow); opacity:0; pointer-events:none; transition:.25s; z-index:20; font-size:.85rem; }
+    .toast.show { opacity:1; transform:translate(-50%,0); }
+    @media (max-width:850px) {
+      .navlinks { display:none; position:absolute; left:0; right:0; top:81px; padding:20px 22px 25px; background:var(--navy); flex-direction:column; align-items:flex-start; border-top:1px solid #284253; }
+      .navlinks.open { display:flex; }
+      .menu-btn { display:block; }
+      .nav-cta { display:none; }
+      .hero-grid { grid-template-columns:1fr; padding:65px 0 55px; gap:15px; }
+      .radar-wrap { min-height:330px; }
+      .radar { width:300px; }
+      .feature-grid { grid-template-columns:1fr; }
+      .feature-main { min-height:350px; }
+      .article-grid { grid-template-columns:repeat(2,1fr); }
+      .newsletter-box { grid-template-columns:1fr; padding:35px; }
+    }
+    @media (max-width:580px) {
+      .wrap { width:min(100% - 30px,1160px); }
+      .nav { min-height:72px; }
+      .navlinks { top:71px; }
+      h1 { font-size:3.35rem; }
+      .hero-grid { padding-top:54px; }
+      .radar-wrap { min-height:285px; }
+      .radar { width:255px; }
+      .signal-card { right:0; bottom:0; }
+      section { padding:66px 0; }
+      .section-head { display:block; }
+      .section-desc { margin-top:15px; }
+      .topic-grid,.article-grid { grid-template-columns:1fr; }
+      .topic { min-height:155px; }
+      .article-visual { height:145px; }
+      .newsletter { padding-bottom:65px; }
+      .newsletter-box { padding:28px 22px; }
+      .newsletter h2 { font-size:2rem; }
+      .signup { flex-direction:column; }
+      .signup button { padding:14px; }
+      .footer-top,.copyright { flex-direction:column; }
+      .ticker-inner { justify-content:flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header id="topo">
+    <div class="wrap nav">
+      <a class="brand" href="#topo" aria-label="Bússola IA, início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.8 14.4 9.6 21.2 12l-6.8 2.4L12 21.2l-2.4-6.8L2.8 12l6.8-2.4L12 2.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m12 8.1 1.2 2.7 2.7 1.2-2.7 1.2-1.2 2.7-1.2-2.7L8.1 12l2.7-1.2L12 8.1Z" fill="currentColor"/></svg>
+        </span>
+        <span>Bússola IA<small>TECNOLOGIA COM DIREÇÃO</small></span>
+      </a>
+      <nav class="navlinks" id="navlinks" aria-label="Navegação principal">
+        <a href="#destaques">Destaques</a><a href="#temas">Temas</a><a href="#artigos">Artigos</a><a href="#sobre">Sobre</a>
+      </nav>
+      <a class="nav-cta" href="#newsletter">Receber novidades ↗</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navlinks">Menu</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Informação para navegar o futuro</div>
+          <h1>O futuro muda.<br><em>Entenda a direção.</em></h1>
+          <p class="hero-copy">Inteligência artificial, cibersegurança e tecnologia sem complicação. Contexto confiável para transformar novidades digitais em decisões melhores.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#artigos">Explorar conteúdos <span>↗</span></a>
+            <a class="btn btn-ghost" href="#temas">Conhecer os temas</a>
+          </div>
+          <div class="hero-note">CLAREZA • CONTEXTO • CONHECIMENTO</div>
+        </div>
+        <div class="radar-wrap" aria-label="Ilustração abstrata de uma bússola digital">
+          <div class="radar">
+            <div class="radar-sweep"></div><div class="radar-center">
+              <svg viewBox="0 0 48 48" fill="none"><path d="m24 4 6.1 17.9L44 28l-17.9 6.1L20 48l-6.1-17.9L-2 24l17.9-6.1L24 0Z" transform="translate(3 0)" stroke="#071b2b" stroke-width="2.4" stroke-linejoin="round"/><circle cx="24" cy="24" r="3" fill="#071b2b"/></svg>
+            </div>
+            <i class="radar-point p1"></i><i class="radar-point p2"></i><i class="radar-point p3"></i>
+            <span class="radar-label rl1">Inovação</span><span class="radar-label rl2">Proteção</span><span class="radar-label rl3">Conhecimento</span>
+          </div>
+          <div class="signal-card"><strong>SEU NORTE DIGITAL</strong><span>Informação que orienta.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker"><div class="wrap ticker-inner"><span>IA com propósito</span><b>✳</b><span>Segurança em primeiro lugar</span><b>✳</b><span>Tecnologia para todos</span><b>✳</b><span>Ideias que apontam caminhos</span></div></div>
+
+    <section id="destaques">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">Em foco</div><h2>O que merece sua atenção.</h2></div>
+          <p class="section-desc">Um ponto de partida para compreender as mudanças que estão redesenhando o mundo digital.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-main">
+            <div class="feature-art"></div>
+            <span class="tag">Especial • Inteligência artificial</span>
+            <h3>IA no dia a dia: como usar a tecnologia sem perder o senso crítico</h3>
+            <p>Da produtividade à criação de conteúdo, descubra onde a inteligência artificial ajuda — e onde a atenção humana continua indispensável.</p>
+          </article>
+          <div class="feature-side">
+            <article class="mini-feature">
+              <div class="mini-top"><span>Segurança digital</span><span class="mini-icon">⌁</span></div>
+              <h3>Pequenos hábitos que dificultam a vida dos golpistas.</h3>
+            </article>
+            <article class="mini-feature">
+              <div class="mini-top"><span>Futuro conectado</span><span class="mini-icon">◎</span></div>
+              <h3>Por que os dados se tornaram um dos ativos mais valiosos?</h3>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="topics" id="temas">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">Nossa bússola</div><h2>Três caminhos. Um mundo de ideias.</h2></div>
+          <p class="section-desc">Conteúdo organizado para você encontrar o assunto certo, mesmo que esteja começando agora.</p>
+        </div>
+        <div class="topic-grid">
+          <a class="topic" href="#artigos" data-topic-link="IA">
+            <div class="num">01 / INTELIGÊNCIA ARTIFICIAL</div><h3>Entender a IA</h3><p>Ferramentas, tendências, automação e os impactos da inteligência artificial na vida real.</p>
+          </a>
+          <a class="topic" href="#artigos" data-topic-link="Cibersegurança">
+            <div class="num">02 / CIBERSEGURANÇA</div><h3>Proteger o que importa</h3><p>Privacidade, golpes, senhas, ameaças digitais e boas práticas para navegar com mais segurança.</p>
+          </a>
+          <a class="topic" href="#artigos" data-topic-link="Tecnologia">
+            <div class="num">03 / TECNOLOGIA</div><h3>Conectar os pontos</h3><p>Inovação, internet, dispositivos, infraestrutura e as mudanças que moldam o cotidiano.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="articles" id="artigos">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">Leitura em destaque</div><h2>Conhecimento que aponta caminhos.</h2></div>
+          <p class="section-desc">Artigos demonstrativos para apresentar a linguagem editorial e a organização da revista.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filtrar artigos">
+          <button class="filter active" data-filter="Todos">Todos</button>
+          <button class="filter" data-filter="IA">Inteligência artificial</button>
+          <button class="filter" data-filter="Cibersegurança">Cibersegurança</button>
+          <button class="filter" data-filter="Tecnologia">Tecnologia</button>
+        </div>
+        <div class="article-grid" id="articleGrid">
+          <article class="article" data-category="IA">
+            <div class="article-visual"><span>IA+</span></div>
+            <div class="article-body"><div class="article-meta"><span>Inteligência artificial</span><span>6 min</span></div><h3>O que é inteligência artificial generativa — em linguagem simples</h3><p>Entenda como sistemas capazes de criar textos e imagens aprendem padrões e produzem respostas.</p><a class="read-link" href="#newsletter">Em breve na revista <span>→</span></a></div>
+          </article>
+          <article class="article" data-category="Cibersegurança">
+            <div class="article-visual visual-blue"><span>盾</span></div>
+            <div class="article-body"><div class="article-meta"><span>Cibersegurança</span><span>4 min</span></div><h3>Phishing: como reconhecer uma mensagem suspeita</h3><p>Sinais de alerta em e-mails, mensagens e páginas falsas — e o que fazer antes de clicar.</p><a class="read-link" href="#newsletter">Em breve na revista <span>→</span></a></div>
+          </article>
+          <article class="article" data-category="Tecnologia">
+            <div class="article-visual visual-sand"><span>5G</span></div>
+            <div class="article-body"><div class="article-meta"><span>Tecnologia</span><span>5 min</span></div><h3>Além da velocidade: o que muda com as redes conectadas</h3><p>Uma visão acessível sobre conectividade, dispositivos inteligentes e novas possibilidades.</p><a class="read-link" href="#newsletter">Em breve na revista <span>→</span></a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter" id="newsletter">
+      <div class="wrap">
+        <div class="newsletter-box">
+          <div><div class="kicker" style="color:var(--mint)">Sinal aberto</div><h2>Receba ideias que fazem sentido.</h2><p>Uma seleção de novidades e explicações sobre o universo digital, direto ao ponto.</p></div>
+          <div><form class="signup" id="signupForm"><label for="email" class="sr-only" style="position:absolute;left:-9999px">Seu e-mail</label><input id="email" type="email" placeholder="Seu melhor e-mail" required><button type="submit">Quero receber ↗</button></form><div class="form-message" id="formMessage" aria-live="polite"> </div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="sobre">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand"><a class="brand" href="#topo"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.8 14.4 9.6 21.2 12l-6.8 2.4L12 21.2l-2.4-6.8L2.8 12l6.8-2.4L12 2.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span>Bússola IA<small>TECNOLOGIA COM DIREÇÃO</small></span></a><p>Uma revista digital independente para explorar tecnologia com curiosidade, clareza e responsabilidade.</p></div>
+        <nav class="footer-links" aria-label="Links do rodapé"><a href="#destaques">Destaques</a><a href="#temas">Temas</a><a href="#artigos">Artigos</a><a href="#newsletter">Newsletter</a></nav>
+      </div>
+      <div class="copyright"><span>© <span id="year"></span> Bússola IA. Conteúdo demonstrativo.</span><a class="backtop" href="#topo">Voltar ao topo ↑</a></div>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navlinks = document.getElementById('navlinks');
+    menuBtn.addEventListener('click', () => {
+      const open = navlinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    navlinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navlinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+
+    const filterButtons = [...document.querySelectorAll('.filter')];
+    const articles = [...document.querySelectorAll('.article')];
+    function applyFilter(category) {
+      filterButtons.forEach(button => button.classList.toggle('active', button.dataset.filter === category));
+      articles.forEach(article => article.hidden = category !== 'Todos' && article.dataset.category !== category);
+    }
+    filterButtons.forEach(button => button.addEventListener('click', () => applyFilter(button.dataset.filter)));
+    document.querySelectorAll('[data-topic-link]').forEach(link => link.addEventListener('click', () => {
+      applyFilter(link.dataset.topicLink);
+      filterButtons.forEach(button => button.classList.toggle('active', button.dataset.filter === link.dataset.topicLink));
+    }));
+
+    const form = document.getElementById('signupForm');
+    const message = document.getElementById('formMessage');
+    const toast = document.getElementById('toast');
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      message.textContent = 'Obrigado! Este formulário é uma demonstração e ainda não armazena inscrições.';
+      toast.textContent = 'Formulário demonstrativo — nenhuma inscrição foi enviada.';
+      toast.classList.add('show');
+      window.setTimeout(() => toast.classList.remove('show'), 3500);
+      form.reset();
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

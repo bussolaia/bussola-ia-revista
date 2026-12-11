@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f4ef">
+<meta name="description" content="Bússola IA — inteligência artificial, cibersegurança e tecnologia com contexto e clareza.">
+<title>Bússola IA — O mundo digital em perspectiva</title>
+
+<style>
+:root {
+  --paper:#f6f4ef;
+  --white:#fffefa;
+  --ink:#171916;
+  --muted:#77796f;
+  --line:#deddd5;
+  --orange:#f15b35;
+  --blue:#244cda;
+  --green:#c9e7a2;
+  --dark:#171c1b;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:Arial,Helvetica,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);line-height:1.55;
+}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(1240px,calc(100% - 48px));margin:auto}
+.topline{height:5px;background:linear-gradient(90deg,var(--orange),var(--blue),var(--green))}
+header{
+  position:sticky;top:0;z-index:20;
+  background:rgba(246,244,239,.94);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  min-height:82px;display:flex;align-items:center;
+  justify-content:space-between;gap:24px;
+}
+.logo{
+  font-family:var(--serif);font-size:27px;
+  font-weight:bold;letter-spacing:-1.5px;
+}
+.logo i{font-style:normal;color:var(--orange)}
+.logo small{
+  display:block;font:9px var(--sans);
+  letter-spacing:3px;color:var(--muted);
+}
+.navlinks{display:flex;gap:29px;font-size:12px;font-weight:bold}
+.navlinks a{transition:color .2s}
+.navlinks a:hover{color:var(--orange)}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.icon-btn{
+  border:1px solid var(--line);background:transparent;
+  width:39px;height:39px;border-radius:50%;
+}
+.subscribe{
+  background:var(--ink);color:white;border-radius:3px;
+  padding:12px 18px;font-size:11px;font-weight:bold;
+}
+.menu{display:none}
+.hero{padding:74px 0 50px}
+.hero-top{
+  display:flex;justify-content:space-between;
+  align-items:center;border-bottom:1px solid var(--ink);
+  padding-bottom:14px;font-size:10px;
+  letter-spacing:2px;text-transform:uppercase;font-weight:bold;
+}
+.live{color:var(--orange)}
+.hero-grid{
+  display:grid;grid-template-columns:1.35fr .65fr;
+  gap:38px;padding-top:35px;
+}
+.hero h1{
+  font:clamp(60px,8.5vw,112px)/.91 var(--serif);
+  letter-spacing:-7px;margin:0;max-width:900px;
+}
+.hero h1 em{color:var(--orange);font-style:italic}
+.hero-intro{
+  align-self:end;border-left:2px solid var(--orange);
+  padding:8px 0 8px 22px;max-width:330px;
+  color:var(--muted);font-size:14px;
+}
+.hero-intro strong{display:block;color:var(--ink);margin-bottom:9px}
+.lead{
+  margin-top:55px;display:grid;
+  grid-template-columns:1.5fr .8fr;gap:24px;
+}
+.lead-art{
+  min-height:390px;position:relative;overflow:hidden;
+  background:#192b32;color:white;display:flex;
+  align-items:center;justify-content:center;
+}
+.lead-art:before{
+  content:"";position:absolute;width:380px;height:380px;
+  border:1px solid rgba(255,255,255,.3);border-radius:50%;
+  box-shadow:0 0 0 45px rgba(255,255,255,.035),
+  0 0 0 90px rgba(255,255,255,.025);
+}
+.lead-art:after{
+  content:"AI";position:absolute;
+  font-size:clamp(120px,22vw,270px);
+  font-weight:900;letter-spacing:-25px;
+  color:rgba(201,231,162,.83);
+}
+.art-label{
+  position:absolute;top:22px;left:24px;
+  z-index:2;font-size:10px;letter-spacing:2px;
+  color:var(--green);
+}
+.art-symbol{
+  position:absolute;bottom:20px;right:25px;
+  z-index:2;font:italic 15px var(--serif);
+}
+.lead-copy{
+  background:var(--white);padding:32px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.category{
+  color:var(--orange);font-size:10px;
+  font-weight:bold;letter-spacing:2px;text-transform:uppercase;
+}
+.lead-copy h2{
+  font:clamp(30px,4vw,49px)/1.05 var(--serif);
+  letter-spacing:-2px;margin:20px 0;
+}
+.lead-copy p{font-size:14px;color:var(--muted)}
+.meta{
+  display:flex;justify-content:space-between;
+  border-top:1px solid var(--line);padding-top:15px;
+  font-size:10px;color:var(--muted);
+}
+.arrow-link{
+  display:inline-flex;gap:12px;align-items:center;
+  font-size:11px;font-weight:bold;text-transform:uppercase;
+  letter-spacing:1px;margin-top:20px;
+}
+.arrow-link span{color:var(--orange);font-size:20px;transition:transform .2s}
+.arrow-link:hover span{transform:translateX(5px)}
+.marquee{
+  background:var(--orange);color:white;overflow:hidden;
+  padding:14px 0;margin:20px 0 0;
+}
+.marquee div{
+  white-space:nowrap;font:italic 20px var(--serif);
+  animation:marquee 25s linear infinite;
+}
+@keyframes marquee{to{transform:translateX(-50%)}}
+section.content{padding:85px 0}
+.section-heading{
+  display:flex;justify-content:space-between;
+  align-items:end;border-bottom:1px solid var(--ink);
+  padding-bottom:20px;margin-bottom:30px;
+}
+.section-heading h2{
+  font:clamp(36px,5vw,60px)/1 var(--serif);
+  letter-spacing:-2px;margin:10px 0 0;
+}
+.overline{
+  font-size:10px;font-weight:bold;letter-spacing:2px;
+  color:var(--orange);text-transform:uppercase;
+}
+.section-heading p{max-width:300px;color:var(--muted);font-size:12px}
+.news-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.news-card{min-width:0}
+.news-art{
+  height:210px;display:grid;place-items:center;
+  overflow:hidden;position:relative;
+}
+.news-art span{
+  font-size:70px;font-weight:900;letter-spacing:-8px;
+  position:relative;z-index:1;
+}
+.art-one{background:#d9e6d2;color:#2a573d}
+.art-two{background:#d9dff8;color:#244cda}
+.art-three{background:#f3d9ca;color:#b44d2e}
+.art-four{background:#202b38;color:#c9e7a2}
+.art-five{background:#e8e2c9;color:#72602d}
+.art-six{background:#d8e5e5;color:#285d65}
+.news-art:before{
+  content:"";position:absolute;width:145px;height:145px;
+  border:1px solid currentColor;border-radius:50%;
+  box-shadow:0 0 0 25px rgba(0,0,0,.035);
+}
+.news-card .category{display:block;margin-top:20px}
+.news-card h3{
+  font:26px/1.1 var(--serif);letter-spacing:-.7px;
+  margin:10px 0;
+}
+.news-card p{font-size:13px;color:var(--muted)}
+.news-card .meta{margin-top:20px}
+.news-card:hover h3{color:var(--orange)}
+.topics{
+  background:var(--dark);color:white;padding:80px 0;
+}
+.topics .section-heading{border-color:#53605a}
+.topics .section-heading p{color:#a7b2a8}
+.topic-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:#53605a;margin-top:30px;
+}
+.topic{
+  background:var(--dark);padding:30px;min-height:230px;
+  transition:background .25s;
+}
+.topic:hover{background:#28352e}
+.topic-number{color:var(--green);font-size:11px}
+.topic h3{font:32px var(--serif);margin:35px 0 10px}
+.topic p{color:#a7b2a8;font-size:13px}
+.topic a{color:var(--green);font-size:11px;font-weight:bold}
+.opinion{
+  display:grid;grid-template-columns:.7fr 1.3fr;
+  gap:50px;align-items:center;
+}
+.opinion-label{font-size:11px;letter-spacing:2px;color:var(--orange)}
+.opinion blockquote{
+  margin:0;font:clamp(30px,4.5vw,57px)/1.12 var(--serif);
+  letter-spacing:-1.5px;
+}
+.opinion blockquote em{color:var(--blue)}
+.opinion cite{
+  display:block;margin-top:25px;font:11px var(--sans);
+  color:var(--muted);font-style:normal;
+}
+.newsletter{
+  background:var(--blue);color:white;padding:65px 0;
+}
+.newsletter-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:40px;
+  align-items:center;
+}
+.newsletter h2{
+  font:clamp(36px,5vw,60px)/1 var(--serif);
+  letter-spacing:-2px;margin:10px 0;
+}
+.newsletter p{color:#d7ddf6;font-size:13px}
+.signup{display:flex;gap:8px}
+.signup input{
+  min-width:0;flex:1;padding:16px;
+  border:1px solid rgba(255,255,255,.4);
+  background:transparent;color:white;outline:none;
+}
+.signup input::placeholder{color:#d7ddf6}
+.signup button{
+  background:var(--green);color:var(--ink);
+  border:0;padding:0 20px;font-weight:bold;
+}
+#message{font-size:12px;color:var(--green);min-height:20px;margin-top:10px}
+footer{padding:35px 0;background:#111512;color:white}
+.footer-row{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:20px;
+}
+.footer-row p{font-size:11px;color:#a7b2a8}
+.footer-links{display:flex;gap:18px;font-size:11px}
+footer a:hover{color:var(--green)}
+body.dark{
+  --paper:#151918;--white:#1e2421;--ink:#f1f1e9;
+  --muted:#a8afa6;--line:#39413b;
+}
+body.dark header{background:rgba(21,25,24,.94)}
+body.dark .lead-copy{background:var(--white)}
+body.dark .icon-btn{color:white}
+body.dark .news-art{filter:saturate(.85)}
+body.dark .topic{background:#171d1a}
+body.dark .topic:hover{background:#28352e}
+body.dark .section-heading{border-color:#6a7169}
+body.dark .hero-top{border-color:#aab0a7}
+body.dark .navlinks a{color:#e2e4db}
+body.dark .subscribe{background:var(--green);color:#171916}
+@media(max-width:850px){
+ .navlinks{
+  display:none;position:absolute;top:81px;left:0;right:0;
+  background:var(--paper);padding:25px;
+  flex-direction:column;border-bottom:1px solid var(--line);
+ }
+ .navlinks.open{display:flex}
+ .menu{display:block}
+ .hero-grid{grid-template-columns:1fr;gap:25px}
+ .hero-intro{max-width:500px}
+ .lead{grid-template-columns:1fr}
+ .lead-art{min-height:300px}
+ .topic-grid{grid-template-columns:1fr}
+ .opinion{grid-template-columns:1fr;gap:20px}
+}
+@media(max-width:600px){
+ .wrap{width:calc(100% - 30px)}
+ .nav{min-height:70px}
+ .navlinks{top:69px}
+ .subscribe{display:none}
+ .hero{padding-top:50px}
+ .hero h1{font-size:62px;letter-spacing:-4px}
+ .hero-top{font-size:8px}
+ .lead-copy{padding:23px}
+ section.content{padding:60px 0}
+ .section-heading{display:block}
+ .section-heading p{margin-top:15px}
+ .news-grid{grid-template-columns:1fr}
+ .news-art{height:190px}
+ .newsletter-grid{grid-template-columns:1fr}
+ .signup{flex-direction:column}
+ .signup button{padding:15px}
+ .footer-row{align-items:flex-start;flex-direction:column}
+ .footer-links{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  scroll-behavior:auto!important;
+  transition-duration:.01ms!important;
+ }
+}
+</style>
+</head>
+
+<body>
+<div class="topline"></div>
+
+<header>
+ <div class="wrap nav">
+  <a href="#inicio" class="logo">Bússola<i>IA</i>
+   <small>O MUNDO DIGITAL EM PERSPECTIVA</small>
+  </a>
+
+  <nav class="navlinks" id="navlinks">
+   <a href="#destaques">Destaques</a>
+   <a href="#inteligencia">Inteligência artificial</a>
+   <a href="#seguranca">Cibersegurança</a>
+   <a href="#tecnologia">Tecnologia</a>
+   <a href="#sobre">Sobre</a>
+  </nav>
+
+  <div class="nav-actions">
+   <button class="icon-btn" id="theme" aria-label="Alternar tema">◐</button>
+   <a class="subscribe" href="#newsletter">ASSINE A NEWSLETTER ↗</a>
+   <button class="icon-btn menu" id="menu" aria-label="Abrir menu">☰</button>
+  </div>
+ </div>
+</header>
+
+<main id="inicio">
+
+<section class="hero">
+ <div class="wrap">
+  <div class="hero-top">
+   <span>Revista digital independente</span>
+   <span class="live">● EDIÇÃO DIGITAL</span>
+   <span>Conhecimento em movimento</span>
+  </div>
+
+  <div class="hero-grid">
+   <h1>O futuro não espera.<br><em>Entenda o agora.</em></h1>
+   <div class="hero-intro">
+    <strong>Uma nova perspectiva sobre tecnologia.</strong>
+    Inteligência artificial, segurança digital e inovação explicadas com profundidade, clareza e linguagem acessível.
+   </div>
+  </div>
+
+  <div class="lead" id="destaques">
+   <div class="lead-art">
+    <span class="art-label">CAPA • INTELIGÊNCIA ARTIFICIAL</span>
+    <span class="art-symbol">Humanidade + tecnologia</span>
+   </div>
+
+   <article class="lead-copy">
+    <div>
+     <span class="category">Especial da semana</span>
+     <h2>A inteligência artificial está mudando as regras do jogo.</h2>
+     <p>O que acontece quando máquinas passam a produzir, analisar e decidir? Uma visão clara sobre oportunidades, limites e responsabilidades da nova era digital.</p>
+    </div>
+    <div>
+     <div class="meta"><span>ANÁLISE ESPECIAL</span><span>8 MIN DE LEITURA</span></div>
+     <a href="#inteligencia" class="arrow-link">Explorar o tema <span>↗</span></a>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<div class="marquee">
+ <div>INTELIGÊNCIA ARTIFICIAL ✳ CIBERSEGURANÇA ✳ INOVAÇÃO ✳ PRIVACIDADE ✳ O FUTURO DIGITAL ✳ INTELIGÊNCIA ARTIFICIAL ✳ CIBERSEGURANÇA ✳ INOVAÇÃO ✳</div>
+</div>
+
+<section class="content" id="inteligencia">
+ <div class="wrap">
+  <div class="section-heading">
+   <div><span class="overline">01 / Inteligência artificial</span>
+   <h2>Máquinas, ideias<br>e possibilidades.</h2></div>
+   <p>Entenda as tecnologias que estão transformando empresas, profissões, criatividade e a maneira como vivemos.</p>
+  </div>
+
+  <div class="news-grid">
+   <article class="news-card">
+    <div class="news-art art-one"><span>IA</span></div>
+    <span class="category">Fundamentos</span>
+    <h3>Como funciona a inteligência artificial generativa?</h3>
+    <p>Uma explicação direta sobre modelos, treinamento, dados e geração de conteúdo.</p>
+    <div class="meta"><span>GUIA EXPLICATIVO</span><span>6 MIN</span></div>
+   </article>
+
+   <article class="news-card">
+    <div class="news-art art-two"><span>+</span></div>
+    <span class="category">Produtividade</span>
+    <h3>Assistentes inteligentes: o que podem fazer por você?</h3>
+    <p>Onde essas ferramentas ajudam e quais tarefas ainda exigem avaliação humana.</p>
+    <div class="meta"><span>TECNOLOGIA</span><span>5 MIN</span></div>
+   </article>
+
+   <article class="news-card">
+    <div class="news-art art-three"><span>∞</span></div>
+    <span class="category">Sociedade</span>
+    <h3>O futuro do trabalho na era da automação.</h3>
+    <p>As competências que ganham importância em um mercado cada vez mais conectado.</p>
+    <div class="meta"><span>ESPECIAL</span><span>7 MIN</span></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="topics" id="seguranca">
+ <div class="wrap">
+  <div class="section-heading">
+   <div><span class="overline">02 / Cibersegurança</span>
+   <h2>O conhecimento<br>também protege.</h2></div>
+   <p>Informação prática para compreender ameaças, proteger dados e tomar decisões mais seguras no ambiente digital.</p>
+  </div>
+
+  <div class="topic-grid">
+   <article class="topic">
+    <span class="topic-number">01 — PROTEÇÃO</span>
+    <h3>Privacidade digital</h3>
+    <p>Como seus dados circulam pela internet e como reduzir a exposição desnecessária.</p>
+    <a href="#artigos">EXPLORAR ASSUNTO ↗</a>
+   </article>
+   <article class="topic">
+    <span class="topic-number">02 — AMEAÇAS</span>
+    <h3>Golpes e fraudes</h3>
+    <p>Aprenda a identificar phishing, páginas falsas e tentativas de engenharia social.</p>
+    <a href="#artigos">EXPLORAR ASSUNTO ↗</a>
+   </article>
+   <article class="topic">
+    <span class="topic-number">03 — DEFESA</span>
+    <h3>Segurança prática</h3>
+    <p>Senhas, autenticação em dois fatores, atualizações e hábitos de proteção.</p>
+    <a href="#artigos">EXPLORAR ASSUNTO ↗</a>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="content" id="tecnologia">
+ <div class="wrap">
+  <div class="section-heading">
+   <div><span class="overline">03 / Tecnologia</span>
+   <h2>O mundo conectado.</h2></div>
+   <p>Descubra tendências, ferramentas e transformações que estão moldando a infraestrutura digital.</p>
+  </div>
+
+  <div class="news-grid">
+   <article class="news-card">
+    <div class="news-art art-four"><span>5G</span></div>
+    <span class="category">Conectividade</span>
+    <h3>O que vem depois da internet que conhecemos?</h3>
+    <p>Redes, dispositivos e a evolução da conectividade.</p>
+    <div class="meta"><span>INOVAÇÃO</span><span>4 MIN</span></div>
+   </article>
+   <article class="news-card">
+    <div class="news-art art-five"><span>01</span></div>
+    <span class="category">Dados</span>
+    <h3>Por que os dados são tão importantes?</h3>
+    <p>Entenda o valor da informação na economia digital.</p>
+    <div class="meta"><span>EXPLICADOR</span><span>5 MIN</span></div>
+   </article>
+   <article class="news-card">
+    <div class="news-art art-six"><span>IoT</span></div>
+    <span class="category">Internet das coisas</span>
+    <h3>Quando objetos comuns passam a conversar.</h3>
+    <p>Como sensores e dispositivos inteligentes se conectam.</p>
+    <div class="meta"><span>TECNOLOGIA</span><span>6 MIN</span></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="content" id="artigos">
+ <div class="wrap opinion">
+  <div class="opinion-label">PONTO DE VISTA<br>DA BÚSSOLA IA</div>
+  <div>
+   <blockquote>
+    Tecnologia não precisa ser complicada.
+    <em>Precisa fazer sentido.</em>
+   </blockquote>
+   <cite>Nosso compromisso editorial: explicar o complexo sem simplificar demais.</cite>
+  </div>
+ </div>
+</section>
+
+<section class="newsletter" id="newsletter">
+ <div class="wrap newsletter-grid">
+  <div>
+   <span class="overline" style="color:#c9e7a2">FIQUE POR DENTRO</span>
+   <h2>Seu próximo passo começa com informação.</h2>
+   <p>Receba novidades, análises e explicações sobre o universo digital.</p>
+  </div>
+  <div>
+   <form class="signup" id="signup">
+    <input type="email" id="email" placeholder="Digite seu e-mail" required>
+    <button type="submit">QUERO RECEBER ↗</button>
+   </form>
+   <div id="message" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer id="sobre">
+ <div class="wrap footer-row">
+  <div>
+   <a href="#inicio" class="logo">Bússola<i>IA</i></a>
+   <p>Uma nova direção para entender o mundo digital.</p>
+  </div>
+  <nav class="footer-links">
+   <a href="#destaques">Destaques</a>
+   <a href="#inteligencia">IA</a>
+   <a href="#seguranca">Segurança</a>
+   <a href="#tecnologia">Tecnologia</a>
+  </nav>
+  <p>© <span id="year"></span> Bússola IA</p>
+ </div>
+</footer>
+
+<script>
+const menu = document.getElementById("menu");
+const nav = document.getElementById("navlinks");
+
+menu.addEventListener("click",()=>{
+  nav.classList.toggle("open");
+});
+
+nav.querySelectorAll("a").forEach(link=>{
+  link.addEventListener("click",()=>nav.classList.remove("open"));
+});
+
+document.getElementById("theme").addEventListener("click",()=>{
+  document.body.classList.toggle("dark");
+});
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+document.getElementById("signup").addEventListener("submit",event=>{
+  event.preventDefault();
+  const email=document.getElementById("email");
+  if(!email.reportValidity())return;
+  document.getElementById("message").textContent=
+    "Obrigado! Este formulário é demonstrativo e não envia inscrições.";
+  email.value="";
+});
+</script>
+</body>
+</html>

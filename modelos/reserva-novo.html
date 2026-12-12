@@ -317,6 +317,9 @@ body.dark .subscribe{background:var(--green);color:#171916}
   transition-duration:.01ms!important;
  }
 }
+.news-art img{width:100%;height:100%;object-fit:cover;display:block}
+.lead-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.lead-art>a{position:absolute;inset:0;z-index:1}
 </style>
 </head>
 
@@ -365,6 +368,9 @@ body.dark .subscribe{background:var(--green);color:#171916}
 
   <div class="lead" id="destaques">
    <div class="lead-art">
+    <a href="https://www.youtube.com/watch?v=XVVPIgcAtpk" target="_blank" rel="noopener" aria-label="Assistir ao vídeo: Ataques com IA derrubam seguro-desemprego em 17 estados dos EUA">
+     <img src="https://i.ytimg.com/vi/XVVPIgcAtpk/hqdefault.jpg" alt="Thumbnail do vídeo: Ataques com IA derrubam seguro-desemprego em 17 estados dos EUA">
+    </a>
     <span class="art-label">CAPA • CIBERSEGURANÇA</span>
     <span class="art-symbol">Seguro-desemprego sob ataque</span>
    </div>
@@ -398,7 +404,7 @@ body.dark .subscribe{background:var(--green);color:#171916}
 
   <div class="news-grid">
    <article class="news-card">
-    <div class="news-art art-one"><span>IA</span></div>
+    <div class="news-art art-one"><img src="materia-03.webp" alt="Ilustração de um farol iluminando um cadeado digital rachado e um escudo novo, simbolizando a criptografia ameaçada pela inteligência artificial e a corrida pela criptografia pós-quântica" loading="lazy"></div>
     <span class="category">Criptografia</span>
     <h3>EUA querem controlar a pesquisa de IA que quebra criptografia — o que está em jogo?</h3>
     <p>Anthropic e OpenAI revelaram que suas IAs encontraram fragilidades na criptografia que protege a internet. Agora a NSA, a agência de segurança dos EUA, avalia exigir credencial de segurança de quem pesquisa o tema — a restrição mais severa do país sobre criptografia desde os anos 1990.</p>
@@ -406,7 +412,7 @@ body.dark .subscribe{background:var(--green);color:#171916}
    </article>
 
    <article class="news-card">
-    <div class="news-art art-two"><span>G</span></div>
+    <div class="news-art art-two"><img src="materia-04.webp" alt="Ilustração de robôs de IA trabalhando em escritório sob supervisão de uma pessoa com uma lista de controle, simbolizando o agente Gemini executando tarefas na nuvem" loading="lazy"></div>
     <span class="category">Inteligência Artificial</span>
     <h3>Google libera o agente Gemini para empresas no mundo todo — e ele vai poder usar modelos da OpenAI e da Anthropic</h3>
     <p>O Google expandiu o agente Gemini para empresas no mundo todo: ele executa tarefas de várias etapas na nuvem, mesmo com o computador do funcionário desligado — e agora pode usar modelos da Anthropic e, em prévia, da OpenAI, escolhendo o melhor para cada tarefa.</p>
@@ -414,7 +420,7 @@ body.dark .subscribe{background:var(--green);color:#171916}
    </article>
 
    <article class="news-card">
-    <div class="news-art art-three"><span>!</span></div>
+    <div class="news-art art-three"><img src="materia-06.webp" alt="Ilustração de um farol iluminando um cadeado digital rachado e um escudo novo, simbolizando os riscos da inteligência artificial e a busca por novos limites de segurança" loading="lazy"></div>
     <span class="category">Regulação</span>
     <h3>“A IA está escapando do controle humano”, diz presidente da Microsoft</h3>
     <p>Brad Smith, presidente da Microsoft, publicou nesta terça-feira (08/12) um artigo afirmando que a inteligência artificial “está escapando do controle humano”. Ele defende que o governo dos Estados Unidos possa suspender o lançamento de modelos de IA considerados perigosos e pede uma lei ampla de segurança da IA até o primeiro semestre de 2027.</p>
@@ -422,7 +428,7 @@ body.dark .subscribe{background:var(--green);color:#171916}
    </article>
 
    <article class="news-card">
-    <div class="news-art art-four"><span>§</span></div>
+    <div class="news-art art-four"><img src="materia-09.webp" alt="Ilustração de um cadeado digital prendendo arquivos e servidores, simbolizando a governança do uso de inteligência artificial no governo federal" loading="lazy"></div>
     <span class="category">Regulação</span>
     <h3>Governo federal cria regras obrigatórias para o uso de IA — e dá 180 dias para adaptação</h3>
     <p>A Controladoria-Geral da União (CGU) publicou a Portaria SE/CGU nº 303, de 2 de dezembro de 2026, criando a Política de Ciência de Dados e Inteligência Artificial da CGU. As soluções de IA em produção ou em desenvolvimento têm 180 dias para se adequar, incluindo revisão humana das respostas, proporcional ao risco de cada uso.</p>
@@ -438,7 +444,7 @@ body.dark .subscribe{background:var(--green);color:#171916}
    </article>
 
    <article class="news-card">
-    <div class="news-art art-six"><span>IA</span></div>
+    <div class="news-art art-six"><img src="materia-11.webp" alt="Ilustração de um cadeado digital prendendo arquivos e servidores, simbolizando a criptografia tratada como tema de segurança nacional" loading="lazy"></div>
     <span class="category">Criptografia</span>
     <h3>NSA estuda exigir credencial de segurança para pesquisar IA em criptografia</h3>
     <p>A NSA avalia impor restrições amplas a pesquisas de inteligência artificial aplicadas à criptografia, segundo a Reuters. As propostas incluem exigir autorizações de segurança do governo dos EUA para quem trabalha na área — e Google, OpenAI e Anthropic já interromperam pesquisas do tipo a pedido da agência.</p>
@@ -489,7 +495,7 @@ body.dark .subscribe{background:var(--green);color:#171916}
 
   <div class="news-grid">
    <article class="news-card">
-    <div class="news-art art-four"><span>+</span></div>
+    <div class="news-art art-four"><img src="materia-05.webp" alt="Ilustração de um cadeado digital prendendo arquivos e servidores, simbolizando o vazamento de dados do Hospital Albert Einstein" loading="lazy"></div>
     <span class="category">Vazamento de dados</span>
     <h3>Hospital Albert Einstein confirma vazamento de dados após ataque: o que foi roubado e o que fazer</h3>
     <p>O Hospital Israelita Albert Einstein confirmou que invasores acessaram e levaram parte de sua base de dados — dados cadastrais, documentos pessoais, pedidos e prescrições médicas. Segundo o hospital, o prontuário eletrônico e os resultados de exames não foram acessados.</p>
@@ -513,7 +519,7 @@ body.dark .subscribe{background:var(--green);color:#171916}
    </article>
 
    <article class="news-card">
-    <div class="news-art art-one"><span>IA</span></div>
+    <div class="news-art art-one"><img src="materia-10.webp" alt="Ilustração de um farol iluminando um cadeado digital rachado e um escudo novo, simbolizando as falhas na criptografia encontradas pela IA e a troca pela criptografia pós-quântica" loading="lazy"></div>
     <span class="category">Criptografia</span>
     <h3>IAs encontraram falhas na criptografia da internet — devo me preocupar?</h3>
     <p>Em nota conjunta divulgada no sábado, 5 de dezembro, a OpenAI e a Anthropic confirmaram que modelos de inteligência artificial ainda não lançados encontraram, cada um por conta própria, fraquezas na matemática de parte da criptografia que protege senhas, compras e mensagens na internet. As empresas dizem que não há ameaça imediata — mas o bitcoin despencou e a migração para a criptografia pós-quântica foi antecipada para o primeiro semestre de 2027.</p>
